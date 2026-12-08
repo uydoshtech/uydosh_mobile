@@ -546,7 +546,7 @@ class GeminiService {
       "en" => "English",
       "ru" => "Russian",
       "uz" =>
-        "Uzbek using Latin letters (O‘zbek lotin alifbosi), as used in Uzbekistan apps",
+        "Uzbek using the updated Latin alphabet: Ö/ö, Ğ/ğ, Ş/ş, Ç/ç instead of O‘/o‘, G‘/g‘, Sh/sh, Ch/ch. Preserve the UyDosh brand, URLs, usernames and code identifiers",
       _ => "English",
     };
     final prompt =

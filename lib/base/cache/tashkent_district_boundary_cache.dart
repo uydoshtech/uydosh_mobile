@@ -16,7 +16,7 @@ class TashkentDistrictBoundaryCache {
       locationId: 1,
       nameEn: "Uchtepa district",
       nameRu: "Учтепинский район",
-      nameUz: "Uchtepa tumani",
+      nameUz: "Uçtepa tumani",
       polygons: [
         TashkentDistrictBoundaryPolygon(
           outerRing: [
@@ -922,7 +922,7 @@ class TashkentDistrictBoundaryCache {
       locationId: 3,
       nameEn: "Mirzo Ulugbek district",
       nameRu: "Мирзо-Улугбекский район",
-      nameUz: "Mirzo Ulug'bek tumani",
+      nameUz: "Mirzo Uluğbek tumani",
       polygons: [
         TashkentDistrictBoundaryPolygon(
           outerRing: [
@@ -2400,7 +2400,7 @@ class TashkentDistrictBoundaryCache {
       locationId: 7,
       nameEn: "Chilonzor district",
       nameRu: "Чиланзарский район",
-      nameUz: "Chilonzor tumani",
+      nameUz: "Çilonzor tumani",
       polygons: [
         TashkentDistrictBoundaryPolygon(
           outerRing: [
@@ -2881,7 +2881,7 @@ class TashkentDistrictBoundaryCache {
       locationId: 8,
       nameEn: "Shayxontohur district",
       nameRu: "Шайхантахурский район",
-      nameUz: "Shayxontohur tumani",
+      nameUz: "Şayxontohur tumani",
       polygons: [
         TashkentDistrictBoundaryPolygon(
           outerRing: [
@@ -4195,7 +4195,7 @@ class TashkentDistrictBoundaryCache {
       locationId: 11,
       nameEn: "Yashnobod district",
       nameRu: "Яшнабадский район",
-      nameUz: "Yashnobod tumani",
+      nameUz: "Yaşnobod tumani",
       polygons: [
         TashkentDistrictBoundaryPolygon(
           outerRing: [

@@ -1,3 +1,4 @@
+import "package:uy_dosh/base/utils/uzbek_search.dart";
 import "package:uy_dosh/base/constants/app_strings.dart";
 import "package:uy_dosh/domain/models/subway_station.dart";
 
@@ -6,8 +7,8 @@ import "package:uy_dosh/domain/models/subway_station.dart";
 class MetroCache {
   /// Metro line names in different languages
   static const Map<int, Map<String, String>> metroLineNames = {
-    1: {"en": "Chilanzar", "ru": "Чиланзар", "uz": "Chilanzar"},
-    2: {"en": "Uzbekistan", "ru": "Узбекистан", "uz": "Oʻzbekiston"},
+    1: {"en": "Chilanzar", "ru": "Чиланзар", "uz": "Çilanzar"},
+    2: {"en": "Uzbekistan", "ru": "Узбекистан", "uz": "Özbekiston"},
     3: {"en": "Yunusobod", "ru": "Юнусабад", "uz": "Yunusobod"},
     4: {"en": "Halqa", "ru": "Кольцевая", "uz": "Circle"},
   };
@@ -20,7 +21,7 @@ class MetroCache {
         id: 1,
         line: 1,
         ordinal: 1,
-        nameUz: "Chinor",
+        nameUz: "Çinor",
         nameRu: "Чинор",
         nameEn: "Chinor",
         latitude: 41.20669650,
@@ -53,7 +54,7 @@ class MetroCache {
         id: 4,
         line: 1,
         ordinal: 4,
-        nameUz: "Uzgarish",
+        nameUz: "Uzgariş",
         nameRu: "Узгариш",
         nameEn: "Uzgarish",
         latitude: 41.22733640,
@@ -64,7 +65,7 @@ class MetroCache {
         id: 5,
         line: 1,
         ordinal: 5,
-        nameUz: "Chashtepa",
+        nameUz: "Çaştepa",
         nameRu: "Чаштепа",
         nameEn: "Chashtepa",
         latitude: 41.23824960,
@@ -86,7 +87,7 @@ class MetroCache {
         id: 7,
         line: 1,
         ordinal: 7,
-        nameUz: "Chilanzar",
+        nameUz: "Çilanzar",
         nameRu: "Чиланзар",
         nameEn: "Chilanzar",
         latitude: 41.27435900,
@@ -130,7 +131,7 @@ class MetroCache {
         id: 11,
         line: 1,
         ordinal: 11,
-        nameUz: "Xalqlar doʻstligi",
+        nameUz: "Xalqlar döstligi",
         nameRu: "Дружба народов",
         nameEn: "Friendship of Nations",
         latitude: 41.31189870,
@@ -185,7 +186,7 @@ class MetroCache {
         id: 16,
         line: 1,
         ordinal: 16,
-        nameUz: "Pushkin",
+        nameUz: "Puşkin",
         nameRu: "Пушкин",
         nameEn: "Pushkin",
         latitude: 41.32194810,
@@ -221,7 +222,7 @@ class MetroCache {
         id: 19,
         line: 2,
         ordinal: 19,
-        nameUz: "Tinchlik",
+        nameUz: "Tinçlik",
         nameRu: "Тинчлик",
         nameEn: "Tinchlik",
         latitude: 41.33230140,
@@ -232,7 +233,7 @@ class MetroCache {
         id: 20,
         line: 2,
         ordinal: 20,
-        nameUz: "Chorsu",
+        nameUz: "Çorsu",
         nameRu: "Чорсу",
         nameEn: "Chorsu",
         latitude: 41.32586490,
@@ -254,7 +255,7 @@ class MetroCache {
         id: 22,
         line: 2,
         ordinal: 22,
-        nameUz: "Alisher Navoiy",
+        nameUz: "Alişer Navoiy",
         nameRu: "Алишер Навои",
         nameEn: "Alisher Navoi",
         latitude: 41.31892180,
@@ -265,7 +266,7 @@ class MetroCache {
         id: 23,
         line: 2,
         ordinal: 23,
-        nameUz: "Oʻzbekiston",
+        nameUz: "Özbekiston",
         nameRu: "Узбекистан",
         nameEn: "Uzbekistan",
         latitude: 41.31194370,
@@ -298,7 +299,7 @@ class MetroCache {
         id: 26,
         line: 2,
         ordinal: 26,
-        nameUz: "Toshkent",
+        nameUz: "Toşkent",
         nameRu: "Ташкент",
         nameEn: "Tashkent",
         latitude: 41.29328860,
@@ -309,7 +310,7 @@ class MetroCache {
         id: 27,
         line: 2,
         ordinal: 27,
-        nameUz: "Mashinasozlar",
+        nameUz: "Maşinasozlar",
         nameRu: "Машиностроители",
         nameEn: "Machine Builders",
         latitude: 41.29898470,
@@ -320,7 +321,7 @@ class MetroCache {
         id: 28,
         line: 2,
         ordinal: 28,
-        nameUz: "Doʻstlik",
+        nameUz: "Döstlik",
         nameRu: "Дустлик",
         nameEn: "Dustlik",
         latitude: 41.29364010,
@@ -389,7 +390,7 @@ class MetroCache {
         id: 34,
         line: 3,
         ordinal: 34,
-        nameUz: "Shahriston",
+        nameUz: "Şahriston",
         nameRu: "Шахристан",
         nameEn: "Shahriston",
         latitude: 41.35311850,
@@ -436,7 +437,7 @@ class MetroCache {
         id: 38,
         line: 4,
         ordinal: 38,
-        nameUz: "Yashnobod",
+        nameUz: "Yaşnobod",
         nameRu: "Яшнабад",
         nameEn: "Yashnobod",
         latitude: 41.29758590,
@@ -546,7 +547,7 @@ class MetroCache {
         id: 48,
         line: 4,
         ordinal: 48,
-        nameUz: "Quruvchilar",
+        nameUz: "Quruvçilar",
         nameRu: "Курувчилар",
         nameEn: "Quruvchilar",
         latitude: 41.22163670,
@@ -568,7 +569,7 @@ class MetroCache {
         id: 50,
         line: 4,
         ordinal: 50,
-        nameUz: "Qipchoq",
+        nameUz: "Qipçoq",
         nameRu: "Кипчок",
         nameEn: "Qipchoq",
         latitude: 41.20542290,
@@ -585,8 +586,8 @@ class MetroCache {
 
   static final List<SubwayStation> _allStations =
       List<SubwayStation>.unmodifiable([
-    for (final stations in metroStations.values) ...stations,
-  ]);
+        for (final stations in metroStations.values) ...stations,
+      ]);
 
   /// Get all stations for a specific line
   static List<SubwayStation> getStationsForLine(int line) {
@@ -643,7 +644,9 @@ class MetroCache {
   /// Station display name with type suffix (e.g. "Чиланзар ст.").
   static String getStationLabel(int stationId, String language) {
     return formatStationLabel(
-        getStationDisplayName(stationId, language), language);
+      getStationDisplayName(stationId, language),
+      language,
+    );
   }
 
   /// Station label from a [SubwayStation] instance.
@@ -659,13 +662,13 @@ class MetroCache {
 
   /// Get stations by name (case-insensitive search)
   static List<SubwayStation> getStationsByName(String name) {
-    final lowercaseName = name.toLowerCase();
+    final lowercaseName = normalizeUzbekSearch(name);
     final results = <SubwayStation>[];
 
     for (final station in _allStations) {
-      if ((station.nameUz?.toLowerCase().contains(lowercaseName) ?? false) ||
-          (station.nameRu?.toLowerCase().contains(lowercaseName) ?? false) ||
-          (station.nameEn?.toLowerCase().contains(lowercaseName) ?? false)) {
+      if (normalizeUzbekSearch(station.nameUz ?? "").contains(lowercaseName) ||
+          normalizeUzbekSearch(station.nameRu ?? "").contains(lowercaseName) ||
+          normalizeUzbekSearch(station.nameEn ?? "").contains(lowercaseName)) {
         results.add(station);
       }
     }
@@ -812,8 +815,8 @@ class MetroCache {
       final key = transferPartnerId == null
           ? "$stationId"
           : stationId < transferPartnerId
-              ? "$stationId:$transferPartnerId"
-              : "$transferPartnerId:$stationId";
+          ? "$stationId:$transferPartnerId"
+          : "$transferPartnerId:$stationId";
 
       if (seenKeys.add(key)) result.add(station);
     }

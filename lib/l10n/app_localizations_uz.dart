@@ -15,43 +15,43 @@ class AppLocalizationsUz extends AppLocalizations {
   String get favorites => 'Sevimlilar';
 
   @override
-  String get add_to_favorites => 'Sevimlilariga qo\'shish';
+  String get add_to_favorites => 'Sevimlilariga qöşiş';
 
   @override
-  String get added_to_favorites => 'Sevimlilariga qo\'shildi';
+  String get added_to_favorites => 'Sevimlilariga qöşildi';
 
   @override
-  String get removed_from_favorites => 'Sevimlilardan o\'chirildi';
+  String get removed_from_favorites => 'Sevimlilardan öçirildi';
 
   @override
-  String get remove_from_favorites => 'Sevimlilardan o\'chirish';
+  String get remove_from_favorites => 'Sevimlilardan öçiriş';
 
   @override
-  String get edit => 'Tahrirlash';
+  String get edit => 'Tahrirlaş';
 
   @override
-  String get share => 'Ulashish';
+  String get share => 'Ulaşiş';
 
   @override
-  String get complain => 'Shikoyat qilish';
+  String get complain => 'Şikoyat qiliş';
 
   @override
-  String get sign_in => 'Kirish';
+  String get sign_in => 'Kiriş';
 
   @override
   String get location => 'Tuman';
 
   @override
-  String get create_listing => 'Yaratish';
+  String get create_listing => 'Yaratiş';
 
   @override
   String get profile => 'Profil';
 
   @override
-  String get role_tenant => 'Ijarachi';
+  String get role_tenant => 'Ijaraçi';
 
   @override
-  String get role_landlord => 'Ijaraga beruvchi';
+  String get role_landlord => 'Ijaraga beruvçi';
 
   @override
   String get role_manager => 'Menejer';
@@ -63,24 +63,24 @@ class AppLocalizationsUz extends AppLocalizations {
   String get role_admin => 'Administrator';
 
   @override
-  String get role_service_provider => 'Xizmat koʻrsatuvchi';
+  String get role_service_provider => 'Xizmat körsatuvçi';
 
   @override
   String get role_service_requester => 'Xizmatga ehtiyoji bor';
 
   @override
-  String get profile_completion => 'Profil to\'ldirilishi';
+  String get profile_completion => 'Profil töldirilişi';
 
   @override
   String get profile_completion_hint =>
-      'Profil to\'liq bo\'lsa, mosliklar aniqroq va qo\'shnichilik qulayroq bo\'ladi.';
+      'Profil töliq bölsa, mosliklar aniqroq va qöşniçilik qulayroq böladi.';
 
   @override
-  String get complete_profile_prompt_title => 'Profilni to\'ldiring';
+  String get complete_profile_prompt_title => 'Profilni töldiring';
 
   @override
   String get complete_profile_prompt_body =>
-      'Turmush tarzi bo\'yicha xohishlarni qo\'shing, mosliklar yaxshilanadi.';
+      'Turmuş tarzi böyiça xohişlarni qöşing, mosliklar yaxşilanadi.';
 
   @override
   String complete_profile_prompt_more(String count) {
@@ -88,14 +88,14 @@ class AppLocalizationsUz extends AppLocalizations {
   }
 
   @override
-  String get complete_profile_prompt_cta => 'Hozir to\'ldirish';
+  String get complete_profile_prompt_cta => 'Hozir töldiriş';
 
   @override
   String get complete_profile_prompt_later => 'Keyinroq';
 
   @override
   String get group_join_requires_profile =>
-      'Bu guruhga qo\'shilishdan oldin profilingizni to\'ldiring.';
+      'Bu guruhga qöşilişdan oldin profilingizni töldiring.';
 
   @override
   String get compatibility_title => 'Siz bilan moslik:';
@@ -112,7 +112,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get compatibility_calculating => 'Moslik hisoblanmoqda...';
 
   @override
-  String get compatibility_sign_in => 'Moslikni ko\'rish uchun tizimga kiring';
+  String get compatibility_sign_in => 'Moslikni köriş uçun tizimga kiring';
 
   @override
   String get na => 'N/A';
@@ -144,25 +144,25 @@ class AppLocalizationsUz extends AppLocalizations {
   String get welcome => 'Salom';
 
   @override
-  String get user => 'Foydalanuvchi';
+  String get user => 'Foydalanuvçi';
 
   @override
-  String get welcome_title => 'UyDosh ga xush kelibsiz';
+  String get welcome_title => 'UyDosh ga xuş kelibsiz';
 
   @override
   String get welcome_subtitle => 'Mukammal xonadon yoki turar joy toping';
 
   @override
-  String get splash_subtitle => 'KELING BIRGA YASHAYMIZ!';
+  String get splash_subtitle => 'KELING BIRGA YAŞAYMIZ!';
 
   @override
   String get search_results => 'Qidiruv natijalari';
 
   @override
-  String get close => 'Yopish';
+  String get close => 'Yopiş';
 
   @override
-  String get cancel => 'Bekor qilish';
+  String get cancel => 'Bekor qiliş';
 
   @override
   String get done => 'Tayyor';
@@ -175,11 +175,11 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get privacy_policy_body =>
-      'Maxfiylik siyosatini bu yerda o‘qing:\nhttps://uydoshtech.github.io/privacy-policy.html';
+      'Maxfiylik siyosatini bu yerda öqing:\nhttps://uydoshtech.github.io/privacy-policy.html';
 
   @override
   String get user_license_agreement_title =>
-      'Foydalanuvchi litsenziya shartnomasi';
+      'Foydalanuvçi litsenziya şartnomasi';
 
   @override
   String get loading => 'Yuklanmoqda';
@@ -200,7 +200,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get loading_map => 'Xarita yuklanmoqda...';
 
   @override
-  String get map_web_preview => 'Veb koʻrinish';
+  String get map_web_preview => 'Veb köriniş';
 
   @override
   String metro_station_walk_area_label(int minutes) {
@@ -214,61 +214,61 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String map_walk_radius_button_tooltip(int minutes) {
-    return 'Yurish radiusi: $minutes daqiqa';
+    return 'Yuriş radiusi: $minutes daqiqa';
   }
 
   @override
-  String get open_map_view => 'Xaritani ochish';
+  String get open_map_view => 'Xaritani oçiş';
 
   @override
-  String get open_feed_view => 'Lentani ochish';
+  String get open_feed_view => 'Lentani oçiş';
 
   @override
   String get choose_filters => 'Iltimos, filtr tanlang';
 
   @override
-  String get map_location_prompt_title => 'Joylashuvimni ko‘rsatish';
+  String get map_location_prompt_title => 'Joylaşuvimni körsatiş';
 
   @override
-  String get map_location_prompt_action => 'Joylashuvdan foydalanish';
+  String get map_location_prompt_action => 'Joylaşuvdan foydalaniş';
 
   @override
-  String get map_update_my_location => 'Joylashuvimni yangilash';
+  String get map_update_my_location => 'Joylaşuvimni yangilaş';
 
   @override
-  String get permission_location_title => 'E\'lonlarni xaritada ko‘ring';
+  String get permission_location_title => 'E\'lonlarni xaritada köring';
 
   @override
   String get permission_location_body =>
-      'UyDosh xarita tajribasini ochishi va yaqin e\'lonlarga nisbatan qayerda ekaningizni ko‘rsatishi uchun joylashuvga ruxsat bering.';
+      'UyDosh xarita tajribasini oçişi va yaqin e\'lonlarga nisbatan qayerda ekaningizni körsatişi uçun joylaşuvga ruxsat bering.';
 
   @override
-  String get permission_location_cta => 'Davom etish';
+  String get permission_location_cta => 'Davom etiş';
 
   @override
   String get permission_location_denied_body =>
-      'Joylashuvga kirish Sozlamalarda o‘chirilgan. Xaritani yoqish uchun Sozlamalarni oching.';
+      'Joylaşuvga kiriş Sozlamalarda öçirilgan. Xaritani yoqiş uçun Sozlamalarni oçing.';
 
   @override
-  String get show_district_layer => 'Tumanlar qatlamini ko‘rsatish';
+  String get show_district_layer => 'Tumanlar qatlamini körsatiş';
 
   @override
-  String get hide_district_layer => 'Tumanlar qatlamini yashirish';
+  String get hide_district_layer => 'Tumanlar qatlamini yaşiriş';
 
   @override
-  String get show_metro_stations_layer => 'Metro bekatlarini ko‘rsatish';
+  String get show_metro_stations_layer => 'Metro bekatlarini körsatiş';
 
   @override
-  String get hide_metro_stations_layer => 'Metro bekatlarini yashirish';
+  String get hide_metro_stations_layer => 'Metro bekatlarini yaşiriş';
 
   @override
-  String get metro_layer_select_line => 'Metro liniyasini tanlash';
+  String get metro_layer_select_line => 'Metro liniyasini tanlaş';
 
   @override
-  String get metro_layer_off => 'Metro bekatlari yo‘q';
+  String get metro_layer_off => 'Metro bekatlari yöq';
 
   @override
-  String get metro_layer_all_stations => 'Barcha metro bekatlari';
+  String get metro_layer_all_stations => 'Barça metro bekatlari';
 
   @override
   String get metro_line_1 => '1-liniya';
@@ -283,35 +283,35 @@ class AppLocalizationsUz extends AppLocalizations {
   String get metro_line_4 => '4-liniya';
 
   @override
-  String get show_universities_layer => 'Universitetlarni ko‘rsatish';
+  String get show_universities_layer => 'Universitetlarni körsatiş';
 
   @override
-  String get hide_universities_layer => 'Universitetlarni yashirish';
+  String get hide_universities_layer => 'Universitetlarni yaşiriş';
 
   @override
-  String get switch_to_dark_map => 'Xaritani qorong‘i rejimga o‘tkazish';
+  String get switch_to_dark_map => 'Xaritani qoronği rejimga ötkaziş';
 
   @override
-  String get switch_to_light_map => 'Xaritani yorug‘ rejimga o‘tkazish';
+  String get switch_to_light_map => 'Xaritani yoruğ rejimga ötkaziş';
 
   @override
-  String get show_grocery_stores_layer => 'Oziq-ovqat do‘konlarini ko‘rsatish';
+  String get show_grocery_stores_layer => 'Oziq-ovqat dökonlarini körsatiş';
 
   @override
-  String get hide_grocery_stores_layer => 'Oziq-ovqat do‘konlarini yashirish';
+  String get hide_grocery_stores_layer => 'Oziq-ovqat dökonlarini yaşiriş';
 
   @override
-  String get show_bus_stops_layer => 'Avtobus bekatlarini ko‘rsatish';
+  String get show_bus_stops_layer => 'Avtobus bekatlarini körsatiş';
 
   @override
-  String get hide_bus_stops_layer => 'Avtobus bekatlarini yashirish';
+  String get hide_bus_stops_layer => 'Avtobus bekatlarini yaşiriş';
 
   @override
   String get error => 'Xatolik';
 
   @override
   String get error_loading_listing_details =>
-      'E\'lon tafsilotlarini yuklashda xatolik';
+      'E\'lon tafsilotlarini yuklaşda xatolik';
 
   @override
   String get error_listing_not_loaded => 'E\'lon hali yuklanmagan';
@@ -321,17 +321,17 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get error_sharing_listing =>
-      'E\'loni ulashib bo\'lmadi. Qayta urinib ko\'ring.';
+      'E\'loni ulaşib bölmadi. Qayta urinib köring.';
 
   @override
-  String get error_loading_profile => 'Profildi yuklash imkoni yo\'q';
+  String get error_loading_profile => 'Profildi yuklaş imkoni yöq';
 
   @override
-  String get error_internet_connection => 'Internet aloqangizni tekshiring';
+  String get error_internet_connection => 'Internet aloqangizni tekşiring';
 
   @override
   String get error_resource_conflict =>
-      'Siz bu e\'lon haqida allaqachon shikoyat qilgansiz.';
+      'Siz bu e\'lon haqida allaqaçon şikoyat qilgansiz.';
 
   @override
   String get conversations => 'Xabarlar';
@@ -340,50 +340,50 @@ class AppLocalizationsUz extends AppLocalizations {
   String get messages => 'Xabarlar';
 
   @override
-  String get chat => 'Chat';
+  String get chat => 'Çat';
 
   @override
   String chat_with(String name) {
-    return '$name bilan chat';
+    return '$name bilan çat';
   }
 
   @override
-  String get profile_interlocutor => 'Suhbatdosh profili';
+  String get profile_interlocutor => 'Suhbatdoş profili';
 
   @override
-  String get view_listing => 'E\'lonni ko\'rish';
+  String get view_listing => 'E\'lonni köriş';
 
   @override
-  String get view_group => 'Guruhni ko\'rish';
+  String get view_group => 'Guruhni köriş';
 
   @override
   String get menu_messages => 'Xabarlar';
 
   @override
   String get notifications_alerts_explainer =>
-      'Bu yerda sizning ogohlantirishlaringiz.\nMos uy-joy yoki qo‘shni paydo bo‘lishi bilanoq — sizga push-bildirishnoma yuboramiz.';
+      'Bu yerda sizning ogohlantirişlaringiz.\nMos uy-joy yoki qöşni paydo bölişi bilanoq — sizga puş-bildirişnoma yuboramiz.';
 
   @override
   String get notifications_alerts_explainer_enabled =>
-      'Bildirishnomalar yoqilgan.\n\nBu yerda sizning ogohlantirishlaringiz. Mos uy-joy yoki qo‘shni paydo bo‘lishi bilanoq — sizga push-bildirishnoma yuboramiz.';
+      'Bildirişnomalar yoqilgan.\n\nBu yerda sizning ogohlantirişlaringiz. Mos uy-joy yoki qöşni paydo bölişi bilanoq — sizga puş-bildirişnoma yuboramiz.';
 
   @override
-  String get notifications_open_settings => 'Sozlamalarni ochish';
+  String get notifications_open_settings => 'Sozlamalarni oçiş';
 
   @override
   String get type_message => 'Xabar yozing...';
 
   @override
-  String get conversation_created => 'Suhbat boshlandi';
+  String get conversation_created => 'Suhbat boşlandi';
 
   @override
-  String get conversation_failed => 'Suhbat boshlanmadi';
+  String get conversation_failed => 'Suhbat boşlanmadi';
 
   @override
-  String get no_conversations => 'Hali suhbatlar yo\'q';
+  String get no_conversations => 'Hali suhbatlar yöq';
 
   @override
-  String get no_messages => 'Hali xabarlar yo\'q';
+  String get no_messages => 'Hali xabarlar yöq';
 
   @override
   String get no_messages_description =>
@@ -391,14 +391,14 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get error_not_authenticated =>
-      'Suhbatni boshlash uchun tizimga kiring';
+      'Suhbatni boşlaş uçun tizimga kiring';
 
   @override
-  String get error_cannot_message_self => 'O\'zingizga xabar yubora olmaysiz';
+  String get error_cannot_message_self => 'Özingizga xabar yubora olmaysiz';
 
   @override
   String get start_conversation_from_listing =>
-      'Xabar almashishni boshlash uchun e\'londan suhbatni boshlang';
+      'Xabar almaşişni boşlaş uçun e\'londan suhbatni boşlang';
 
   @override
   String get today => 'Bugun';
@@ -407,7 +407,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get tomorrow => 'Ertaga';
 
   @override
-  String get yesterday => 'Kecha';
+  String get yesterday => 'Keça';
 
   @override
   String in_days(String days) {
@@ -415,183 +415,183 @@ class AppLocalizationsUz extends AppLocalizations {
   }
 
   @override
-  String get monday => 'Dushanba';
+  String get monday => 'Duşanba';
 
   @override
-  String get tuesday => 'Seshanba';
+  String get tuesday => 'Seşanba';
 
   @override
-  String get wednesday => 'Chorshanba';
+  String get wednesday => 'Çorşanba';
 
   @override
-  String get thursday => 'Payshanba';
+  String get thursday => 'Payşanba';
 
   @override
   String get friday => 'Juma';
 
   @override
-  String get saturday => 'Shanba';
+  String get saturday => 'Şanba';
 
   @override
-  String get sunday => 'Yakshanba';
+  String get sunday => 'Yakşanba';
 
   @override
   String get now => 'hozir';
 
   @override
   String get send_first_message =>
-      'Suhbatni boshlash uchun birinchi xabaringizni yuboring';
+      'Suhbatni boşlaş uçun birinçi xabaringizni yuboring';
 
   @override
-  String get opening_existing_conversation => 'Mavjud suhbatni ochish';
+  String get opening_existing_conversation => 'Mavjud suhbatni oçiş';
 
   @override
-  String get chat_security_ribbon_title => 'Xavfsizlik bo‘yicha maslahatlar';
+  String get chat_security_ribbon_title => 'Xavfsizlik böyiça maslahatlar';
 
   @override
   String get chat_security_ribbon_body =>
-      'Suhbatni UyDosh’da olib boring. Uchrashib, tafsilotlarni tekshirmaguncha oldindan to‘lov yubormang va tasdiqlash kodlarini ulashmang.';
+      'Suhbatni UyDosh’da olib boring. Uçraşib, tafsilotlarni tekşirmagunça oldindan tölov yubormang va tasdiqlaş kodlarini ulaşmang.';
 
   @override
-  String get chat_safety_warning_title_high => 'Ehtiyot bo‘ling';
+  String get chat_safety_warning_title_high => 'Ehtiyot böling';
 
   @override
-  String get chat_safety_warning_title_medium => 'Diqqatli bo‘ling';
+  String get chat_safety_warning_title_medium => 'Diqqatli böling';
 
   @override
   String get chat_safety_warning_fallback =>
-      'Bu suhbat xavfli bo‘lishi mumkin. Oldindan to‘lovdan saqlaning va muloqotni platformada davom eting.';
+      'Bu suhbat xavfli bölişi mumkin. Oldindan tölovdan saqlaning va muloqotni platformada davom eting.';
 
   @override
   String get chat_safety_reason_deposit_to_reserve_room =>
-      'Ular xonani “band qilish” uchun depozit so‘rayapti.';
+      'Ular xonani “band qiliş” uçun depozit sörayapti.';
 
   @override
   String get chat_safety_reason_suspicious_link =>
-      'Ular shubhali havola yuborayapti.';
+      'Ular şubhali havola yuborayapti.';
 
   @override
   String get chat_safety_reason_off_platform =>
-      'Ular suhbatni platformadan tashqariga olib chiqmoqchi.';
+      'Ular suhbatni platformadan taşqariga olib çiqmoqçi.';
 
   @override
   String get chat_safety_reason_otp_code =>
-      'Ular tasdiqlash kodini (OTP/SMS) so‘rayapti.';
+      'Ular tasdiqlaş kodini (OTP/SMS) sörayapti.';
 
   @override
   String get chat_safety_reason_payment_request =>
-      'Ular oldindan to‘lov yoki to‘lov ma’lumotlarini so‘rayapti.';
+      'Ular oldindan tölov yoki tölov ma’lumotlarini sörayapti.';
 
   @override
-  String get quick_question_room_available => 'Xona bo\'shmi?';
+  String get quick_question_room_available => 'Xona böşmi?';
 
   @override
-  String get quick_question_move_in_date => 'Ko\'chib kelish sanasi qachon?';
+  String get quick_question_move_in_date => 'Köçib keliş sanasi qaçon?';
 
   @override
   String get any_date => 'Har qanday sanasi';
 
   @override
-  String get quick_question_people_living => 'Kvartiraga necha kishi yashaydi?';
+  String get quick_question_people_living => 'Kvartiraga neça kişi yaşaydi?';
 
   @override
   String get quick_question_total_price =>
-      'Kommunal xarajatlar bilan umumiy narxi qancha?';
+      'Kommunal xarajatlar bilan umumiy narxi qança?';
 
   @override
   String get quick_question_can_visit_soon =>
-      'Yaqin kunlarda ko\'rish uchun kelsam bo\'ladimi?';
+      'Yaqin kunlarda köriş uçun kelsam böladimi?';
 
   @override
   String get quick_question_roommate_still_searching =>
-      'Hali ham xonadosh qidiryapsizmi?';
+      'Hali ham xonadoş qidiryapsizmi?';
 
   @override
   String get quick_question_roommate_move_in_date =>
-      'Xonadosh qachon ko\'chib kelishi mumkin?';
+      'Xonadoş qaçon köçib kelişi mumkin?';
 
   @override
   String get quick_question_roommate_household =>
-      'Hozir kvartirada kimlar yashaydi?';
+      'Hozir kvartirada kimlar yaşaydi?';
 
   @override
   String get quick_question_roommate_rent_terms =>
-      'Ijara va kommunal to\'lovlar qanday bo\'ladi?';
+      'Ijara va kommunal tölovlar qanday böladi?';
 
   @override
   String get quick_question_roommate_meet_soon =>
-      'Suhbatlashish yoki uchrashish mumkinmi?';
+      'Suhbatlaşiş yoki uçraşiş mumkinmi?';
 
   @override
   String get quick_question_seeker_move_in_when =>
-      'Qachon ko\'chib kelmoqchisiz?';
+      'Qaçon köçib kelmoqçisiz?';
 
   @override
-  String get quick_question_seeker_budget => 'Byudjetingiz qancha?';
+  String get quick_question_seeker_budget => 'Byudjetingiz qança?';
 
   @override
   String get quick_question_seeker_how_long =>
-      'Qancha muddatga ijaraga qidiryapsiz?';
+      'Qança muddatga ijaraga qidiryapsiz?';
 
   @override
   String get quick_question_seeker_about_you =>
-      'O\'zingiz haqingizda biroz gapirib bering?';
+      'Özingiz haqingizda biroz gapirib bering?';
 
   @override
-  String get quick_question_generic_price => 'Narxi qancha?';
+  String get quick_question_generic_price => 'Narxi qança?';
 
   @override
   String get quick_question_generic_whats_included => 'Narxga nimalar kiradi?';
 
   @override
   String get quick_question_generic_when_available =>
-      'Qachon bo\'sh vaqtingiz bor?';
+      'Qaçon böş vaqtingiz bor?';
 
   @override
   String get quick_question_generic_how_soon =>
-      'Qanchalik tez boshlash mumkin?';
+      'Qançalik tez boşlaş mumkin?';
 
   @override
   String get quick_question_generic_arrangement =>
-      'Qanday tashkil qilish qulay?';
+      'Qanday taşkil qiliş qulay?';
 
   @override
   String get quick_question_generic_clarify_details =>
-      'Tafsilotlarni aniqlashtirsak bo\'ladimi?';
+      'Tafsilotlarni aniqlaştirsak böladimi?';
 
   @override
-  String get quick_question_offerer_scope => 'Aynan nima qilish kerak?';
+  String get quick_question_offerer_scope => 'Aynan nima qiliş kerak?';
 
   @override
   String get quick_question_offerer_deadline =>
-      'Buni qachongacha tugatish kerak?';
+      'Buni qaçongaça tugatiş kerak?';
 
   @override
-  String get quick_question_offerer_where => 'Bu qayerda bo\'lishi kerak?';
+  String get quick_question_offerer_where => 'Bu qayerda bölişi kerak?';
 
   @override
   String get quick_question_offerer_budget =>
-      'Qancha byudjet bo\'lishini o\'ylagansiz?';
+      'Qança byudjet bölişini öylagansiz?';
 
   @override
   String get quick_question_offerer_materials =>
-      'Materiallarni o\'zingiz taminlaysizmi, yoki men olib kelamanmi?';
+      'Materiallarni özingiz taminlaysizmi, yoki men olib kelamanmi?';
 
   @override
   String get quick_question_offerer_visit =>
-      'Baholash uchun qisqa qo\'ng\'iroq yoki ko\'rish belgilash mumkinmi?';
+      'Baholaş uçun qisqa qönğiroq yoki köriş belgilaş mumkinmi?';
 
   @override
-  String get private_room => 'Shaxsiy xona';
+  String get private_room => 'Şaxsiy xona';
 
   @override
-  String get private_room_only => 'Shaxsiy xona';
+  String get private_room_only => 'Şaxsiy xona';
 
   @override
   String get with_photo => 'Surat bilan';
 
   @override
-  String get search_filter_private_room => 'Shaxsiy xona';
+  String get search_filter_private_room => 'Şaxsiy xona';
 
   @override
   String get search_filter_with_photo => 'Suratli';
@@ -603,70 +603,70 @@ class AppLocalizationsUz extends AppLocalizations {
   String get conversations_count => 'suhbat';
 
   @override
-  String get incoming => 'Kiruvchi';
+  String get incoming => 'Kiruvçi';
 
   @override
-  String get outgoing => 'Chiquvchi';
+  String get outgoing => 'Çiquvçi';
 
   @override
-  String get no_incoming_conversations => 'Kiruvchi suhbatlar yo\'q';
+  String get no_incoming_conversations => 'Kiruvçi suhbatlar yöq';
 
   @override
-  String get no_outgoing_conversations => 'Chiquvchi suhbatlar yo\'q';
+  String get no_outgoing_conversations => 'Çiquvçi suhbatlar yöq';
 
   @override
   String get no_incoming_conversations_description =>
       'Sizning e\'lonlaringiz haqida hali xabar olmadingiz';
 
   @override
-  String get retry => 'Qayta urinish';
+  String get retry => 'Qayta uriniş';
 
   @override
-  String get back_to_listing => 'E\'longa qaytish';
+  String get back_to_listing => 'E\'longa qaytiş';
 
   @override
-  String get load_more => 'Ko\'proq yuklash';
+  String get load_more => 'Köproq yuklaş';
 
   @override
   String get error_generic => 'Xatolik yuz berdi';
 
   @override
   String error_loading_regions(String error) {
-    return 'Tumanlarni yuklashda xatolik: $error';
+    return 'Tumanlarni yuklaşda xatolik: $error';
   }
 
   @override
   String error_loading_universities(String error) {
-    return 'Universitetlarni yuklashda xatolik: $error';
+    return 'Universitetlarni yuklaşda xatolik: $error';
   }
 
   @override
   String get error_creating_listing =>
-      'E\'lon yaratishda xatolik. Iltimos, qayta urinib ko\'ring.';
+      'E\'lon yaratişda xatolik. Iltimos, qayta urinib köring.';
 
   @override
-  String get error_updating_listing => 'E\'loni yangilashda xatolik';
+  String get error_updating_listing => 'E\'loni yangilaşda xatolik';
 
   @override
-  String get error_uploading_photos => 'Fotosuratlarni yuklashda xatolik';
+  String get error_uploading_photos => 'Fotosuratlarni yuklaşda xatolik';
 
   @override
   String get error_deactivating_listing =>
-      'E\'lonni deaktivlashtirishda xatolik';
+      'E\'lonni deaktivlaştirişda xatolik';
 
   @override
   String error_creating_profile(String error) {
-    return 'Profil yaratishda xatolik: $error';
+    return 'Profil yaratişda xatolik: $error';
   }
 
   @override
   String error_updating_profile(String error) {
-    return 'Profildi yangilashda xatolik: $error';
+    return 'Profildi yangilaşda xatolik: $error';
   }
 
   @override
   String error_opening_edit_screen(String error) {
-    return 'Tahrirlash ekranini ochishda xatolik: $error';
+    return 'Tahrirlaş ekranini oçişda xatolik: $error';
   }
 
   @override
@@ -675,7 +675,7 @@ class AppLocalizationsUz extends AppLocalizations {
   }
 
   @override
-  String get image_load_error => 'Rasmni yuklashda xatolik';
+  String get image_load_error => 'Rasmni yuklaşda xatolik';
 
   @override
   String get listing_created_success => 'E\'lon muvaffaqiyatli yaratildi!';
@@ -685,10 +685,10 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get room_scan_instructions =>
-      'Xonani LiDAR yordamida skanerlang (iPhone Pro yoki mos iPad). Tugagach, model e\'loningizga yuklanadi.';
+      'Xonani LiDAR yordamida skanerlang (iPhone Pro yoki mos iPad). Tugagaç, model e\'loningizga yuklanadi.';
 
   @override
-  String get room_scan_start => 'Skanlashni boshlash';
+  String get room_scan_start => 'Skanlaşni boşlaş';
 
   @override
   String get room_scan_uploading => 'Yuklanmoqda…';
@@ -698,46 +698,46 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get room_scan_cancelled =>
-      'Skan qilinmadi. Qayta urinish uchun «Boshlash»ni bosing.';
+      'Skan qilinmadi. Qayta uriniş uçun «Boşlaş»ni bosing.';
 
   @override
   String get room_scan_error =>
-      'Skanni saqlab bo\'lmadi. Qayta urinib ko\'ring.';
+      'Skanni saqlab bölmadi. Qayta urinib köring.';
 
   @override
   String get room_scan_not_supported =>
-      '3D skan uchun LiDARli iPhone yoki iPad kerak.';
+      '3D skan uçun LiDARli iPhone yoki iPad kerak.';
 
   @override
   String get room_scan_disabled_globally =>
-      '3D xona skanlash ilova sozlamalarida o\'chirilgan. Keyinroq yana yoqilishi mumkin.';
+      '3D xona skanlaş ilova sozlamalarida öçirilgan. Keyinroq yana yoqilişi mumkin.';
 
   @override
-  String get add_room_scan_3d => '3D xona skanini qo\'shish';
+  String get add_room_scan_3d => '3D xona skanini qöşiş';
 
   @override
-  String get replace_room_scan_3d => '3D xona skanini almashtirish';
+  String get replace_room_scan_3d => '3D xona skanini almaştiriş';
 
   @override
   String get room_scan_examples_label => 'Skan namunalari';
 
   @override
-  String get skip => 'O\'tkazib yuborish';
+  String get skip => 'Ötkazib yuboriş';
 
   @override
   String get listing_updated_success => 'E\'lon muvaffaqiyatli yangilandi';
 
   @override
-  String get profile_completed_success => 'Profil muvaffaqiyatli to\'ldirildi!';
+  String get profile_completed_success => 'Profil muvaffaqiyatli töldirildi!';
 
   @override
   String get profile_updated_success => 'Profil muvaffaqiyatli yangilandi';
 
   @override
-  String get favorite_added_success => 'Sevimlilar qo\'shildi';
+  String get favorite_added_success => 'Sevimlilar qöşildi';
 
   @override
-  String get favorite_removed_success => 'Sevimlilardan o\'chirildi';
+  String get favorite_removed_success => 'Sevimlilardan öçirildi';
 
   @override
   String get successfully_signed_in_google =>
@@ -748,7 +748,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get my_listings_empty_state =>
-      'Siz hali hech qanday e\'lon yaratmagansiz.';
+      'Siz hali heç qanday e\'lon yaratmagansiz.';
 
   @override
   String get no_locations_available => 'Tumanlar mavjud emas';
@@ -761,14 +761,14 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get try_refreshing =>
-      'Yangilashni sinab ko\'ring yoki keyinroq tekshiring';
+      'Yangilaşni sinab köring yoki keyinroq tekşiring';
 
   @override
   String get try_refining_search =>
-      'Qidiruv mezonlarini aniqlashni sinab ko\'ring';
+      'Qidiruv mezonlarini aniqlaşni sinab köring';
 
   @override
-  String get refine_search => 'Qidiruvni aniqlash';
+  String get refine_search => 'Qidiruvni aniqlaş';
 
   @override
   String get select_metro_line => 'Liniyani tanlang';
@@ -777,7 +777,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get select_metro_line_title => 'Metro\nliniyasini tanlang';
 
   @override
-  String get metro_line_abbr => 'yo\'n.';
+  String get metro_line_abbr => 'yön.';
 
   @override
   String get metro_station_abbr => 'bek.';
@@ -790,12 +790,12 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String all_stations_count(String count) {
-    return 'Barcha $count bekat';
+    return 'Barça $count bekat';
   }
 
   @override
   String all_stations_explanation(String line, String count) {
-    return '<b>$line</b> liniyasining barcha <b>$count</b> bekatlari bo\'ylab qidiruv';
+    return '<b>$line</b> liniyasining barça <b>$count</b> bekatlari böylab qidiruv';
   }
 
   @override
@@ -805,18 +805,18 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get metro_tutorial_search_hint =>
-      'Metro liniyasi bo\'ylab yoki alohida bekatlar bo\'yicha qidiruv.';
+      'Metro liniyasi böylab yoki alohida bekatlar böyiça qidiruv.';
 
   @override
   String get metro_tutorial_line_hint =>
-      'Barcha metro liniyasi stansiyalarida e\'lonlarni qidiring';
+      'Barça metro liniyasi stansiyalarida e\'lonlarni qidiring';
 
   @override
   String get metro_tutorial_station_hint =>
-      'Muayyan metro stansiyalari bo\'yicha qidiruv';
+      'Muayyan metro stansiyalari böyiça qidiruv';
 
   @override
-  String get metro_tutorial_tap_to_continue => 'Davom etish uchun bosing';
+  String get metro_tutorial_tap_to_continue => 'Davom etiş uçun bosing';
 
   @override
   String get select_region => 'Tumanni tanlang';
@@ -826,7 +826,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get select_region_profile_creation_description =>
-      'Vataningizdagi odamlarni topishga yordam beramiz.';
+      'Vataningizdagi odamlarni topişga yordam beramiz.';
 
   @override
   String get select_university => 'Universitetni tanlang';
@@ -839,27 +839,27 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get select_theme_description =>
-      'Ilova uchun o\'zingizning mavzuni tanlang';
+      'Ilova uçun özingizning mavzuni tanlang';
 
   @override
   String get please_complete_previous_steps =>
-      'Iltimos, avval oldingi qadamlarni bajarib bo\'ling';
+      'Iltimos, avval oldingi qadamlarni bajarib böling';
 
   @override
   String get please_complete_all_fields =>
-      'Iltimos, barcha maydonlarni to\'ldiring';
+      'Iltimos, barça maydonlarni töldiring';
 
   @override
   String get please_select_university => 'Iltimos, universitetni tanlang';
 
   @override
-  String get tap_to_select_region => 'Tumanni tanlash uchun bosing';
+  String get tap_to_select_region => 'Tumanni tanlaş uçun bosing';
 
   @override
   String get no_regions_available => 'Tumanlar mavjud emas';
 
   @override
-  String get refresh => 'Yangilash';
+  String get refresh => 'Yangilaş';
 
   @override
   String get actions => 'Harakatlar';
@@ -868,24 +868,24 @@ class AppLocalizationsUz extends AppLocalizations {
   String get view_profile => 'Profil';
 
   @override
-  String get deactivate_listing => 'Deaktivlashtirish';
+  String get deactivate_listing => 'Deaktivlaştiriş';
 
   @override
   String get deactivate_listing_confirmation =>
-      'Bu e\'loni deaktivlashtirishni xohlaysizmi? U boshqa foydalanuvchilarga ko\'rinmaydi.';
+      'Bu e\'loni deaktivlaştirişni xohlaysizmi? U boşqa foydalanuvçilarga körinmaydi.';
 
   @override
-  String get deactivate => 'Deaktivlashtirish';
+  String get deactivate => 'Deaktivlaştiriş';
 
   @override
-  String get activate_listing => 'E\'lonni aktivlashtirish';
+  String get activate_listing => 'E\'lonni aktivlaştiriş';
 
   @override
   String get activate_listing_confirmation =>
-      'Bu e\'loni aktivlashtirishni xohlaysizmi? U boshqa foydalanuvchilarga ko\'rinadi.';
+      'Bu e\'loni aktivlaştirişni xohlaysizmi? U boşqa foydalanuvçilarga körinadi.';
 
   @override
-  String get activate => 'Aktivlashtirish';
+  String get activate => 'Aktivlaştiriş';
 
   @override
   String get listing_active => 'Aktiv';
@@ -894,32 +894,32 @@ class AppLocalizationsUz extends AppLocalizations {
   String get listing_inactive => 'Noaktiv';
 
   @override
-  String get create_listing_button => 'E\'lon yaratish';
+  String get create_listing_button => 'E\'lon yaratiş';
 
   @override
-  String get update_listing_button => 'E\'loni yangilash';
+  String get update_listing_button => 'E\'loni yangilaş';
 
   @override
-  String get save_changes => 'O\'zgarishlarni saqlash';
+  String get save_changes => 'Özgarişlarni saqlaş';
 
   @override
-  String get unsaved_changes_title => 'Saqlanmagan o\'zgarishlar';
+  String get unsaved_changes_title => 'Saqlanmagan özgarişlar';
 
   @override
   String get unsaved_changes_message =>
-      'Saqlanmagan o\'zgarishlaringiz bor. Hozir chiqsangiz, ular yo\'qoladi.';
+      'Saqlanmagan özgarişlaringiz bor. Hozir çiqsangiz, ular yöqoladi.';
 
   @override
-  String get keep_editing => 'Davom etish';
+  String get keep_editing => 'Davom etiş';
 
   @override
-  String get leave_without_saving => 'Chiqish';
+  String get leave_without_saving => 'Çiqiş';
 
   @override
-  String get confirm => 'Tasdiqlash';
+  String get confirm => 'Tasdiqlaş';
 
   @override
-  String get apply => 'Qoʻllash';
+  String get apply => 'Qöllaş';
 
   @override
   String get next => 'Keyingi';
@@ -928,7 +928,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get back => 'Orqaga';
 
   @override
-  String get complete => 'Tugatish';
+  String get complete => 'Tugatiş';
 
   @override
   String get settings => 'Sozlamalar';
@@ -955,58 +955,58 @@ class AppLocalizationsUz extends AppLocalizations {
   String get theme => 'Mavzu';
 
   @override
-  String get blue_theme => 'Ko\'k';
+  String get blue_theme => 'Kök';
 
   @override
-  String get light_theme => 'Yorug\'';
+  String get light_theme => 'Yoruğ';
 
   @override
   String theme_changed_to(String theme) {
-    return 'Mavzu o\'zgartirildi: $theme';
+    return 'Mavzu özgartirildi: $theme';
   }
 
   @override
   String get theme_color => 'Mavzu rangi';
 
   @override
-  String get switch_theme => 'Mavzuni almashtirish';
+  String get switch_theme => 'Mavzuni almaştiriş';
 
   @override
   String get about_description =>
-      'UyDosh — O\'zbekistonda ijara va xonadoshlar bozori: qidiring, yozishing va ishonch bilan ko\'chishing.';
+      'UyDosh — Özbekistonda ijara va xonadoşlar bozori: qidiring, yozişing va işonç bilan köçişing.';
 
   @override
   String get about_feature_1 =>
-      'Metro, tuman va filtrlar bo\'yicha aqlli qidiruv';
+      'Metro, tuman va filtrlar böyiça aqlli qidiruv';
 
   @override
-  String get about_feature_2 => 'Ilova ichida egalar va xonadoshlar bilan chat';
+  String get about_feature_2 => 'Ilova içida egalar va xonadoşlar bilan çat';
 
   @override
   String get about_feature_3 =>
-      'Mos e\'lonlar paydo bo\'lganda bildirishnomalar';
+      'Mos e\'lonlar paydo bölganda bildirişnomalar';
 
   @override
-  String get about_feature_4 => 'Tekshirilgan e\'lonlar va xavfsiz hamjamiyat';
+  String get about_feature_4 => 'Tekşirilgan e\'lonlar va xavfsiz hamjamiyat';
 
   @override
-  String get location_on_map => 'Xaritadagi joylashuv';
+  String get location_on_map => 'Xaritadagi joylaşuv';
 
   @override
-  String get show_map => 'Xaritani ko\'rsatish';
+  String get show_map => 'Xaritani körsatiş';
 
   @override
-  String get tap_to_load_map => 'Yuklash uchun bosing';
+  String get tap_to_load_map => 'Yuklaş uçun bosing';
 
   @override
-  String get hide_map => 'Xaritani yashirish';
+  String get hide_map => 'Xaritani yaşiriş';
 
   @override
-  String get open_in_yandex_maps => 'Yandex Xaritalarida ochish';
+  String get open_in_yandex_maps => 'Yandex Xaritalarida oçiş';
 
   @override
   String get open_in_yandex_maps_confirmation =>
-      'Brauzerda Yandex Xaritalari ochiladi.';
+      'Brauzerda Yandex Xaritalari oçiladi.';
 
   @override
   String get listing_details => 'Tafsilotlar';
@@ -1020,44 +1020,44 @@ class AppLocalizationsUz extends AppLocalizations {
   String get author => 'Muallif';
 
   @override
-  String get show_details => 'Tafsilotlarni ko\'rsatish';
+  String get show_details => 'Tafsilotlarni körsatiş';
 
   @override
-  String get hide_details => 'Tafsilotlarni yashirish';
+  String get hide_details => 'Tafsilotlarni yaşiriş';
 
   @override
   String listing_views_by_others(String count) {
-    return '$count ko\'rilgan';
+    return '$count körilgan';
   }
 
   @override
-  String get listing_views_stats_title => 'Ko\'rish statistikasi';
+  String get listing_views_stats_title => 'Köriş statistikasi';
 
   @override
-  String get listing_views_stats_empty => 'Hali ko\'rishlar yo\'q';
+  String get listing_views_stats_empty => 'Hali körişlar yöq';
 
   @override
   String get error_loading_view_stats =>
-      'Ko\'rish statistikasini yuklashda xatolik';
+      'Köriş statistikasini yuklaşda xatolik';
 
   @override
-  String get promote_listing => 'Topga chiqarish';
+  String get promote_listing => 'Topga çiqariş';
 
   @override
-  String get remove_from_top => 'Yuqoridan olib tashlash';
+  String get remove_from_top => 'Yuqoridan olib taşlaş';
 
   @override
-  String get feature_listing_success => 'E\'lon yuqoriga ko\'tarildi';
+  String get feature_listing_success => 'E\'lon yuqoriga kötarildi';
 
   @override
-  String get unfeature_listing_success => 'E\'lon yuqoridan olib tashlandi';
+  String get unfeature_listing_success => 'E\'lon yuqoridan olib taşlandi';
 
   @override
-  String get feature_listing_error => 'E\'loni yangilash muvaffaqiyatsiz';
+  String get feature_listing_error => 'E\'loni yangilaş muvaffaqiyatsiz';
 
   @override
   String get error_promotion_once_per_week =>
-      'E\'loni haftada faqat bir marta yuqoriga ko\'tarish mumkin';
+      'E\'loni haftada faqat bir marta yuqoriga kötariş mumkin';
 
   @override
   String get listing_title_hint => 'E\'lon sarlavhasini kiriting';
@@ -1083,7 +1083,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get listing_area_price_insufficient_data =>
-      'Hozircha narx bo‘yicha orientir ko‘rsatish uchun yetarli e’lon yo‘q.';
+      'Hozirça narx böyiça orientir körsatiş uçun yetarli e’lon yöq.';
 
   @override
   String get listing_area_price_unknown_station => 'Bu metro bekati';
@@ -1092,13 +1092,13 @@ class AppLocalizationsUz extends AppLocalizations {
   String get listing_area_price_unknown_district => 'Bu tuman';
 
   @override
-  String get listing_translate_tooltip_en => 'Inglizchaga tarjima qilish';
+  String get listing_translate_tooltip_en => 'Inglizçaga tarjima qiliş';
 
   @override
-  String get listing_translate_tooltip_ru => 'Rus tiliga tarjima qilish';
+  String get listing_translate_tooltip_ru => 'Rus tiliga tarjima qiliş';
 
   @override
-  String get listing_translate_tooltip_uz => 'O‘zbekchaga tarjima qilish';
+  String get listing_translate_tooltip_uz => 'Özbekçaga tarjima qiliş';
 
   @override
   String get listing_show_original_description => 'Asl matn';
@@ -1108,7 +1108,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get listing_translation_error =>
-      'Tarjima qilinmadi. Qayta urinib ko‘ring.';
+      'Tarjima qilinmadi. Qayta urinib köring.';
 
   @override
   String get listing_translation_unavailable => 'Tarjima mavjud emas.';
@@ -1123,27 +1123,27 @@ class AppLocalizationsUz extends AppLocalizations {
   String get chat_translated_from_uz => 'Tarjima: 🇺🇿';
 
   @override
-  String get chat_show_original => 'Asl matnni ko‘rsatish';
+  String get chat_show_original => 'Asl matnni körsatiş';
 
   @override
-  String get chat_show_translation => 'Tarjimani ko‘rsatish';
+  String get chat_show_translation => 'Tarjimani körsatiş';
 
   @override
-  String get chat_edit_message_title => 'Xabarni tahrirlash';
+  String get chat_edit_message_title => 'Xabarni tahrirlaş';
 
   @override
-  String get chat_edit_message_save => 'Saqlash';
+  String get chat_edit_message_save => 'Saqlaş';
 
   @override
-  String get chat_edit_message_cancel => 'Bekor qilish';
+  String get chat_edit_message_cancel => 'Bekor qiliş';
 
   @override
   String get chat_edit_message_once_only =>
-      'Bu xabar uchun bitta tahriringizni allaqachon ishlatgansiz.';
+      'Bu xabar uçun bitta tahriringizni allaqaçon işlatgansiz.';
 
   @override
   String get chat_edit_hold_already_edited_toast =>
-      'Har bir xabarni faqat bir marta o‘zgartirish mumkin — tahriringiz allaqachon saqlangan.';
+      'Har bir xabarni faqat bir marta özgartiriş mumkin — tahriringiz allaqaçon saqlangan.';
 
   @override
   String get chat_message_edited_label => 'Tahrirlangan';
@@ -1152,67 +1152,67 @@ class AppLocalizationsUz extends AppLocalizations {
   String get chat_last_message_sender_you => 'Siz';
 
   @override
-  String get view_similar_results => 'O‘xshash e\'lonlar';
+  String get view_similar_results => 'Öxşaş e\'lonlar';
 
   @override
-  String get listing_detail_nearby_room_offers => 'Uy-joy topish';
+  String get listing_detail_nearby_room_offers => 'Uy-joy topiş';
 
   @override
   String get listing_detail_nearby_room_seekers =>
-      'Yaqin atrofda uy qidiruvchilar';
+      'Yaqin atrofda uy qidiruvçilar';
 
   @override
-  String get listing_detail_nearby_matches => 'Yaqin atrofdagi mos keluvchilar';
+  String get listing_detail_nearby_matches => 'Yaqin atrofdagi mos keluvçilar';
 
   @override
   String get coming_soon => 'Tez orada';
 
   @override
-  String get listing_ai_enhance => 'AI bilan yaxshilash';
+  String get listing_ai_enhance => 'AI bilan yaxşilaş';
 
   @override
   String get listing_ai_enhance_empty => 'Avval tavsif kiriting.';
 
   @override
-  String get listing_ai_enhance_unavailable => 'AI yaxshilash mavjud emas.';
+  String get listing_ai_enhance_unavailable => 'AI yaxşilaş mavjud emas.';
 
   @override
   String get listing_ai_enhance_error =>
-      'Matnni yaxshilab bo‘lmadi. Qayta urinib ko‘ring.';
+      'Matnni yaxşilab bölmadi. Qayta urinib köring.';
 
   @override
-  String get listing_description_template_label => 'Shablon';
+  String get listing_description_template_label => 'Şablon';
 
   @override
   String get listing_description_template_room_needed =>
-      'Xona/qo‘shilish qidiryapman.\nFormat: (alohida/qo‘shilish).\nMuddat: (kirish sanasi + qancha).\nMuhim: (tinchlik/mehmon/uy hayvoni).';
+      'Xona/qöşiliş qidiryapman.\nFormat: (alohida/qöşiliş).\nMuddat: (kiriş sanasi + qança).\nMuhim: (tinçlik/mehmon/uy hayvoni).';
 
   @override
   String get listing_description_template_roommate_needed_male =>
-      'Qo‘shni yigit qidiryapman.\nFormat: (xonada 1–2).\nKim yashaydi: (necha kishi).\nSharoit: (xo‘jayinsiz/xo‘jayinli), (alohida/umumiy xona).\nMuddat: (kirish) + (qancha).';
+      'Qöşni yigit qidiryapman.\nFormat: (xonada 1–2).\nKim yaşaydi: (neça kişi).\nŞaroit: (xöjayinsiz/xöjayinli), (alohida/umumiy xona).\nMuddat: (kiriş) + (qança).';
 
   @override
   String get listing_description_template_roommate_needed_female =>
-      'Qo‘shni qiz qidiryapman.\nFormat: (xonada 1–2).\nKim yashaydi: (necha kishi).\nSharoit: (xo‘jayinsiz/xo‘jayinli), (alohida/umumiy xona).\nMuddat: (kirish) + (qancha).';
+      'Qöşni qiz qidiryapman.\nFormat: (xonada 1–2).\nKim yaşaydi: (neça kişi).\nŞaroit: (xöjayinsiz/xöjayinli), (alohida/umumiy xona).\nMuddat: (kiriş) + (qança).';
 
   @override
   String get listing_description_template_group_forming =>
-      'Guruh bo‘lib ijara olish uchun odam yig‘yapmiz.\nKim kerak: (1–2 kishi, jins/yosh).\nHar kishi budjeti: (summa).\nHudud/metro: (qayerdan qidiramiz).\nFormat: (alohida/umumiy xonalar).\nKirish: (sana + muddat).\nMuhim: (tozalik/tinchlik/mehmon/uy hayvoni).';
+      'Guruh bölib ijara oliş uçun odam yiğyapmiz.\nKim kerak: (1–2 kişi, jins/yoş).\nHar kişi budjeti: (summa).\nHudud/metro: (qayerdan qidiramiz).\nFormat: (alohida/umumiy xonalar).\nKiriş: (sana + muddat).\nMuhim: (tozalik/tinçlik/mehmon/uy hayvoni).';
 
   @override
-  String get listing_type_roommate_needed => 'Xonadosh qidiraman';
+  String get listing_type_roommate_needed => 'Xonadoş qidiraman';
 
   @override
-  String get listing_type_roommate_needed_female => 'Xonadosh qidiraman';
+  String get listing_type_roommate_needed_female => 'Xonadoş qidiraman';
 
   @override
   String get listing_type_room_needed => 'Xonadon kerak';
 
   @override
-  String get title_male_roommate => '#YigitXonadoshQidiramiz';
+  String get title_male_roommate => '#YigitXonadoşQidiramiz';
 
   @override
-  String get title_female_roommate => '#QizXonadoshQidiramiz';
+  String get title_female_roommate => '#QizXonadoşQidiramiz';
 
   @override
   String get title_male_room => '#YigitXonadonQidiramiz';
@@ -1229,17 +1229,17 @@ class AppLocalizationsUz extends AppLocalizations {
   }
 
   @override
-  String get delete_photo => 'Rasmni o\'chirish';
+  String get delete_photo => 'Rasmni öçiriş';
 
   @override
-  String get delete_photo_confirmation => 'Bu rasmni o\'chirishni xohlaysizmi?';
+  String get delete_photo_confirmation => 'Bu rasmni öçirişni xohlaysizmi?';
 
   @override
-  String get photo_deleted_success => 'Rasm muvaffaqiyatli o\'chirildi';
+  String get photo_deleted_success => 'Rasm muvaffaqiyatli öçirildi';
 
   @override
   String get error_deleting_photo =>
-      'Rasmni o\'chirishda xatolik. Iltimos, qayta urinib ko\'ring.';
+      'Rasmni öçirişda xatolik. Iltimos, qayta urinib köring.';
 
   @override
   String get photo_made_primary => 'Rasm asosiy sifatida belgilandi';
@@ -1250,25 +1250,25 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get last_photo_deleted =>
-      'Oxirgi rasm o\'chirildi - hali rasm qolmadi';
+      'Oxirgi rasm öçirildi - hali rasm qolmadi';
 
   @override
-  String get cannot_delete_last_photo => 'Oxirgi rasmni o\'chirib bo\'lmaydi';
+  String get cannot_delete_last_photo => 'Oxirgi rasmni öçirib bölmaydi';
 
   @override
-  String get tap_photo_to_make_primary => 'Rasmni asosiy sifatida belgilash';
+  String get tap_photo_to_make_primary => 'Rasmni asosiy sifatida belgilaş';
 
   @override
-  String get making_primary => 'Asosiy sifatida belgilash...';
+  String get making_primary => 'Asosiy sifatida belgilaş...';
 
   @override
-  String get add_photo => 'Rasm qo\'shish';
+  String get add_photo => 'Rasm qöşiş';
 
   @override
-  String get take_photo => 'Rasm olish';
+  String get take_photo => 'Rasm oliş';
 
   @override
-  String get choose_from_gallery => 'Galereyadan tanlash';
+  String get choose_from_gallery => 'Galereyadan tanlaş';
 
   @override
   String photo_limit_reached(int max) {
@@ -1280,48 +1280,48 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String max_photos_message(int max) {
-    return 'Siz faqat $max tagacha rasm yuklashingiz mumkin. Iltimos, yangi rasmlar qo\'shishdan oldin ba\'zi rasmlarni o\'chiring.';
+    return 'Siz faqat $max tagaça rasm yuklaşingiz mumkin. Iltimos, yangi rasmlar qöşişdan oldin ba\'zi rasmlarni öçiring.';
   }
 
   @override
   String get ok => 'OK';
 
   @override
-  String get delete => 'O\'chirish';
+  String get delete => 'Öçiriş';
 
   @override
-  String get onboarding_title_1 => 'O‘z odamlaringizni toping';
+  String get onboarding_title_1 => 'Öz odamlaringizni toping';
 
   @override
   String get onboarding_subtitle_1 =>
-      'Ishonchli qo‘shnilar, halol e’lonlar\nva ortiqcha odamlarsiz birgalikdagi ijara.';
+      'Işonçli qöşnilar, halol e’lonlar\nva ortiqça odamlarsiz birgalikdagi ijara.';
 
   @override
-  String get onboarding_title_2 => 'Yashash qulay bo‘lgan joydan qidiring';
+  String get onboarding_title_2 => 'Yaşaş qulay bölgan joydan qidiring';
 
   @override
   String get onboarding_subtitle_2 =>
-      'Metro, tuman yoki universitetni tanlang —\nyaqindagi mos kvartiralar va qo‘shnilarni ko‘rsatamiz.';
+      'Metro, tuman yoki universitetni tanlang —\nyaqindagi mos kvartiralar va qöşnilarni körsatamiz.';
 
   @override
-  String get onboarding_title_3 => 'Tuman bo\'yicha qidiruv';
+  String get onboarding_title_3 => 'Tuman böyiça qidiruv';
 
   @override
   String get onboarding_subtitle_3 =>
-      'Toshkent tumanlari bo\'yicha qulay qidiruv';
+      'Toşkent tumanlari böyiça qulay qidiruv';
 
   @override
   String get onboarding_title_4 => 'Rieltorlarsiz va begonalarsiz';
 
   @override
   String get onboarding_subtitle_4 =>
-      'Biz halol hamjamiyat qurmoqdamiz:\ntekshirilgan profillar, shikoyatlar va firibgarlardan himoya.';
+      'Biz halol hamjamiyat qurmoqdamiz:\ntekşirilgan profillar, şikoyatlar va firibgarlardan himoya.';
 
   @override
-  String get onboarding_get_started => 'Boshlash';
+  String get onboarding_get_started => 'Boşlaş';
 
   @override
-  String get onboarding_skip => 'O\'tkazib yuborish';
+  String get onboarding_skip => 'Ötkazib yuboriş';
 
   @override
   String get onboarding_next => 'Keyingi';
@@ -1330,23 +1330,23 @@ class AppLocalizationsUz extends AppLocalizations {
   String get onboarding_back => 'Orqaga';
 
   @override
-  String get onboarding_toggle => 'Boshlash';
+  String get onboarding_toggle => 'Boşlaş';
 
   @override
-  String get onboarding_toggle_description => 'Xush kelish ekrani';
+  String get onboarding_toggle_description => 'Xuş keliş ekrani';
 
   @override
   String get haptic_feedback => 'Haptik javob';
 
   @override
-  String get haptic_feedback_description => 'Bosish va jestlar uchun tebranish';
+  String get haptic_feedback_description => 'Bosiş va jestlar uçun tebraniş';
 
   @override
   String get ui_animations_optimized_for_device =>
-      'Ushbu qurilma uchun optimallashtirilgan';
+      'Uşbu qurilma uçun optimallaştirilgan';
 
   @override
-  String get current_language => 'O\'zbekcha';
+  String get current_language => 'Özbekça';
 
   @override
   String get language => 'Til';
@@ -1358,7 +1358,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get language_russian => 'Русский';
 
   @override
-  String get language_uzbek => 'O\'zbekcha';
+  String get language_uzbek => 'Özbekça';
 
   @override
   String get language_name_english => 'Ingliz tili';
@@ -1367,11 +1367,11 @@ class AppLocalizationsUz extends AppLocalizations {
   String get language_name_russian => 'Rus tili';
 
   @override
-  String get language_name_uzbek => 'O\'zbek tili';
+  String get language_name_uzbek => 'Özbek tili';
 
   @override
   String language_changed_to(String language) {
-    return 'Til o\'zgartirildi: $language';
+    return 'Til özgartirildi: $language';
   }
 
   @override
@@ -1384,7 +1384,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get female => 'Qiz';
 
   @override
-  String get other => 'Boshqa';
+  String get other => 'Boşqa';
 
   @override
   String get university => 'Universitet';
@@ -1415,28 +1415,28 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get open_in_telegram_confirmation =>
-      'Telegram ilova yoki brauzerda ochiladi.';
+      'Telegram ilova yoki brauzerda oçiladi.';
 
   @override
-  String get could_not_open_telegram => 'Telegramni ochib bo\'lmadi';
+  String get could_not_open_telegram => 'Telegramni oçib bölmadi';
 
   @override
-  String get could_not_make_call => 'Qo\'ng\'iroqni boshlab bo\'lmadi';
+  String get could_not_make_call => 'Qönğiroqni boşlab bölmadi';
 
   @override
-  String get work => 'Ish';
+  String get work => 'Iş';
 
   @override
-  String get employed => 'Ishlaydi';
+  String get employed => 'Işlaydi';
 
   @override
-  String get not_employed => 'Ishlamayman';
+  String get not_employed => 'Işlamayman';
 
   @override
   String get cleanliness => 'Tozalik';
 
   @override
-  String get noise_level => 'Shovqin darajasi';
+  String get noise_level => 'Şovqin darajasi';
 
   @override
   String get sociability => 'Ijtimoiylik';
@@ -1454,70 +1454,70 @@ class AppLocalizationsUz extends AppLocalizations {
   String get guests_not_permitted => 'Ruxsat berilmagan';
 
   @override
-  String get smoking_preference => 'Chekish';
+  String get smoking_preference => 'Çekiş';
 
   @override
   String get alcohol_preference => 'Alkogol';
 
   @override
-  String get cooking_habits => 'Pishirish';
+  String get cooking_habits => 'Pişiriş';
 
   @override
   String get pets_preference => 'Hayvonlarga munosabat';
 
   @override
-  String get wakeup_time => 'Uyg\'onish vaqti';
+  String get wakeup_time => 'Uyğoniş vaqti';
 
   @override
-  String get sleep_time => 'Uxlash vaqti';
+  String get sleep_time => 'Uxlaş vaqti';
 
   @override
-  String get non_smoker => 'Chekmayman';
+  String get non_smoker => 'Çekmayman';
 
   @override
-  String get occasional_smoker => 'Ba\'zan chekaman';
+  String get occasional_smoker => 'Ba\'zan çekaman';
 
   @override
-  String get regular_smoker => 'Muntazam chekaman';
+  String get regular_smoker => 'Muntazam çekaman';
 
   @override
-  String get non_drinker => 'Ichmayman';
+  String get non_drinker => 'Içmayman';
 
   @override
-  String get occasional_drinker => 'Ba\'zan ichaman';
+  String get occasional_drinker => 'Ba\'zan içaman';
 
   @override
-  String get regular_drinker => 'Muntazam ichaman';
+  String get regular_drinker => 'Muntazam içaman';
 
   @override
   String get morning => 'Ertalab';
 
   @override
-  String get evening => 'Kechqurun';
+  String get evening => 'Keçqurun';
 
   @override
   String get night => 'Tun';
 
   @override
-  String get pets_okay => 'Yaxshi';
+  String get pets_okay => 'Yaxşi';
 
   @override
-  String get pets_not_okay => 'Unchalik emas';
+  String get pets_not_okay => 'Unçalik emas';
 
   @override
-  String get pets_like_pets => 'Hayvonlarni yaxshi ko\'raman';
+  String get pets_like_pets => 'Hayvonlarni yaxşi köraman';
 
   @override
   String get pets_dont_like_pets => 'Hayvonlarni yoqtirmayman';
 
   @override
-  String get pets_have_cat => 'Menda mushuk bor';
+  String get pets_have_cat => 'Menda muşuk bor';
 
   @override
   String get pets_have_dog => 'Menda it bor';
 
   @override
-  String get lifestyle_preferences => 'Turmush tarzi';
+  String get lifestyle_preferences => 'Turmuş tarzi';
 
   @override
   String get very_messy => 'Juda iflos';
@@ -1526,7 +1526,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get messy => 'Iflos';
 
   @override
-  String get average => 'O\'rtacha';
+  String get average => 'Örtaça';
 
   @override
   String get clean => 'Toza';
@@ -1547,41 +1547,41 @@ class AppLocalizationsUz extends AppLocalizations {
   String get very_loud => 'Juda baland';
 
   @override
-  String get very_introverted => 'Juda ichkariga qarab';
+  String get very_introverted => 'Juda içkariga qarab';
 
   @override
-  String get introverted => 'Ichkariga qarab';
+  String get introverted => 'Içkariga qarab';
 
   @override
   String get balanced => 'Muvozanatli';
 
   @override
-  String get extroverted => 'Tashqariga qarab';
+  String get extroverted => 'Taşqariga qarab';
 
   @override
-  String get very_extroverted => 'Juda tashqariga qarab';
+  String get very_extroverted => 'Juda taşqariga qarab';
 
   @override
   String get yes => 'Ha';
 
   @override
-  String get no => 'Yo\'q';
+  String get no => 'Yöq';
 
   @override
-  String get cook => 'Uyda pishiraman';
+  String get cook => 'Uyda pişiraman';
 
   @override
-  String get dont_cook => 'Pishirmayman';
+  String get dont_cook => 'Pişirmayman';
 
   @override
-  String get not_specified => 'Ko\'rsatilmagan';
+  String get not_specified => 'Körsatilmagan';
 
   @override
-  String get complete_profile => 'Profilni to\'ldiring';
+  String get complete_profile => 'Profilni töldiring';
 
   @override
   String get complete_profile_subheader =>
-      'Biz ushbu ma\'lumotlardan sizga eng mos yotoqdoshlar va mos keluvchilarni topish uchun foydalanamiz.';
+      'Biz uşbu ma\'lumotlardan sizga eng mos yotoqdoşlar va mos keluvçilarni topiş uçun foydalanamiz.';
 
   @override
   String get full_name => 'Ism yoki taxallus';
@@ -1597,7 +1597,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get are_you_landlord_or_renter =>
-      'Siz ijaraga beruvchimisiz yoki ijarachimisiz?';
+      'Siz ijaraga beruvçimisiz yoki ijaraçimisiz?';
 
   @override
   String get select_your_primary_role => 'Asosiy rol';
@@ -1618,14 +1618,14 @@ class AppLocalizationsUz extends AppLocalizations {
   String get saving => 'Saqlanmoqda...';
 
   @override
-  String get firebase_user_not_found => 'Firebase foydalanuvchisi topilmadi';
+  String get firebase_user_not_found => 'Firebase foydalanuvçisi topilmadi';
 
   @override
-  String get user_blocked_violation_title => 'Hisob cheklangan';
+  String get user_blocked_violation_title => 'Hisob çeklangan';
 
   @override
   String get user_blocked_violation_message =>
-      'Qoidabuzarlik tufayli hisobingiz cheklangan. Ilovani ko\'rib chiqishingiz mumkin, lekin e\'lon joylashtirish, xabar yuborish yoki kontentni tahrirlash mumkin emas. Savollaringiz bo\'lsa, qo\'llab-quvvatlash bilan bog\'laning.';
+      'Qoidabuzarlik tufayli hisobingiz çeklangan. Ilovani körib çiqişingiz mumkin, lekin e\'lon joylaştiriş, xabar yuboriş yoki kontentni tahrirlaş mumkin emas. Savollaringiz bölsa, qöllab-quvvatlaş bilan boğlaning.';
 
   @override
   String get profile_not_loaded_yet => 'Profil hali yuklanmagan';
@@ -1635,10 +1635,10 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get welcome_back_profile_exists =>
-      'Xush kelibsiz! Profil allaqachon mavjud.';
+      'Xuş kelibsiz! Profil allaqaçon mavjud.';
 
   @override
-  String get tap_to_select_university => 'Universitetni tanlash uchun bosing';
+  String get tap_to_select_university => 'Universitetni tanlaş uçun bosing';
 
   @override
   String get menu_profile => 'Profil';
@@ -1656,10 +1656,10 @@ class AppLocalizationsUz extends AppLocalizations {
   String get menu_history => 'Tarix';
 
   @override
-  String get menu_contact_support => 'Qo\'llab-quvvatlash bilan bog\'lanish';
+  String get menu_contact_support => 'Qöllab-quvvatlaş bilan boğlaniş';
 
   @override
-  String get menu_add_listing => 'E\'lon qo\'shish';
+  String get menu_add_listing => 'E\'lon qöşiş';
 
   @override
   String get menu_my_listings => 'Mening e\'lonlarim';
@@ -1672,7 +1672,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get menu_user_license_agreement =>
-      'Foydalanuvchi litsenziya shartnomasi';
+      'Foydalanuvçi litsenziya şartnomasi';
 
   @override
   String get menu_faq => 'Savol-javob';
@@ -1681,20 +1681,20 @@ class AppLocalizationsUz extends AppLocalizations {
   String get menu_settings => 'Sozlamalar';
 
   @override
-  String get menu_enable_notifications => 'Bildirishnomalarni yoqish';
+  String get menu_enable_notifications => 'Bildirişnomalarni yoqiş';
 
   @override
-  String get notifications_enabled => 'Bildirishnomalar yoqildi';
+  String get notifications_enabled => 'Bildirişnomalar yoqildi';
 
   @override
   String get notifications_enable_in_settings =>
-      'Ilova sozlamalarida bildirishnomalarni yoqing';
+      'Ilova sozlamalarida bildirişnomalarni yoqing';
 
   @override
-  String get menu_registration => 'Kirish';
+  String get menu_registration => 'Kiriş';
 
   @override
-  String get menu_logout => 'Chiqish';
+  String get menu_logout => 'Çiqiş';
 
   @override
   String get menu_admin_panel => 'Admin paneli';
@@ -1705,17 +1705,17 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get profile_menu_collapsible_services_group =>
-      'Bildirishnomalar va yordam';
+      'Bildirişnomalar va yordam';
 
   @override
-  String get manage_property => 'Uyni boshqarish';
+  String get manage_property => 'Uyni boşqariş';
 
   @override
   String get admin_panel_title => 'Admin paneli';
 
   @override
   String get admin_panel_category_management =>
-      'Foydalanuvchilar va moderatsiya';
+      'Foydalanuvçilar va moderatsiya';
 
   @override
   String get admin_panel_category_maps => 'Xaritalar';
@@ -1728,11 +1728,11 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get admin_client_settings_show_listing_contacts =>
-      'Eʼlondagi kontaktlarni ko‘rsatish';
+      'Eʼlondagi kontaktlarni körsatiş';
 
   @override
   String get admin_client_settings_show_listing_contacts_description =>
-      'Kontaktlar bo\'lsa, «Moslik»da Telegram va qo\'ng\'iroq tugmalari.';
+      'Kontaktlar bölsa, «Moslik»da Telegram va qönğiroq tugmalari.';
 
   @override
   String get admin_panel_section_content_moderation => 'Klient sozlamalari';
@@ -1760,63 +1760,63 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get admin_map_layer_default_districts_title =>
-      'Tumanlarni sukut bo‘yicha ko‘rsatish';
+      'Tumanlarni sukut böyiça körsatiş';
 
   @override
   String get admin_map_layer_default_districts_subtitle =>
-      'Xarita birinchi ochilganda tuman chegaralari va nomlari.';
+      'Xarita birinçi oçilganda tuman çegaralari va nomlari.';
 
   @override
   String get admin_map_layer_default_metro_title =>
-      'Metroni sukut bo‘yicha ko‘rsatish';
+      'Metroni sukut böyiça körsatiş';
 
   @override
   String get admin_map_layer_default_metro_subtitle =>
-      'Xarita birinchi ochilganda metro bekatlari.';
+      'Xarita birinçi oçilganda metro bekatlari.';
 
   @override
   String get admin_map_layer_default_universities_title =>
-      'Universitetlarni sukut bo‘yicha ko‘rsatish';
+      'Universitetlarni sukut böyiça körsatiş';
 
   @override
   String get admin_map_layer_default_universities_subtitle =>
-      'Xarita birinchi ochilganda universitet markerlari.';
+      'Xarita birinçi oçilganda universitet markerlari.';
 
   @override
   String get admin_content_moderation_description =>
-      'Foto moderatsiyasi (server): yoqilganda, yuklangan fotolar nojo\'ya kontent uchun tekshiriladi; aniqlansa, saqlashdan oldin xira qilinadi. O\'chirilganda tekshirish va xiralashtirish o\'tkazilmaydi (AWS Rekognition chaqiruvlari yo\'q).';
+      'Foto moderatsiyasi (server): yoqilganda, yuklangan fotolar nojöya kontent uçun tekşiriladi; aniqlansa, saqlaşdan oldin xira qilinadi. Öçirilganda tekşiriş va xiralaştiriş ötkazilmaydi (AWS Rekognition çaqiruvlari yöq).';
 
   @override
   String get admin_client_config_hide_gemini_listing_ui =>
-      'Tarjima va AI yaxshilashni yashirish';
+      'Tarjima va AI yaxşilaşni yaşiriş';
 
   @override
   String get admin_client_config_hide_gemini_listing_ui_description =>
-      'E’lon tafsifida til tugmalari; yaratish/tahrirlashda AI yaxshilash.';
+      'E’lon tafsifida til tugmalari; yaratiş/tahrirlaşda AI yaxşilaş.';
 
   @override
   String get admin_client_config_disable_lidar_room_scan =>
-      'LiDAR xona skanini o\'chirish';
+      'LiDAR xona skanini öçiriş';
 
   @override
   String get admin_client_config_disable_lidar_room_scan_description =>
-      'Yaratgach skan qadamı, tahrirda tugma, yuklash.';
+      'Yaratgaç skan qadamı, tahrirda tugma, yuklaş.';
 
   @override
   String get admin_client_config_room_scan_glb_conversion =>
-      'GLB konvertatsiyasini yoqish';
+      'GLB konvertatsiyasini yoqiş';
 
   @override
   String get admin_client_config_room_scan_glb_conversion_description =>
-      'Yuklangan xona skanlarini GLB formatiga o‘giradi, shunda veb/Telegram Mini App 3D modelni ko‘rsata oladi. O‘chiq — USDZ baribir saqlanadi, lekin GLB yaratilmaydi.';
+      'Yuklangan xona skanlarini GLB formatiga ögiradi, şunda veb/Telegram Mini App 3D modelni körsata oladi. Öçiq — USDZ baribir saqlanadi, lekin GLB yaratilmaydi.';
 
   @override
   String get admin_client_config_disable_custom_camera =>
-      'Maxsus kameradan foydalanish';
+      'Maxsus kameradan foydalaniş';
 
   @override
   String get admin_client_config_disable_custom_camera_description =>
-      'Yoniq — suv belgili ilova kamerasi; o‘chiq — qurilma kamerasi.';
+      'Yoniq — suv belgili ilova kamerasi; öçiq — qurilma kamerasi.';
 
   @override
   String get admin_client_config_show_listing_dictation_meter =>
@@ -1824,11 +1824,11 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get admin_client_config_show_listing_dictation_meter_description =>
-      'Diktovqa paytida toʻlqin va taymer; aks holda faqat mik/stop.';
+      'Diktovqa paytida tölqin va taymer; aks holda faqat mik/stop.';
 
   @override
   String get admin_content_moderation_blur_enabled =>
-      'Nojo\'ya fotolarni aniqla va xira qil';
+      'Nojöya fotolarni aniqla va xira qil';
 
   @override
   String get admin_content_moderation_loading =>
@@ -1843,55 +1843,55 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get admin_app_setting_listing_gig_moderation_queue_title =>
-      'Yangi e\'lon va gig\'larni tasdiqlash';
+      'Yangi e\'lon va giğlarni tasdiqlaş';
 
   @override
   String get admin_app_setting_listing_gig_moderation_queue_subtitle =>
-      'Yangi e\'lon va giglar admin tasdig\'igacha yashiriladi.';
+      'Yangi e\'lon va giglar admin tasdiğigaça yaşiriladi.';
 
   @override
   String get admin_app_setting_home_start_map_title =>
-      'Bosh sahifani xaritadan boshlash';
+      'Boş sahifani xaritadan boşlaş';
 
   @override
   String get admin_app_setting_home_start_map_subtitle =>
-      'Yoniq — avval xarita. O‘chiq — avval lenta.';
+      'Yoniq — avval xarita. Öçiq — avval lenta.';
 
   @override
-  String get map_zoom_slider_toggle => 'Masshtab slayderi';
+  String get map_zoom_slider_toggle => 'Masştab slayderi';
 
   @override
   String get map_zoom_slider_toggle_description =>
-      'Xarita ko\'rinishida vertikal masshtab boshqaruvini ko\'rsatish';
+      'Xarita körinişida vertikal masştab boşqaruvini körsatiş';
 
   @override
   String get admin_app_setting_listing_owner_conversations_title =>
-      'E\'lon chatlari (admin)';
+      'E\'lon çatlari (admin)';
 
   @override
   String get admin_app_setting_listing_owner_conversations_subtitle =>
-      'Yoqilganda admin e\'lon sahifasidan shu e\'lon bo\'yicha barcha in-app chatlarni ochishi mumkin.';
+      'Yoqilganda admin e\'lon sahifasidan şu e\'lon böyiça barça in-app çatlarni oçişi mumkin.';
 
   @override
   String get admin_app_setting_telegram_bridge_title =>
-      'Telegram xabar ko‘prigi';
+      'Telegram xabar köprigi';
 
   @override
   String get admin_app_setting_telegram_bridge_subtitle =>
-      'Yoqilganda eʼlon egalari UyDosh chat xabarlarini botda olib, bot orqali javob bera oladi. O‘chiq bo‘lsa, faqat klassik ilova chati ishlaydi.';
+      'Yoqilganda eʼlon egalari UyDosh çat xabarlarini botda olib, bot orqali javob bera oladi. Öçiq bölsa, faqat klassik ilova çati işlaydi.';
 
   @override
   String get admin_panel_section_telegram_sync => 'Maʼlumot importi';
 
   @override
   String get admin_panel_section_area_price_cache =>
-      'Narx bo‘yicha orientirlar';
+      'Narx böyiça orientirlar';
 
   @override
   String get admin_telegram_sync_title => 'Maʼlumot importi';
 
   @override
-  String get admin_telegram_sync_chat_label => 'Chat';
+  String get admin_telegram_sync_chat_label => 'Çat';
 
   @override
   String get admin_telegram_sync_limit_label => 'Xabar limiti';
@@ -1901,7 +1901,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get admin_telegram_sync_import_user_helper =>
-      'Sinxrondan keyin import qilinadigan e’lonlar egasi bo‘ladigan admin. «Faqat DB sinxron» — e’lon yaratmasdan.';
+      'Sinxrondan keyin import qilinadigan e’lonlar egasi böladigan admin. «Faqat DB sinxron» — e’lon yaratmasdan.';
 
   @override
   String get admin_telegram_sync_import_user_sync_only =>
@@ -1909,13 +1909,13 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get admin_telegram_sync_admins_loading =>
-      'Adminlar ro‘yxati yuklanmoqda…';
+      'Adminlar röyxati yuklanmoqda…';
 
   @override
-  String get admin_telegram_sync_admins_error => 'Adminlar ro‘yxati yuklanmadi';
+  String get admin_telegram_sync_admins_error => 'Adminlar röyxati yuklanmadi';
 
   @override
-  String get admin_telegram_sync_admins_retry => 'Qayta urinish';
+  String get admin_telegram_sync_admins_retry => 'Qayta uriniş';
 
   @override
   String get admin_telegram_sync_admins_empty => 'Adminlar topilmadi.';
@@ -1928,7 +1928,7 @@ class AppLocalizationsUz extends AppLocalizations {
       'E’lon importisiz (faqat DB)';
 
   @override
-  String get admin_telegram_sync_run => 'Sinxronni ishga tushirish';
+  String get admin_telegram_sync_run => 'Sinxronni işga tuşiriş';
 
   @override
   String get admin_telegram_sync_running => 'Bajarilmoqda…';
@@ -1944,48 +1944,48 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get admin_telegram_sync_invalid_chat_limit =>
-      'Chat kiriting (masalan @roommateuz).';
+      'Çat kiriting (masalan @roommateuz).';
 
   @override
   String get admin_telegram_sync_invalid_import_user =>
-      'Foydalanuvchi ID musbat son yoki bo‘sh bo‘lishi kerak.';
+      'Foydalanuvçi ID musbat son yoki böş bölişi kerak.';
 
   @override
   String get admin_area_price_cache_section_title =>
-      'E’lon hududi narxlari keshi';
+      'E’lon hududi narxlari keşi';
 
   @override
   String get admin_area_price_cache_intro =>
-      'Metro bekati, liniya va tuman bo‘yicha median va o‘rtacha narxni qayta hisoblaydi (e’lon tafsilotida). Katta Telegram importidan keyin ishga tushiring.';
+      'Metro bekati, liniya va tuman böyiça median va örtaça narxni qayta hisoblaydi (e’lon tafsilotida). Katta Telegram importidan keyin işga tuşiring.';
 
   @override
-  String get admin_area_price_cache_run => 'Narx keshini yangilash';
+  String get admin_area_price_cache_run => 'Narx keşini yangilaş';
 
   @override
-  String get admin_area_price_cache_running => 'Kesh qayta hisoblanmoqda…';
+  String get admin_area_price_cache_running => 'Keş qayta hisoblanmoqda…';
 
   @override
   String get admin_area_price_cache_screen_body =>
-      'Metro bekati, liniya va tuman bo‘yicha median va o‘rtacha ijarani keshda qayta hisoblaydi (e’lon tafsilotidagi «atrofdagi narx» bloki). Katta Telegram importidan keyin yoki bo‘sh qolsa ishga tushiring.';
+      'Metro bekati, liniya va tuman böyiça median va örtaça ijarani keşda qayta hisoblaydi (e’lon tafsilotidagi «atrofdagi narx» bloki). Katta Telegram importidan keyin yoki böş qolsa işga tuşiring.';
 
   @override
-  String get admin_panel_section_users => 'Foydalanuvchilar';
+  String get admin_panel_section_users => 'Foydalanuvçilar';
 
   @override
-  String get admin_reassign_ownership_submit => 'O\'tkazish';
+  String get admin_reassign_ownership_submit => 'Ötkaziş';
 
   @override
   String get admin_reassign_ownership_success => 'Ega yangilandi';
 
   @override
-  String get admin_reassign_owner_menu => 'Egani almashtirish';
+  String get admin_reassign_owner_menu => 'Egani almaştiriş';
 
   @override
-  String get admin_reassign_owner_dialog_title => 'Egani o\'zgartirish';
+  String get admin_reassign_owner_dialog_title => 'Egani özgartiriş';
 
   @override
   String get admin_reassign_owner_search_placeholder =>
-      'Id, email yoki ism bo\'yicha qidiruv';
+      'Id, email yoki ism böyiça qidiruv';
 
   @override
   String admin_reassign_owner_from_user(Object id) {
@@ -2004,23 +2004,23 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String admin_reassign_owner_gig_request_id(Object id) {
-    return 'So\'rov ID: $id';
+    return 'Sörov ID: $id';
   }
 
   @override
-  String get admin_reassign_owner_empty => 'Hech kim topilmadi.';
+  String get admin_reassign_owner_empty => 'Heç kim topilmadi.';
 
   @override
-  String get admin_panel_section_support_chat => 'Qo\'llab-quvvatlash';
+  String get admin_panel_section_support_chat => 'Qöllab-quvvatlaş';
 
   @override
-  String get admin_panel_section_complaints => 'Shikoyatlar';
+  String get admin_panel_section_complaints => 'Şikoyatlar';
 
   @override
-  String get admin_panel_section_listing_complaints => 'Shikoyatli e\'lonlar';
+  String get admin_panel_section_listing_complaints => 'Şikoyatli e\'lonlar';
 
   @override
-  String get admin_panel_section_listing_moderation => 'E\'lonlarni tasdiqlash';
+  String get admin_panel_section_listing_moderation => 'E\'lonlarni tasdiqlaş';
 
   @override
   String get admin_listing_moderation_title => 'Tasdiq kutilmoqda';
@@ -2033,7 +2033,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get admin_listing_moderation_error => 'Navbat yuklanmadi';
 
   @override
-  String get admin_listing_moderation_retry => 'Qayta urinish';
+  String get admin_listing_moderation_retry => 'Qayta uriniş';
 
   @override
   String get admin_listing_moderation_summary_total => 'Navbatda';
@@ -2049,23 +2049,23 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get admin_listing_moderation_section_list =>
-      'Ko\'rib chiqish kutilmoqda';
+      'Körib çiqiş kutilmoqda';
 
   @override
   String get admin_listing_moderation_empty =>
-      'Tasdiq kutilayotgan e\'lonlar yo\'q.';
+      'Tasdiq kutilayotgan e\'lonlar yöq.';
 
   @override
-  String get admin_listing_moderation_open => 'Ochish';
+  String get admin_listing_moderation_open => 'Oçiş';
 
   @override
-  String get admin_listing_moderation_approve => 'Tasdiqlash';
+  String get admin_listing_moderation_approve => 'Tasdiqlaş';
 
   @override
   String get admin_listing_moderation_id => 'ID';
 
   @override
-  String get admin_listing_moderation_user => 'Foydalanuvchi';
+  String get admin_listing_moderation_user => 'Foydalanuvçi';
 
   @override
   String get admin_listing_moderation_load_more => 'Yana';
@@ -2079,10 +2079,10 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get admin_listing_moderation_approve_confirm_message =>
-      'E\'lon chop etiladi va hammaga ko\'rinadigan bo\'ladi.';
+      'E\'lon çop etiladi va hammaga körinadigan böladi.';
 
   @override
-  String get admin_panel_section_gig_moderation => 'Gig\'larni tasdiqlash';
+  String get admin_panel_section_gig_moderation => 'Giğlarni tasdiqlaş';
 
   @override
   String get admin_gig_moderation_title => 'Gig moderatsiyasi';
@@ -2094,24 +2094,24 @@ class AppLocalizationsUz extends AppLocalizations {
   String get admin_gig_moderation_tab_requests => 'Vazifalar';
 
   @override
-  String get admin_gig_moderation_section_offers => 'Tekshiruvdagi xizmatlar';
+  String get admin_gig_moderation_section_offers => 'Tekşiruvdagi xizmatlar';
 
   @override
-  String get admin_gig_moderation_section_requests => 'Tekshiruvdagi vazifalar';
+  String get admin_gig_moderation_section_requests => 'Tekşiruvdagi vazifalar';
 
   @override
   String get admin_gig_moderation_empty_offers =>
-      'Tasdiq kutilayotgan xizmatlar yo\'q.';
+      'Tasdiq kutilayotgan xizmatlar yöq.';
 
   @override
   String get admin_gig_moderation_empty_requests =>
-      'Tasdiq kutilayotgan vazifalar yo\'q.';
+      'Tasdiq kutilayotgan vazifalar yöq.';
 
   @override
-  String get admin_gig_moderation_provider => 'Ijrochi';
+  String get admin_gig_moderation_provider => 'Ijroçi';
 
   @override
-  String get admin_gig_moderation_client => 'Buyurtmachi';
+  String get admin_gig_moderation_client => 'Buyurtmaçi';
 
   @override
   String get admin_gig_moderation_approved_offer_toast =>
@@ -2134,7 +2134,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get admin_panel_section_listing_creation_analytics =>
-      'E\'lonlar yaratilishi statistikasi';
+      'E\'lonlar yaratilişi statistikasi';
 
   @override
   String get admin_search_analytics_title => 'Qidiruv statistikasi';
@@ -2147,18 +2147,18 @@ class AppLocalizationsUz extends AppLocalizations {
   String get admin_search_analytics_error => 'Statistika yuklanmadi';
 
   @override
-  String get admin_search_analytics_retry => 'Qayta urinish';
+  String get admin_search_analytics_retry => 'Qayta uriniş';
 
   @override
   String get admin_search_analytics_time_range => 'Davr';
 
   @override
   String admin_search_analytics_days(String days) {
-    return 'So\'nggi $days kun';
+    return 'Sönggi $days kun';
   }
 
   @override
-  String get admin_search_analytics_all_time => 'Barcha vaqt';
+  String get admin_search_analytics_all_time => 'Barça vaqt';
 
   @override
   String get admin_search_analytics_total => 'Jami qidiruvlar';
@@ -2183,19 +2183,19 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get admin_search_analytics_no_stations =>
-      'Bekatlar bo\'yicha ma\'lumot yo\'q';
+      'Bekatlar böyiça ma\'lumot yöq';
 
   @override
   String get admin_search_analytics_no_districts =>
-      'Tumanlar bo\'yicha ma\'lumot yo\'q';
+      'Tumanlar böyiça ma\'lumot yöq';
 
   @override
   String get admin_search_analytics_no_lines =>
-      'Liniyalar bo\'yicha ma\'lumot yo\'q';
+      'Liniyalar böyiça ma\'lumot yöq';
 
   @override
   String get admin_listing_creation_analytics_title =>
-      'E\'lonlar yaratilishi statistikasi';
+      'E\'lonlar yaratilişi statistikasi';
 
   @override
   String get admin_listing_creation_analytics_loading =>
@@ -2205,7 +2205,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get admin_listing_creation_analytics_error => 'Statistika yuklanmadi';
 
   @override
-  String get admin_listing_creation_analytics_retry => 'Qayta urinish';
+  String get admin_listing_creation_analytics_retry => 'Qayta uriniş';
 
   @override
   String get admin_listing_creation_analytics_time_range => 'Davr';
@@ -2221,18 +2221,18 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get admin_listing_creation_analytics_by_day =>
-      'Kunlar bo\'yicha e\'lonlar';
+      'Kunlar böyiça e\'lonlar';
 
   @override
   String get admin_listing_creation_analytics_no_data =>
-      'Tanlangan davrda ma\'lumot yo\'q';
+      'Tanlangan davrda ma\'lumot yöq';
 
   @override
   String get admin_district_heatmap_title => 'Tumanlar issiqlik xaritasi';
 
   @override
   String get admin_district_heatmap_description =>
-      'E\'lonlar tumanlar bo\'yicha rang zichligi bilan ko\'rsatiladi.';
+      'E\'lonlar tumanlar böyiça rang ziçligi bilan körsatiladi.';
 
   @override
   String get admin_district_heatmap_loading =>
@@ -2242,7 +2242,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get admin_district_heatmap_error => 'Tumanlar statistikasi yuklanmadi';
 
   @override
-  String get admin_district_heatmap_retry => 'Qayta urinish';
+  String get admin_district_heatmap_retry => 'Qayta uriniş';
 
   @override
   String get admin_district_heatmap_total => 'Jami e\'lonlar';
@@ -2258,14 +2258,14 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get admin_district_heatmap_no_data =>
-      'Tumanlar bo\'yicha ma\'lumot yo\'q';
+      'Tumanlar böyiça ma\'lumot yöq';
 
   @override
   String get admin_subway_heatmap_title => 'Metro liniyalari issiqlik xaritasi';
 
   @override
   String get admin_subway_heatmap_description =>
-      'E\'lonlar metro liniyalari bo\'yicha rang zichligi bilan ko\'rsatiladi.';
+      'E\'lonlar metro liniyalari böyiça rang ziçligi bilan körsatiladi.';
 
   @override
   String get admin_subway_heatmap_loading =>
@@ -2276,7 +2276,7 @@ class AppLocalizationsUz extends AppLocalizations {
       'Metro liniyalari statistikasi yuklanmadi';
 
   @override
-  String get admin_subway_heatmap_retry => 'Qayta urinish';
+  String get admin_subway_heatmap_retry => 'Qayta uriniş';
 
   @override
   String get admin_subway_heatmap_total => 'Jami e\'lonlar';
@@ -2292,22 +2292,22 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get admin_subway_heatmap_no_data =>
-      'Metro liniyalari bo\'yicha ma\'lumot yo\'q';
+      'Metro liniyalari böyiça ma\'lumot yöq';
 
   @override
-  String get error_loading_map => 'Xaritani yuklab bo\'lmadi';
+  String get error_loading_map => 'Xaritani yuklab bölmadi';
 
   @override
-  String get admin_users_title => 'Foydalanuvchilar';
+  String get admin_users_title => 'Foydalanuvçilar';
 
   @override
-  String get admin_users_loading => 'Foydalanuvchilar yuklanmoqda...';
+  String get admin_users_loading => 'Foydalanuvçilar yuklanmoqda...';
 
   @override
-  String get admin_users_empty => 'Foydalanuvchilar topilmadi';
+  String get admin_users_empty => 'Foydalanuvçilar topilmadi';
 
   @override
-  String get admin_users_error => 'Foydalanuvchilarni yuklashda xatolik';
+  String get admin_users_error => 'Foydalanuvçilarni yuklaşda xatolik';
 
   @override
   String get admin_users_id => 'ID';
@@ -2328,37 +2328,37 @@ class AppLocalizationsUz extends AppLocalizations {
   String get admin_users_listings_count_error => 'Mavjud emas';
 
   @override
-  String get admin_user_detail_title => 'Foydalanuvchi';
+  String get admin_user_detail_title => 'Foydalanuvçi';
 
   @override
-  String get admin_user_detail_role_title => 'Rolni boshqarish';
+  String get admin_user_detail_role_title => 'Rolni boşqariş';
 
   @override
   String get admin_user_detail_role_label => 'Rol';
 
   @override
-  String get admin_user_detail_role_save => 'Rolni saqlash';
+  String get admin_user_detail_role_save => 'Rolni saqlaş';
 
   @override
   String get admin_user_detail_role_updated => 'Rol yangilandi';
 
   @override
-  String get admin_user_detail_view_listings => 'E\'lonlarni ko\'rish';
+  String get admin_user_detail_view_listings => 'E\'lonlarni köriş';
 
   @override
-  String get admin_user_detail_view_complaints => 'Shikoyatlarni ko\'rish';
+  String get admin_user_detail_view_complaints => 'Şikoyatlarni köriş';
 
   @override
-  String get admin_user_detail_view_alerts => 'Ogohlantirishlarni ko\'rish';
+  String get admin_user_detail_view_alerts => 'Ogohlantirişlarni köriş';
 
   @override
-  String get admin_user_detail_block_title => 'Bloklash';
+  String get admin_user_detail_block_title => 'Bloklaş';
 
   @override
-  String get admin_user_detail_block => 'Bloklash';
+  String get admin_user_detail_block => 'Bloklaş';
 
   @override
-  String get admin_user_detail_unblock => 'Blokdan chiqarish';
+  String get admin_user_detail_unblock => 'Blokdan çiqariş';
 
   @override
   String get admin_user_detail_blocked => 'Bloklangan';
@@ -2373,21 +2373,21 @@ class AppLocalizationsUz extends AppLocalizations {
   String get admin_user_detail_block_permanent => 'Doimiy';
 
   @override
-  String get admin_user_detail_block_confirm => 'Bloklash';
+  String get admin_user_detail_block_confirm => 'Bloklaş';
 
   @override
-  String get admin_user_detail_blocked_success => 'Foydalanuvchi bloklandi';
+  String get admin_user_detail_blocked_success => 'Foydalanuvçi bloklandi';
 
   @override
   String get admin_user_detail_unblocked_success =>
-      'Foydalanuvchi blokdan chiqarildi';
+      'Foydalanuvçi blokdan çiqarildi';
 
   @override
   String get admin_user_detail_devices_title => 'Qurilmalar';
 
   @override
   String get admin_user_detail_devices_empty =>
-      'Ro\'yxatdan o\'tgan qurilmalar yo\'q';
+      'Röyxatdan ötgan qurilmalar yöq';
 
   @override
   String get admin_user_detail_devices_last_seen => 'Oxirgi faollik';
@@ -2396,55 +2396,55 @@ class AppLocalizationsUz extends AppLocalizations {
   String get admin_user_detail_devices_model_unknown => 'Noma\'lum qurilma';
 
   @override
-  String get admin_user_detail_devices_details_unknown => 'Ma\'lumot yo\'q';
+  String get admin_user_detail_devices_details_unknown => 'Ma\'lumot yöq';
 
   @override
   String get admin_user_detail_devices_app_prefix => 'Ilova';
 
   @override
-  String get admin_user_complaints_title => 'Foydalanuvchi shikoyatlari';
+  String get admin_user_complaints_title => 'Foydalanuvçi şikoyatlari';
 
   @override
-  String get admin_user_complaints_user => 'Foydalanuvchi';
+  String get admin_user_complaints_user => 'Foydalanuvçi';
 
   @override
-  String get admin_user_complaints_empty => 'Shikoyatlar topilmadi';
+  String get admin_user_complaints_empty => 'Şikoyatlar topilmadi';
 
   @override
-  String get admin_user_complaints_group_count => 'Shikoyatlar';
+  String get admin_user_complaints_group_count => 'Şikoyatlar';
 
   @override
-  String get admin_user_listings_title => 'Foydalanuvchi e\'lonlari';
+  String get admin_user_listings_title => 'Foydalanuvçi e\'lonlari';
 
   @override
-  String get admin_user_listings_user => 'Foydalanuvchi';
+  String get admin_user_listings_user => 'Foydalanuvçi';
 
   @override
   String get admin_user_listings_empty => 'E\'lonlar topilmadi';
 
   @override
-  String get admin_user_listings_error => 'E\'lonlarni yuklashda xatolik';
+  String get admin_user_listings_error => 'E\'lonlarni yuklaşda xatolik';
 
   @override
-  String get admin_user_alerts_title => 'Foydalanuvchi ogohlantirishlari';
+  String get admin_user_alerts_title => 'Foydalanuvçi ogohlantirişlari';
 
   @override
-  String get admin_user_alerts_empty => 'Ogohlantirishlar topilmadi';
+  String get admin_user_alerts_empty => 'Ogohlantirişlar topilmadi';
 
   @override
-  String get admin_complaints_title => 'Shikoyatlar';
+  String get admin_complaints_title => 'Şikoyatlar';
 
   @override
-  String get admin_complaints_loading => 'Shikoyatlar yuklanmoqda...';
+  String get admin_complaints_loading => 'Şikoyatlar yuklanmoqda...';
 
   @override
-  String get admin_complaints_empty => 'Shikoyatlar topilmadi';
+  String get admin_complaints_empty => 'Şikoyatlar topilmadi';
 
   @override
-  String get admin_complaints_error => 'Shikoyatlarni yuklashda xatolik';
+  String get admin_complaints_error => 'Şikoyatlarni yuklaşda xatolik';
 
   @override
-  String get admin_complaints_filter_all => 'Barchasi';
+  String get admin_complaints_filter_all => 'Barçasi';
 
   @override
   String get admin_complaints_filter_pending => 'Kutilmoqda';
@@ -2471,7 +2471,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get admin_complaints_listing_id => 'E\'lon';
 
   @override
-  String get admin_complaints_complainant_id => 'Foydalanuvchi';
+  String get admin_complaints_complainant_id => 'Foydalanuvçi';
 
   @override
   String get admin_complaints_category_unknown => 'Noma\'lum kategoriya';
@@ -2483,40 +2483,40 @@ class AppLocalizationsUz extends AppLocalizations {
   String get admin_complaints_text => 'Tavsif';
 
   @override
-  String get admin_complaints_update_status => 'Holatni yangilash';
+  String get admin_complaints_update_status => 'Holatni yangilaş';
 
   @override
   String get admin_complaints_status_updated => 'Holat yangilandi';
 
   @override
-  String get admin_complaints_view_author => 'Foydalanuvchi profili';
+  String get admin_complaints_view_author => 'Foydalanuvçi profili';
 
   @override
-  String get admin_support_chat_title => 'Qo\'llab-quvvatlash';
+  String get admin_support_chat_title => 'Qöllab-quvvatlaş';
 
   @override
   String get admin_support_chat_loading => 'Murojaatlar yuklanmoqda...';
 
   @override
-  String get admin_support_chat_empty => 'Murojaatlar hali yo\'q';
+  String get admin_support_chat_empty => 'Murojaatlar hali yöq';
 
   @override
-  String get admin_support_chat_error => 'Qo\'llab-quvvatlash yuklanmadi';
+  String get admin_support_chat_error => 'Qöllab-quvvatlaş yuklanmadi';
 
   @override
-  String get admin_support_chat_retry => 'Qayta urinish';
+  String get admin_support_chat_retry => 'Qayta uriniş';
 
   @override
-  String get admin_support_chat_filter_all => 'Barchasi';
+  String get admin_support_chat_filter_all => 'Barçasi';
 
   @override
-  String get admin_support_chat_filter_open => 'Ochiq';
+  String get admin_support_chat_filter_open => 'Oçiq';
 
   @override
   String get admin_support_chat_filter_closed => 'Yopiq';
 
   @override
-  String get admin_support_chat_status_open => 'Ochiq';
+  String get admin_support_chat_status_open => 'Oçiq';
 
   @override
   String get admin_support_chat_status_closed => 'Yopiq';
@@ -2525,45 +2525,45 @@ class AppLocalizationsUz extends AppLocalizations {
   String get admin_support_chat_messages => 'xabar';
 
   @override
-  String get admin_support_chat_yesterday => 'Kecha';
+  String get admin_support_chat_yesterday => 'Keça';
 
   @override
   String get admin_support_chat_days_ago => 'kun oldin';
 
   @override
-  String get admin_support_chat_no_messages => 'Xabarlar hali yo\'q';
+  String get admin_support_chat_no_messages => 'Xabarlar hali yöq';
 
   @override
   String get admin_support_chat_reply_hint => 'Javob yozing...';
 
   @override
-  String get admin_support_chat_close_thread => 'Murojaatni yopish';
+  String get admin_support_chat_close_thread => 'Murojaatni yopiş';
 
   @override
-  String get admin_support_chat_reopen_thread => 'Qayta ochish';
+  String get admin_support_chat_reopen_thread => 'Qayta oçiş';
 
   @override
   String get admin_support_chat_closed => 'Murojaat yopildi';
 
   @override
-  String get admin_support_chat_reopened => 'Murojaat qayta ochildi';
+  String get admin_support_chat_reopened => 'Murojaat qayta oçildi';
 
   @override
   String get admin_support_chat_thread_closed =>
-      'Murojaat yopilgan. Javob berish uchun qayta oching.';
+      'Murojaat yopilgan. Javob beriş uçun qayta oçing.';
 
   @override
-  String get contact_support_title => 'Qo\'llab-quvvatlash';
+  String get contact_support_title => 'Qöllab-quvvatlaş';
 
   @override
   String get contact_support_loading => 'Yuklanmoqda...';
 
   @override
-  String get contact_support_error => 'Qo\'llab-quvvatlash yuklanmadi';
+  String get contact_support_error => 'Qöllab-quvvatlaş yuklanmadi';
 
   @override
   String get contact_support_empty =>
-      'Murojaatlar hali yo\'q. Yordam olish uchun yangi murojaat yarating.';
+      'Murojaatlar hali yöq. Yordam oliş uçun yangi murojaat yarating.';
 
   @override
   String get contact_support_new => 'Yangi murojaat';
@@ -2572,96 +2572,96 @@ class AppLocalizationsUz extends AppLocalizations {
   String get contact_support_message_hint => 'Xabaringizni yozing...';
 
   @override
-  String get admin_listing_complaints_title => 'Shikoyatli e\'lonlar';
+  String get admin_listing_complaints_title => 'Şikoyatli e\'lonlar';
 
   @override
-  String get admin_listing_complaints_empty => 'Shikoyatli e\'lonlar yo\'q';
+  String get admin_listing_complaints_empty => 'Şikoyatli e\'lonlar yöq';
 
   @override
   String get admin_listing_complaints_error =>
-      'Shikoyatli e\'lonlarni yuklashda xatolik';
+      'Şikoyatli e\'lonlarni yuklaşda xatolik';
 
   @override
-  String get admin_listing_complaints_last_reported => 'So\'nggi shikoyat';
+  String get admin_listing_complaints_last_reported => 'Sönggi şikoyat';
 
   @override
-  String get admin_listing_complaints_categories => 'Shikoyatlar';
+  String get admin_listing_complaints_categories => 'Şikoyatlar';
 
   @override
   String get admin_listing_complaints_categories_empty =>
-      'Shikoyat kategoriyalari yo\'q';
+      'Şikoyat kategoriyalari yöq';
 
   @override
   String get faq_question =>
-      'Xonadoshlar bilan qanday kelishish va nizolardan qanday qochish kerak?';
+      'Xonadoşlar bilan qanday kelişiş va nizolardan qanday qoçiş kerak?';
 
   @override
   String get faq_answer =>
-      'Birga yashash — bu doimo hurmat va kelishish qobiliyati haqida. Tinchlik va do\'stlikni saqlab qolishga yordam beradigan bir nechta oddiy qoidalar:\n\nShovqin\n\"Jimlik soatlari\" haqida kelishingiz. Musiqa uchun — quloqchinlar, qo\'ng\'iroqlar uchun — koridor yoki ko\'cha. Har kimning qachon o\'qish yoki dam olish vaqti ekanligini bilishi uchun jadval osish qulay.\n\nMehmonlar\nBir-biringizni oldindan ogohlantiring. Yaxshi qoida — mehmonlar uchun aniq kunlar va jimlik kunlari.\n\nHis-tuyg\'ular\nAchchiqlanishni to\'plamang. Agar biror narsa bezovta qilsa, tinch va darhol gapiring. Qo\'shimcha stressni sport zalida yoki yugurishda chiqarish yaxshiroq.\n\nUmumiy ishlar\nBa\'zan biror narsani birga qilish foydali: kinoga borish, sayr qilish, \"musiqa ostida tozalash\" tashkil etish. Umumiy xotiralar do\'stlikni mustahkamlaydi.\n\nTozalash va uy ishlari\nMas\'uliyatlarni bo\'ling — kimdir polni artadi, kimdir axlatni olib chiqadi. Asosiy narsa — kelishish va shaxsiy chegaralarni hurmat qilish. Boshqalarning narsalarini ruxsatsiz tegmang.\n\nMuloqot\n\"Men-mesajlar\"dan foydalaning: \"sen meni jahldor qilasang\" o\'rniga \"baland musiqa chalinsa, diqqatni jamlash qiyin\" deyish yaxshiroq.\n\nNizolarni hal qilish\nHamma narsani tinch muhokama qilishga harakat qiling, bir-biringizni tinglang. Nizo — dushman emas, balki umumiy yechim topish imkoniyati.\n\nOvqat\nBirgalikda xarid qilish yoki \"umumiy javon\" ochish haqida kelishishingiz mumkin.\n\nTartib va jimlik\nTozalash jadvali — eng yaxshi do\'stingiz. Agar diqqatni jamlash kerak bo\'lsa — kutubxonaga yoki kovorkingga borishingiz yoki yana \"jimlik soati\" qoidasini yoqishingiz mumkin.';
+      'Birga yaşaş — bu doimo hurmat va kelişiş qobiliyati haqida. Tinçlik va döstlikni saqlab qolişga yordam beradigan bir neçta oddiy qoidalar:\n\nŞovqin\n\"Jimlik soatlari\" haqida kelişingiz. Musiqa uçun — quloqçinlar, qönğiroqlar uçun — koridor yoki köça. Har kimning qaçon öqiş yoki dam oliş vaqti ekanligini bilişi uçun jadval osiş qulay.\n\nMehmonlar\nBir-biringizni oldindan ogohlantiring. Yaxşi qoida — mehmonlar uçun aniq kunlar va jimlik kunlari.\n\nHis-tuyğular\nAççiqlanişni töplamang. Agar biror narsa bezovta qilsa, tinç va darhol gapiring. Qöşimça stressni sport zalida yoki yugurişda çiqariş yaxşiroq.\n\nUmumiy işlar\nBa\'zan biror narsani birga qiliş foydali: kinoga boriş, sayr qiliş, \"musiqa ostida tozalaş\" taşkil etiş. Umumiy xotiralar döstlikni mustahkamlaydi.\n\nTozalaş va uy işlari\nMas\'uliyatlarni böling — kimdir polni artadi, kimdir axlatni olib çiqadi. Asosiy narsa — kelişiş va şaxsiy çegaralarni hurmat qiliş. Boşqalarning narsalarini ruxsatsiz tegmang.\n\nMuloqot\n\"Men-mesajlar\"dan foydalaning: \"sen meni jahldor qilasang\" örniga \"baland musiqa çalinsa, diqqatni jamlaş qiyin\" deyiş yaxşiroq.\n\nNizolarni hal qiliş\nHamma narsani tinç muhokama qilişga harakat qiling, bir-biringizni tinglang. Nizo — duşman emas, balki umumiy yeçim topiş imkoniyati.\n\nOvqat\nBirgalikda xarid qiliş yoki \"umumiy javon\" oçiş haqida kelişişingiz mumkin.\n\nTartib va jimlik\nTozalaş jadvali — eng yaxşi döstingiz. Agar diqqatni jamlaş kerak bölsa — kutubxonaga yoki kovorkingga borişingiz yoki yana \"jimlik soati\" qoidasini yoqişingiz mumkin.';
 
   @override
-  String get faq_question_2 => 'Kommunal qarzlar va ularni qanday oldini olish';
+  String get faq_question_2 => 'Kommunal qarzlar va ularni qanday oldini oliş';
 
   @override
   String get faq_answer_2 =>
-      'Ba\'zan kvartira bilan birga ijarachiga kommunal xizmatlar bo\'yicha qarzlar ham \"sovg\'a\" sifatida tushadi. Natijada — o\'chirilgan yorug\'lik yoki suv, ijaraga beruvchi esa to\'lashga shoshilmaydi. Ijarachiga qoladi: zarar bilan ko\'chib ketish yoki qarzni o\'z hisobidan to\'lash.\n\nBunday vaziyatlardan qochish uchun:\n\nImzolashdan oldin tekshirish\nShartnomani imzolashdan oldin xo\'jayindan to\'langan kommunal to\'lovlar bo\'yicha kvitansiyalar yoki hisobot so\'rang.\n\nYozma kelishuv\nAgar qarz hali ham bo\'lsa va uni to\'lashga tayyor bo\'lsangiz, albatta yozma kelishuv tuzing: qarz summasi kelajakdagi ijara uchun hisobga olinadi.\n\nShunday qilib siz ham pulni, ham tinchlikni saqlab qolasiz.';
+      'Ba\'zan kvartira bilan birga ijaraçiga kommunal xizmatlar böyiça qarzlar ham \"sovğa\" sifatida tuşadi. Natijada — öçirilgan yoruğlik yoki suv, ijaraga beruvçi esa tölaşga şoşilmaydi. Ijaraçiga qoladi: zarar bilan köçib ketiş yoki qarzni öz hisobidan tölaş.\n\nBunday vaziyatlardan qoçiş uçun:\n\nImzolaşdan oldin tekşiriş\nŞartnomani imzolaşdan oldin xöjayindan tölangan kommunal tölovlar böyiça kvitansiyalar yoki hisobot sörang.\n\nYozma kelişuv\nAgar qarz hali ham bölsa va uni tölaşga tayyor bölsangiz, albatta yozma kelişuv tuzing: qarz summasi kelajakdagi ijara uçun hisobga olinadi.\n\nŞunday qilib siz ham pulni, ham tinçlikni saqlab qolasiz.';
 
   @override
   String get faq_question_3 =>
-      'Vad qilingan ta\'mirlash uchun uch yil kutish kerak';
+      'Vad qilingan ta\'mirlaş uçun uç yil kutiş kerak';
 
   @override
   String get faq_answer_3 =>
-      'Ko\'pincha uy ijaraga olishda, xo\'jayin kvartira muammolarini hal qilish, maishiy texnika va mebel sotib olishni va\'da qiladi. Bularning barchasini u ko\'chib kelgandan so\'ng darhol bajarishni o\'z zimmasiga oladi. Biroq vaqt o\'tadi, muammolar qoladi. Bunday vaziyatning garovi bo\'lmaslik uchun ijarachi ijaraga olish shartnomasiga maxsus shartlarni kiritishi kerak.\n\nShuningdek, ijarachi tomonidan ta\'mirlash va ishlar davomida ijara haqini undirmaslik haqidagi og\'zaki kelishuvlar ham tez-tez buziladi. Masalan, siz kvartirani o\'z hisobingizdan ta\'mirlaysiz va bir necha oy ijara haqini to\'lamaysiz. Biroq ba\'zi ijaraga beruvchilar kelishuvlarni \"unutib\" qo\'yadi va yashash uchun to\'lov talab qiladi. Ko\'pincha tomonlar bezatish narxi haqida kelishmovchiliklar paydo bo\'ladi, ba\'zida esa ish sudga ham borga.\n\nShuning uchun ta\'mirlashning barcha jihatlarini muhokama qilish, ularni ijaraga olish shartnomasida hisobga olish, shuningdek smeta tuzish va imzolash kerak.';
+      'Köpinça uy ijaraga olişda, xöjayin kvartira muammolarini hal qiliş, maişiy texnika va mebel sotib olişni va\'da qiladi. Bularning barçasini u köçib kelgandan söng darhol bajarişni öz zimmasiga oladi. Biroq vaqt ötadi, muammolar qoladi. Bunday vaziyatning garovi bölmaslik uçun ijaraçi ijaraga oliş şartnomasiga maxsus şartlarni kiritişi kerak.\n\nŞuningdek, ijaraçi tomonidan ta\'mirlaş va işlar davomida ijara haqini undirmaslik haqidagi oğzaki kelişuvlar ham tez-tez buziladi. Masalan, siz kvartirani öz hisobingizdan ta\'mirlaysiz va bir neça oy ijara haqini tölamaysiz. Biroq ba\'zi ijaraga beruvçilar kelişuvlarni \"unutib\" qöyadi va yaşaş uçun tölov talab qiladi. Köpinça tomonlar bezatiş narxi haqida kelişmovçiliklar paydo böladi, ba\'zida esa iş sudga ham borga.\n\nŞuning uçun ta\'mirlaşning barça jihatlarini muhokama qiliş, ularni ijaraga oliş şartnomasida hisobga oliş, şuningdek smeta tuziş va imzolaş kerak.';
 
   @override
-  String get faq_question_4 => 'Sen endi mening do\'stim emassan';
+  String get faq_question_4 => 'Sen endi mening döstim emassan';
 
   @override
   String get faq_answer_4 =>
-      'Ko\'pincha uyni qarindoshlar yoki do\'stlarga ijaraga berishda shartnoma tuzilmaydi. Shu bilan birga, ko\'plab janjallar va tortishuvlar aynan og\'zaki ijara va\'da va majburiyatlarini qabul qilgan qarindoshlar va do\'stlar o\'rtasida yuzaga keladi. Shuning uchun shartnoma tuzish yaxshiroq, hatto siz amakivachchangiz yoki yaqin do\'stingizdan kvartira ijaraga olsangiz ham.\n\nKvartiralar vasiylik orqali ijaraga beriladigan hollar ham bor, unda ko\'rsatilgan: vasiylik beruvchi vasiylik oluvchiga o\'z kvartirasini ijaraga berish huquqini beradi. \"Lekin vasiylikda vasiylik oluvchining ijara haqini olish huquqiga ega ekanligi ko\'rsatilmagan. Vaziyat yuzaga kelishi mumkin: ijarachi muntazam ravishda ijara summasini vasiylik oluvchiga to\'laydi, lekin bir kuni uy-joy egasi paydo bo\'lib, ijarachidan kvartira yashash davri uchun to\'lov talab qiladi.\" Bunday holda hujjatlarni diqqat bilan o\'rganish kerak, va agar vasiylikda ijara haqini olish huquqi ko\'rsatilmagan bo\'lsa, bu masalani muhokama qilish kerak.';
+      'Köpinça uyni qarindoşlar yoki döstlarga ijaraga berişda şartnoma tuzilmaydi. Şu bilan birga, köplab janjallar va tortişuvlar aynan oğzaki ijara va\'da va majburiyatlarini qabul qilgan qarindoşlar va döstlar örtasida yuzaga keladi. Şuning uçun şartnoma tuziş yaxşiroq, hatto siz amakivaççangiz yoki yaqin döstingizdan kvartira ijaraga olsangiz ham.\n\nKvartiralar vasiylik orqali ijaraga beriladigan hollar ham bor, unda körsatilgan: vasiylik beruvçi vasiylik oluvçiga öz kvartirasini ijaraga beriş huquqini beradi. \"Lekin vasiylikda vasiylik oluvçining ijara haqini oliş huquqiga ega ekanligi körsatilmagan. Vaziyat yuzaga kelişi mumkin: ijaraçi muntazam ravişda ijara summasini vasiylik oluvçiga tölaydi, lekin bir kuni uy-joy egasi paydo bölib, ijaraçidan kvartira yaşaş davri uçun tölov talab qiladi.\" Bunday holda hujjatlarni diqqat bilan örganiş kerak, va agar vasiylikda ijara haqini oliş huquqi körsatilmagan bölsa, bu masalani muhokama qiliş kerak.';
 
   @override
   String get faq_question_5 =>
-      'Ijarachilar va qo\'shnilar uchun xavfsizlik qo\'llanmasi';
+      'Ijaraçilar va qöşnilar uçun xavfsizlik qöllanmasi';
 
   @override
   String get faq_answer_5 =>
-      'Ba\'zan noqulay vaziyatlar nafaqat bizning platformamizda yuzaga keladi. Afsuski, noto\'g\'ri yoki muammoli odamlar hamma joyda uchraydi. Shuning uchun oddiy xavfsizlik qoidalarini eslab qolish muhim.\n\n🙏 Asosiy narsa — sizning xavfsizligingiz!\n\nUchrashuvdan oldin\n• Uchrashuvlarni faqat kunduzgi vaqtda rejalashtiring.\n• Ko\'p odamli joylarni tanlang — kafe, savdo markazi, kamerali hovli.\n• Do\'stlaringiz yoki qarindoshlaringizga qayerga va kim bilan uchrashayotganingizni ayting.\n\nUchrashuv paytida\n• Iloji bo\'lsa, yolg\'iz keling.\n• Shartnoma imzolanmaguncha pul va hujjatlarni \"qo\'ldan qo\'liga\" bermang.\n• Yozishmalar va hujjatlar fotosuratlarini/skanlarini saqlang — bu sizning himoyangiz.\n\nAgar tahdid his qilsangiz\n• Darhol uchrashuvni to\'xtating va keting.\n• \"Yo\'q\" deyishdan va aloqani uzishdan qo\'rqmang.\n• Aniq xavf bo\'lsa — 102 ga qo\'ng\'iroq qiling yoki eng yaqin politsiya bo\'limiga murojaat qiling.\n\nUyDosh platformasida\n• Tasdiqlash tizimidan foydalaning — tasdiqlangan profillar xavfni kamaytiradi.\n• Shubhali e\'lonlar va xatti-harakatlar haqida moderatorlarga xabar bering.\n• Esda tuting: ehtiyot bo\'lish, keyin afsuslanishdan yaxshiroq.\n\n❤️ O\'zingizni va bir-biringizni asrang!';
+      'Ba\'zan noqulay vaziyatlar nafaqat bizning platformamizda yuzaga keladi. Afsuski, notöğri yoki muammoli odamlar hamma joyda uçraydi. Şuning uçun oddiy xavfsizlik qoidalarini eslab qoliş muhim.\n\n🙏 Asosiy narsa — sizning xavfsizligingiz!\n\nUçraşuvdan oldin\n• Uçraşuvlarni faqat kunduzgi vaqtda rejalaştiring.\n• Köp odamli joylarni tanlang — kafe, savdo markazi, kamerali hovli.\n• Döstlaringiz yoki qarindoşlaringizga qayerga va kim bilan uçraşayotganingizni ayting.\n\nUçraşuv paytida\n• Iloji bölsa, yolğiz keling.\n• Şartnoma imzolanmagunça pul va hujjatlarni \"qöldan qöliga\" bermang.\n• Yozişmalar va hujjatlar fotosuratlarini/skanlarini saqlang — bu sizning himoyangiz.\n\nAgar tahdid his qilsangiz\n• Darhol uçraşuvni töxtating va keting.\n• \"Yöq\" deyişdan va aloqani uzişdan qörqmang.\n• Aniq xavf bölsa — 102 ga qönğiroq qiling yoki eng yaqin politsiya bölimiga murojaat qiling.\n\nUyDoş platformasida\n• Tasdiqlaş tizimidan foydalaning — tasdiqlangan profillar xavfni kamaytiradi.\n• Şubhali e\'lonlar va xatti-harakatlar haqida moderatorlarga xabar bering.\n• Esda tuting: ehtiyot böliş, keyin afsuslanişdan yaxşiroq.\n\n❤️ Özingizni va bir-biringizni asrang!';
 
   @override
-  String get logout_confirmation => 'Chiqish tasdiqlash';
+  String get logout_confirmation => 'Çiqiş tasdiqlaş';
 
   @override
   String get logout_description =>
-      'Chiqishni xohlaysizmi? Profilingizga kirish uchun qaytadan tizimga kirishingiz kerak bo\'ladi.';
+      'Çiqişni xohlaysizmi? Profilingizga kiriş uçun qaytadan tizimga kirişingiz kerak böladi.';
 
   @override
-  String get logout => 'Chiqish';
+  String get logout => 'Çiqiş';
 
   @override
-  String get logout_success => 'Muvaffaqiyatli chiqildi';
+  String get logout_success => 'Muvaffaqiyatli çiqildi';
 
   @override
   String get session_expired =>
       'Sessiya muddati tugadi. Iltimos, qayta tizimga kiring.';
 
   @override
-  String get delete_account => 'Hisobni o\'chirish';
+  String get delete_account => 'Hisobni öçiriş';
 
   @override
   String get delete_account_confirmation =>
-      'Hisobingizni o\'chirishni xohlaysizmi? Bu amalni bekor qilish mumkin emas. Barcha ma\'lumotlaringiz, e\'lonlaringiz va xabarlaringiz butunlay o\'chiriladi.';
+      'Hisobingizni öçirişni xohlaysizmi? Bu amalni bekor qiliş mumkin emas. Barça ma\'lumotlaringiz, e\'lonlaringiz va xabarlaringiz butunlay öçiriladi.';
 
   @override
-  String get delete_account_success => 'Hisob muvaffaqiyatli o\'chirildi';
+  String get delete_account_success => 'Hisob muvaffaqiyatli öçirildi';
 
   @override
-  String get delete_account_error => 'Hisobni o\'chirishda xatolik';
+  String get delete_account_error => 'Hisobni öçirişda xatolik';
 
   @override
   String get delete_account_blocked =>
-      'Hisobingiz cheklangan. Bloklangan paytda hisobni o\'chirish mumkin emas. Qo\'llab-quvvatlash xizmatiga murojaat qiling.';
+      'Hisobingiz çeklangan. Bloklangan paytda hisobni öçiriş mumkin emas. Qöllab-quvvatlaş xizmatiga murojaat qiling.';
 
   @override
   String get nav_my => 'Mening';
@@ -2673,13 +2673,13 @@ class AppLocalizationsUz extends AppLocalizations {
   String get my_hub_tab_bookmarks => 'Uy-joy variantlari';
 
   @override
-  String get my_hub_tab_alerts => 'Mening ogohlantirishlarim';
+  String get my_hub_tab_alerts => 'Mening ogohlantirişlarim';
 
   @override
   String get favorites_title => 'Sevimlilar';
 
   @override
-  String get favorites_empty_title => 'Hali sevimlilar yo\'q';
+  String get favorites_empty_title => 'Hali sevimlilar yöq';
 
   @override
   String get favorites_tab_listings => 'Uy-joy';
@@ -2691,24 +2691,24 @@ class AppLocalizationsUz extends AppLocalizations {
   String get favorites_tab_tasks => 'Vazifalar';
 
   @override
-  String get favorites_browse_button => 'E\'lonlarni ko\'rish';
+  String get favorites_browse_button => 'E\'lonlarni köriş';
 
   @override
-  String get view_history_title => 'Ko\'rilganlar tarixi';
+  String get view_history_title => 'Körilganlar tarixi';
 
   @override
-  String get view_history_empty_title => 'Hali ko\'rilgan e\'lonlar yo\'q';
+  String get view_history_empty_title => 'Hali körilgan e\'lonlar yöq';
 
   @override
-  String get view_history_browse_button => 'E\'lonlarni ko\'rish';
+  String get view_history_browse_button => 'E\'lonlarni köriş';
 
   @override
   String get view_history_auth_prompt =>
-      'Tarixni ko\'rish uchun tizimga kiring.';
+      'Tarixni köriş uçun tizimga kiring.';
 
   @override
   String get unable_to_load_view_history =>
-      'Tarixni yuklash imkoni yo\'q. Keyinroq urinib ko\'ring.';
+      'Tarixni yuklaş imkoni yöq. Keyinroq urinib köring.';
 
   @override
   String get menu_achievements => 'Yutuqlar';
@@ -2717,88 +2717,88 @@ class AppLocalizationsUz extends AppLocalizations {
   String get achievements_title => 'Yutuqlar';
 
   @override
-  String get achievement_unlocked => 'Yutuq ochildi!';
+  String get achievement_unlocked => 'Yutuq oçildi!';
 
   @override
-  String get achievement_first_steps => 'Birinchi qadamlar';
+  String get achievement_first_steps => 'Birinçi qadamlar';
 
   @override
   String get achievement_first_steps_desc => 'Hisob yarating';
 
   @override
-  String get achievement_profile_complete => 'Profil to\'liq';
+  String get achievement_profile_complete => 'Profil töliq';
 
   @override
-  String get achievement_profile_complete_desc => 'Profilni 100% to\'ldiring';
+  String get achievement_profile_complete_desc => 'Profilni 100% töldiring';
 
   @override
-  String get achievement_first_look => 'Birinchi qarash';
+  String get achievement_first_look => 'Birinçi qaraş';
 
   @override
-  String get achievement_first_look_desc => 'Birinchi e\'loningizni ko\'ring';
+  String get achievement_first_look_desc => 'Birinçi e\'loningizni köring';
 
   @override
   String get achievement_bookmarker => 'Sevimlilar';
 
   @override
-  String get achievement_bookmarker_desc => 'Birinchi sevimlini qo\'shing';
+  String get achievement_bookmarker_desc => 'Birinçi sevimlini qöşing';
 
   @override
-  String get achievement_ice_breaker => 'Suhbat boshlovchi';
+  String get achievement_ice_breaker => 'Suhbat boşlovçi';
 
   @override
-  String get achievement_ice_breaker_desc => 'Birinchi xabaringizni yuboring';
+  String get achievement_ice_breaker_desc => 'Birinçi xabaringizni yuboring';
 
   @override
-  String get achievement_first_listing => 'Birinchi e\'lon';
+  String get achievement_first_listing => 'Birinçi e\'lon';
 
   @override
   String get achievement_first_listing_desc =>
-      'Birinchi e\'loningizni yarating';
+      'Birinçi e\'loningizni yarating';
 
   @override
-  String get achievement_returning_user => 'Doimiy foydalanuvchi';
+  String get achievement_returning_user => 'Doimiy foydalanuvçi';
 
   @override
   String get achievement_returning_user_desc =>
-      'Ilovani 7 kun ketma-ket ishlating';
+      'Ilovani 7 kun ketma-ket işlating';
 
   @override
-  String get achievement_sharer => 'Ulashuvchi';
+  String get achievement_sharer => 'Ulaşuvçi';
 
   @override
-  String get achievement_sharer_desc => 'Birinchi e\'loningizni ulashing';
+  String get achievement_sharer_desc => 'Birinçi e\'loningizni ulaşing';
 
   @override
-  String get achievements_empty => 'Hali yutuqlar yo\'q';
+  String get achievements_empty => 'Hali yutuqlar yöq';
 
   @override
   String get achievements_empty_desc =>
-      'Yutuqlarni ochish uchun harakatlarni bajaring';
+      'Yutuqlarni oçiş uçun harakatlarni bajaring';
 
   @override
   String get achievements_auth_prompt =>
-      'Yutuqlaringizni ko\'rish uchun tizimga kiring';
+      'Yutuqlaringizni köriş uçun tizimga kiring';
 
   @override
-  String get favorite_toggle_error => 'Sevimli holatini yangilashda xatolik';
+  String get favorite_toggle_error => 'Sevimli holatini yangilaşda xatolik';
 
   @override
   String get favorite_toggle_network_error =>
-      'Sevimli holatini yangilashda tarmoq xatoligi';
+      'Sevimli holatini yangilaşda tarmoq xatoligi';
 
   @override
   String get unable_to_load_favorites =>
-      'Sevimlilarni yuklash imkoni yo\'q. Keyinroq urinib ko\'ring.';
+      'Sevimlilarni yuklaş imkoni yöq. Keyinroq urinib köring.';
 
   @override
-  String get create_listing_title => 'E\'lon qilish';
+  String get create_listing_title => 'E\'lon qiliş';
 
   @override
-  String get edit_listing => 'E\'lonni tahrirlash';
+  String get edit_listing => 'E\'lonni tahrirlaş';
 
   @override
-  String get edit_profile => 'Profilni tahrirlash';
+  String get edit_profile => 'Profilni tahrirlaş';
 
   @override
   String get updating_listing => 'Yangilanmoqda...';
@@ -2810,14 +2810,14 @@ class AppLocalizationsUz extends AppLocalizations {
   String get title_required => 'Sarlavha talab qilinadi';
 
   @override
-  String get title_too_long => 'Sarlavha 50 belgidan ko\'p bo\'lmasligi kerak';
+  String get title_too_long => 'Sarlavha 50 belgidan köp bölmasligi kerak';
 
   @override
   String get description_required => 'Tavsif talab qilinadi';
 
   @override
   String get description_too_long =>
-      'Tavsif 500 belgidan ko\'p bo\'p bo\'lmasligi kerak';
+      'Tavsif 500 belgidan köp böp bölmasligi kerak';
 
   @override
   String get location_required => 'Iltimos, tuman tanlang';
@@ -2832,22 +2832,22 @@ class AppLocalizationsUz extends AppLocalizations {
   String get price_required => 'Iltimos, narxni belgilang';
 
   @override
-  String get listing_price_minimum => 'Oyiga kamida 1 USD bo\'lishi kerak';
+  String get listing_price_minimum => 'Oyiga kamida 1 USD bölişi kerak';
 
   @override
   String get auth_required_title => 'Autentifikatsiya talab qilinadi';
 
   @override
   String get authentication_required =>
-      'Autentifikatsiya talab qilinadi. Iltimos, e\'lon yaratish uchun tizimga kiring.';
+      'Autentifikatsiya talab qilinadi. Iltimos, e\'lon yaratiş uçun tizimga kiring.';
 
   @override
   String get unauthenticated_listing_prompt =>
-      'E\'lon yaratish va joylashtirish uchun hisobingizga kirishingiz kerak.';
+      'E\'lon yaratiş va joylaştiriş uçun hisobingizga kirişingiz kerak.';
 
   @override
   String get authenticate_to_post_listing =>
-      'E\'lon joylashtirish uchun tizimga kiring';
+      'E\'lon joylaştiriş uçun tizimga kiring';
 
   @override
   String get select_location_required => 'Tumanni tanlang';
@@ -2880,7 +2880,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get microwave => 'Mikrovolnovka';
 
   @override
-  String get washing_machine => 'Kir yuvish mashinasi';
+  String get washing_machine => 'Kir yuviş maşinasi';
 
   @override
   String get pets => 'Uy hayvonlari ruxsat beriladi';
@@ -2889,10 +2889,10 @@ class AppLocalizationsUz extends AppLocalizations {
   String get month => 'oy';
 
   @override
-  String get search_listings => 'E\'lonlarni qidirish';
+  String get search_listings => 'E\'lonlarni qidiriş';
 
   @override
-  String get search => 'Qidirish';
+  String get search => 'Qidiriş';
 
   @override
   String get filters_bar_label => 'Filtrlar';
@@ -2902,63 +2902,63 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get search_alert_bell_hint =>
-      'O\'xshash e\'lonlar haqida bildirishnomalar olish';
+      'Öxşaş e\'lonlar haqida bildirişnomalar oliş';
 
   @override
   String get search_alert_login_required =>
-      'Bu qidiruv bo\'yicha bildirishnomalar uchun tizimga kiring.';
+      'Bu qidiruv böyiça bildirişnomalar uçun tizimga kiring.';
 
   @override
-  String get search_alert_created => 'Mos e\'lonlar chiqqanda xabar beramiz.';
+  String get search_alert_created => 'Mos e\'lonlar çiqqanda xabar beramiz.';
 
   @override
   String get search_alert_failed =>
-      'Bildirishnomani saqlab bo\'lmadi. Qayta urinib ko\'ring.';
+      'Bildirişnomani saqlab bölmadi. Qayta urinib köring.';
 
   @override
   String get search_alert_station_already_covered =>
-      'Bu bekat allaqachon bildirishnomalaringizga kiradi.';
+      'Bu bekat allaqaçon bildirişnomalaringizga kiradi.';
 
   @override
   String search_alert_station_already_covered_by_line(
     String station,
     String line,
   ) {
-    return '$station bekati allaqachon $line liniyasi bo‘yicha bildirishnomangizga kiradi.';
+    return '$station bekati allaqaçon $line liniyasi böyiça bildirişnomangizga kiradi.';
   }
 
   @override
   String get search_alert_permission =>
-      'Bildirishnomalar uchun sozlamalarda ruxsat bering.';
+      'Bildirişnomalar uçun sozlamalarda ruxsat bering.';
 
   @override
-  String get search_alert_updated => 'Bildirishnoma yangilandi.';
+  String get search_alert_updated => 'Bildirişnoma yangilandi.';
 
   @override
-  String get tutorial_search_title => 'E\'lonlarni qidirish';
+  String get tutorial_search_title => 'E\'lonlarni qidiriş';
 
   @override
   String get tutorial_search_description =>
-      'E\'lonlarni tuman, narx, xona turi va boshqa parametrlar bo\'yicha filtrlash uchun bosing.';
+      'E\'lonlarni tuman, narx, xona turi va boşqa parametrlar böyiça filtrlaş uçun bosing.';
 
   @override
   String get tutorial_profile_description =>
-      'Profilingiz va hisob sozlamalari shu yerda.';
+      'Profilingiz va hisob sozlamalari şu yerda.';
 
   @override
-  String get tutorial_got_it => 'Tushundim';
+  String get tutorial_got_it => 'Tuşundim';
 
   @override
   String get tutorial_metro_description =>
-      'Metro liniyasini tanlang, keyin joylashuv bo\'yicha filtrlash uchun stansiyani tanlang.';
+      'Metro liniyasini tanlang, keyin joylaşuv böyiça filtrlaş uçun stansiyani tanlang.';
 
   @override
   String get tutorial_alert_bell_description =>
-      'Yangi mos e\'lonlar uchun bildirishnoma yoqing.';
+      'Yangi mos e\'lonlar uçun bildirişnoma yoqing.';
 
   @override
   String get tutorial_notifications_bell_description =>
-      'Bildirishnomalaringiz shu yerda. Boshqarish uchun bosing.';
+      'Bildirişnomalaringiz şu yerda. Boşqariş uçun bosing.';
 
   @override
   String get january => 'Yanvar';
@@ -2997,28 +2997,28 @@ class AppLocalizationsUz extends AppLocalizations {
   String get december => 'Dekabr';
 
   @override
-  String get select_date => 'Ko\'chib kelish sanasi';
+  String get select_date => 'Köçib keliş sanasi';
 
   @override
-  String get move_in_date_label => 'Ko\'chib kelish sanasi:';
+  String get move_in_date_label => 'Köçib keliş sanasi:';
 
   @override
-  String get publication_date => 'Nashr sanasi:';
+  String get publication_date => 'Naşr sanasi:';
 
   @override
-  String get sign_in_with_google => 'Google orqali kirish';
+  String get sign_in_with_google => 'Google orqali kiriş';
 
   @override
-  String get sign_in_with_google_or_apple => 'Google yoki Apple orqali kirish';
+  String get sign_in_with_google_or_apple => 'Google yoki Apple orqali kiriş';
 
   @override
-  String get sign_in_oauth_prompt => 'Davom etish uchun kiring';
+  String get sign_in_oauth_prompt => 'Davom etiş uçun kiring';
 
   @override
-  String get sign_in_oauth_continue => 'Davom etish';
+  String get sign_in_oauth_continue => 'Davom etiş';
 
   @override
-  String get auth_wizard_oauth_step_header => 'UyDosh ga kirish';
+  String get auth_wizard_oauth_step_header => 'UyDosh ga kiriş';
 
   @override
   String get successfully_logged_in => 'Muvaffaqiyatli tizimga kirdingiz';
@@ -3028,25 +3028,25 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String google_sign_in_failed(String error) {
-    return 'Google orqali kirishda xatolik: $error';
+    return 'Google orqali kirişda xatolik: $error';
   }
 
   @override
-  String get popup_closed => 'Kirish oynasi yopildi';
+  String get popup_closed => 'Kiriş oynasi yopildi';
 
   @override
-  String get sign_in_with_apple => 'Apple orqali kirish';
+  String get sign_in_with_apple => 'Apple orqali kiriş';
 
   @override
-  String get sign_in_with_telegram => 'Telegram orqali kirish';
+  String get sign_in_with_telegram => 'Telegram orqali kiriş';
 
   @override
   String get telegram_login_continue_in_browser =>
-      'Brauzerda kirishni yakunlang, so‘ng ilovaga qayting.';
+      'Brauzerda kirişni yakunlang, söng ilovaga qayting.';
 
   @override
   String telegram_sign_in_failed(Object error) {
-    return 'Telegram orqali kirish amalga oshmadi: $error';
+    return 'Telegram orqali kiriş amalga oşmadi: $error';
   }
 
   @override
@@ -3059,11 +3059,11 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String apple_sign_in_failed(String error) {
-    return 'Apple orqali kirishda xatolik: $error';
+    return 'Apple orqali kirişda xatolik: $error';
   }
 
   @override
-  String get check_out_listing_on_uydosh => 'Bu e\'lonni UyDosh da ko\'ring!';
+  String get check_out_listing_on_uydosh => 'Bu e\'lonni UyDosh da köring!';
 
   @override
   String get share_subject_uz => 'UyDosh - Uy e\'loni';
@@ -3075,22 +3075,22 @@ class AppLocalizationsUz extends AppLocalizations {
   String get share_subject_en => 'UyDosh - Housing Listing';
 
   @override
-  String get contact_user => 'Foydalanuvchi bilan bog\'lanish';
+  String get contact_user => 'Foydalanuvçi bilan boğlaniş';
 
   @override
-  String get follow => 'Kuzatish';
+  String get follow => 'Kuzatiş';
 
   @override
   String get following => 'Kuzatilmoqda';
 
   @override
   String followers_count_one(String count) {
-    return '$count kuzatuvchi';
+    return '$count kuzatuvçi';
   }
 
   @override
   String followers_count_other(String count) {
-    return '$count kuzatuvchi';
+    return '$count kuzatuvçi';
   }
 
   @override
@@ -3104,19 +3104,19 @@ class AppLocalizationsUz extends AppLocalizations {
   }
 
   @override
-  String get followers_list_title => 'Kuzatuvchilar';
+  String get followers_list_title => 'Kuzatuvçilar';
 
   @override
   String get following_list_title => 'Kuzatilmoqda';
 
   @override
-  String get no_followers_yet => 'Hali kuzatuvchilar yo\'q';
+  String get no_followers_yet => 'Hali kuzatuvçilar yöq';
 
   @override
-  String get no_following_yet => 'Hali hech kim kuzatilmagan';
+  String get no_following_yet => 'Hali heç kim kuzatilmagan';
 
   @override
-  String get common_connections => 'Umumiy tanishlar';
+  String get common_connections => 'Umumiy tanişlar';
 
   @override
   String common_connections_count(String count) {
@@ -3124,100 +3124,100 @@ class AppLocalizationsUz extends AppLocalizations {
   }
 
   @override
-  String get message => 'Yozish';
+  String get message => 'Yoziş';
 
   @override
-  String get uydosh_chat => 'UyDosh Chat';
+  String get uydosh_chat => 'UyDosh Çat';
 
   @override
-  String get delete_listing => 'E\'loni o\'chirish';
+  String get delete_listing => 'E\'loni öçiriş';
 
   @override
   String get delete_listing_confirmation =>
-      'Bu e\'loni o\'chirishni xohlaysizmi? Bu amalni qaytarib bo\'lmaydi.';
+      'Bu e\'loni öçirişni xohlaysizmi? Bu amalni qaytarib bölmaydi.';
 
   @override
-  String get delete_listing_success => 'E\'lon muvaffaqiyatli o\'chirildi';
+  String get delete_listing_success => 'E\'lon muvaffaqiyatli öçirildi';
 
   @override
-  String get delete_listing_error => 'E\'loni o\'chirishda xatolik';
+  String get delete_listing_error => 'E\'loni öçirişda xatolik';
 
   @override
-  String get renew_listing => 'Yangilash';
+  String get renew_listing => 'Yangilaş';
 
   @override
   String get renew_listing_success => 'E\'lon yangilandi';
 
   @override
   String get renew_listing_error =>
-      'E\'lonni yangilab bo\'lmadi. Qayta urinib ko\'ring.';
+      'E\'lonni yangilab bölmadi. Qayta urinib köring.';
 
   @override
   String renew_in_days(String days) {
-    return '$days kunda yangilash';
+    return '$days kunda yangilaş';
   }
 
   @override
   String get unknown => 'Noma\'lum';
 
   @override
-  String get create_complaint => 'Shikoyat yaratish';
+  String get create_complaint => 'Şikoyat yaratiş';
 
   @override
-  String get complaint_description_hint => 'Tafsilotlar qo\'shing (ixtiyoriy)';
+  String get complaint_description_hint => 'Tafsilotlar qöşing (ixtiyoriy)';
 
   @override
-  String get submit_complaint => 'Shikoyatni yuborish';
+  String get submit_complaint => 'Şikoyatni yuboriş';
 
   @override
-  String get complaint_created_success => 'Shikoyat muvaffaqiyatli yuborildi';
+  String get complaint_created_success => 'Şikoyat muvaffaqiyatli yuborildi';
 
   @override
-  String get listing_complaints => 'E\'lon bo\'yicha shikoyatlar';
+  String get listing_complaints => 'E\'lon böyiça şikoyatlar';
 
   @override
   String listing_complaints_header(String count) {
-    return 'E\'lon bo\'yicha shikoyatlar: $count';
+    return 'E\'lon böyiça şikoyatlar: $count';
   }
 
   @override
-  String get view_listing_complaints => 'Shikoyatlarni ko\'rish';
+  String get view_listing_complaints => 'Şikoyatlarni köriş';
 
   @override
   String complaints_count_short(String count) {
-    return '$count ta shikoyat';
+    return '$count ta şikoyat';
   }
 
   @override
   String get no_listing_complaints =>
-      'Bu e\'lon bo\'yicha hali shikoyatlar yo\'q';
+      'Bu e\'lon böyiça hali şikoyatlar yöq';
 
   @override
   String get listing_claim_title => 'Bu sizning e’loningizmi?';
 
   @override
   String get listing_claim_subtitle =>
-      'Bu e’lon Telegram hisobingiz bilan bog‘langan. Uni tahrirlash va boshqarish uchun UyDosh profilingizga qo‘shing.';
+      'Bu e’lon Telegram hisobingiz bilan boğlangan. Uni tahrirlaş va boşqariş uçun UyDosh profilingizga qöşing.';
 
   @override
-  String get listing_claim_button => 'E’lonlarimga qo‘shish';
+  String get listing_claim_button => 'E’lonlarimga qöşiş';
 
   @override
-  String get listing_claim_pending => 'Qo‘shilmoqda…';
+  String get listing_claim_pending => 'Qöşilmoqda…';
 
   @override
   String get listing_claim_success =>
-      'E’lon endi profilingizda. Uni tahrirlashingiz mumkin.';
+      'E’lon endi profilingizda. Uni tahrirlaşingiz mumkin.';
 
   @override
   String get listing_claim_error =>
-      'E’lonni qo‘shib bo‘lmadi. Qayta urinib ko‘ring.';
+      'E’lonni qöşib bölmadi. Qayta urinib köring.';
 
   @override
   String get listing_claim_later => 'Keyinroq';
 
   @override
   String listing_claim_account(String username) {
-    return 'Bu e’londa sizning $username Telegram hisobingiz ko‘rsatilgan. Uni tahrirlash va boshqarish uchun UyDosh profilingizga qo‘shing.';
+    return 'Bu e’londa sizning $username Telegram hisobingiz körsatilgan. Uni tahrirlaş va boşqariş uçun UyDosh profilingizga qöşing.';
   }
 }

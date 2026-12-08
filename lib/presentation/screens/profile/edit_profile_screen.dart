@@ -1000,7 +1000,7 @@ class _EditProfileScreenState extends State<EditProfileScreen>
                     },
                     icon: CupertinoIcons.globe,
                     options: const [
-                      DropdownOption(value: "uz", label: "🇺🇿 O'zbekcha"),
+                      DropdownOption(value: "uz", label: "🇺🇿 Özbekça"),
                       DropdownOption(value: "ru", label: "🇷🇺 Русский"),
                       DropdownOption(value: "en", label: "🇺🇸 English"),
                     ],

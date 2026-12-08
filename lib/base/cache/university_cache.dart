@@ -1,3 +1,4 @@
+import "package:uy_dosh/base/utils/uzbek_search.dart";
 import "package:uy_dosh/base/api/client/public_api_client.dart";
 import "package:uy_dosh/base/injection/injection.dart";
 import "package:uy_dosh/base/logger/logger.dart";
@@ -82,10 +83,9 @@ class UniversityCache {
 
       logger.d("Universities data length from API: ${universitiesData.length}");
 
-      final universities =
-          universitiesData
-              .map((item) => University.fromJson(item as Map<String, dynamic>))
-              .toList();
+      final universities = universitiesData
+          .map((item) => University.fromJson(item as Map<String, dynamic>))
+          .toList();
 
       logger.d(
         "Successfully created ${universities.length} University objects from API",
@@ -135,7 +135,7 @@ class UniversityCache {
         name: "O'ZBEKISTON MILLIY UNIVERSITETI",
         nameRu: "НАЦИОНАЛЬНЫЙ УНИВЕРСИТЕТ УЗБЕКИСТАНА",
         nameEn: "THE NATIONAL UNIVERSITY OF UZBEKISTAN",
-        nameUz: "O'ZBEKISTON MILLIY UNIVERSITETI",
+        nameUz: "ÖZBEKISTON MILLIY UNIVERSITETI",
         shortName: "",
         shortNameRu: "ТАШГУ, НУУ",
         shortNameEn: "",
@@ -180,7 +180,7 @@ class UniversityCache {
         name: "TOSHKENT TIBBIYOT AKADEMIYASI",
         nameRu: "ТАШКЕНТСКАЯ МЕДИЦИНСКАЯ АКАДЕМИЯ",
         nameEn: "TASHKENT MEDICAL ACADEMY",
-        nameUz: "TOSHKENT TIBBIYOT AKADEMIYASI",
+        nameUz: "TOŞKENT TIBBIYOT AKADEMIYASI",
         shortName: "",
         shortNameRu: "ТАШМИ, ТМА",
         shortNameEn: "",
@@ -195,7 +195,7 @@ class UniversityCache {
         name: "TOSHKENT DAVLAT TEXNIKA UNIVERSITETI",
         nameRu: "ТАШКЕНТСКИЙ ТЕХНИЧЕСКИЙ УНИВЕРСИТЕТ",
         nameEn: "TASHKENT STATE TECHNICAL UNIVERSITY",
-        nameUz: "TOSHKENT DAVLAT TEXNIKA UNIVERSITETI",
+        nameUz: "TOŞKENT DAVLAT TEXNIKA UNIVERSITETI",
         shortName: "",
         shortNameRu: "ПОЛИТЕХ, ТГТУ",
         shortNameEn: "",
@@ -225,7 +225,7 @@ class UniversityCache {
         name: "SHARQSHUNOSLIK UNIVERSITETI",
         nameRu: "УНИВЕРСИТЕТ ВОСТОКОВЕДЕНИЯ",
         nameEn: "UNIVERSITY OF ORIENTAL STUDIES.",
-        nameUz: "SHARQSHUNOSLIK UNIVERSITETI",
+        nameUz: "ŞARQŞUNOSLIK UNIVERSITETI",
         shortName: "TDSHU",
         shortNameRu: "ТГУВ",
         shortNameEn: "TSUOS",
@@ -240,7 +240,7 @@ class UniversityCache {
         name: "TOSHKENT AXBOROT TEXNOLOGIYALARI UNIVERSITETI",
         nameRu: "УНИВЕРСИТЕТ ИНФОРМАЦИОННЫХ ТЕХНОЛОГИЙ",
         nameEn: "UNIVERSITY OF INFORMATION TECHNOLOGIES",
-        nameUz: "TOSHKENT AXBOROT TEXNOLOGIYALARI UNIVERSITETI",
+        nameUz: "TOŞKENT AXBOROT TEXNOLOGIYALARI UNIVERSITETI",
         shortName: "TATU",
         shortNameRu: "ТУИТ",
         shortNameEn: "TUIT",
@@ -255,7 +255,7 @@ class UniversityCache {
         name: "TOSHKENT PEDIATRIYA TIBBIYOT INSTITUTI",
         nameRu: "ТАШКЕНТСКИЙ ПЕДИАТРИЧЕСКИЙ МЕДИЦИНСКИЙ ИНСТИТУТ",
         nameEn: "TASHKENT PEDIATRIC MEDICAL INSTITUTE",
-        nameUz: "TOSHKENT PEDIATRIYA TIBBIYOT INSTITUTI",
+        nameUz: "TOŞKENT PEDIATRIYA TIBBIYOT INSTITUTI",
         shortName: "ToshPTI",
         shortNameRu: "САМПИ, ТашПМИ",
         shortNameEn: "TashPMI",
@@ -270,7 +270,7 @@ class UniversityCache {
         name: "TOSHKENT DAVLAT IQTISODIYOT UNIVERSITETI",
         nameRu: "ТАШКЕНТСКИЙ ГОСУДАРСТВЕННЫЙ ЭКОНОМИЧЕСКИЙ УНИВЕРСИТЕТ",
         nameEn: "TASHKENT STATE UNIVERSITY OF ECONOMICS",
-        nameUz: "TOSHKENT DAVLAT IQTISODIYOT UNIVERSITETI",
+        nameUz: "TOŞKENT DAVLAT IQTISODIYOT UNIVERSITETI",
         shortName: "TDIU, NARXOZ",
         shortNameRu: "НАРХОЗ, ТГЭУ",
         shortNameEn: "TSUE, NARKHOZ",
@@ -334,21 +334,32 @@ class UniversityCache {
       return [];
     }
 
-    final lowercaseName = name.toLowerCase();
+    final lowercaseName = normalizeUzbekSearch(name);
     return _cachedUniversities.where((university) {
-      return (university.name?.toLowerCase().contains(lowercaseName) ??
-              false) ||
-          (university.nameRu?.toLowerCase().contains(lowercaseName) ?? false) ||
-          (university.nameEn?.toLowerCase().contains(lowercaseName) ?? false) ||
-          (university.nameUz?.toLowerCase().contains(lowercaseName) ?? false) ||
-          (university.shortName?.toLowerCase().contains(lowercaseName) ??
-              false) ||
-          (university.shortNameRu?.toLowerCase().contains(lowercaseName) ??
-              false) ||
-          (university.shortNameEn?.toLowerCase().contains(lowercaseName) ??
-              false) ||
-          (university.shortNameUz?.toLowerCase().contains(lowercaseName) ??
-              false);
+      return normalizeUzbekSearch(
+            university.name ?? "",
+          ).contains(lowercaseName) ||
+          normalizeUzbekSearch(
+            university.nameRu ?? "",
+          ).contains(lowercaseName) ||
+          normalizeUzbekSearch(
+            university.nameEn ?? "",
+          ).contains(lowercaseName) ||
+          normalizeUzbekSearch(
+            university.nameUz ?? "",
+          ).contains(lowercaseName) ||
+          normalizeUzbekSearch(
+            university.shortName ?? "",
+          ).contains(lowercaseName) ||
+          normalizeUzbekSearch(
+            university.shortNameRu ?? "",
+          ).contains(lowercaseName) ||
+          normalizeUzbekSearch(
+            university.shortNameEn ?? "",
+          ).contains(lowercaseName) ||
+          normalizeUzbekSearch(
+            university.shortNameUz ?? "",
+          ).contains(lowercaseName);
     }).toList();
   }
 

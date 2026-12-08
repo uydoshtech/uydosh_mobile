@@ -33,7 +33,7 @@ class AuthWizardLanguagePage extends StatelessWidget {
                         context,
                         "uz",
                         "🇺🇿",
-                        "O'zbekcha",
+                        "Özbekça",
                         "Uzbek",
                       ),
                       const SizedBox(height: 20),

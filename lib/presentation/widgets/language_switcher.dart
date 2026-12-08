@@ -36,7 +36,7 @@ class LanguageDisplayHelper {
       case "ru":
         return "🇷🇺 Русский";
       case "uz":
-        return "🇺🇿 O'zbekcha";
+        return "🇺🇿 Özbekça";
       default:
         return languageCode.toUpperCase();
     }

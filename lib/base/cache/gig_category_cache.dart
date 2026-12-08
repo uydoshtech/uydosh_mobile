@@ -32,7 +32,7 @@ class GigCategoryCache {
     GigCategory(
       id: 1,
       code: "cleaning",
-      nameUz: "Tozalash",
+      nameUz: "Tozalaş",
       nameRu: "Уборка",
       nameEn: "Cleaning",
       isActive: true,
@@ -40,7 +40,7 @@ class GigCategoryCache {
     GigCategory(
       id: 2,
       code: "moving",
-      nameUz: "Koʻchish",
+      nameUz: "Köçiş",
       nameRu: "Переезд",
       nameEn: "Moving",
       isActive: true,
@@ -48,7 +48,7 @@ class GigCategoryCache {
     GigCategory(
       id: 6,
       code: "beauty",
-      nameUz: "Goʻzallik",
+      nameUz: "Gözallik",
       nameRu: "Красота и уход",
       nameEn: "Beauty & Wellness",
       isActive: true,
@@ -72,7 +72,7 @@ class GigCategoryCache {
     GigCategory(
       id: 3,
       code: "repairs",
-      nameUz: "Taʼmirlash",
+      nameUz: "Taʼmirlaş",
       nameRu: "Ремонт и мастер",
       nameEn: "Repairs & Handyman",
       isActive: true,
@@ -80,7 +80,7 @@ class GigCategoryCache {
     GigCategory(
       id: 4,
       code: "delivery",
-      nameUz: "Yetkazib berish",
+      nameUz: "Yetkazib beriş",
       nameRu: "Доставка",
       nameEn: "Delivery",
       isActive: true,
@@ -96,7 +96,7 @@ class GigCategoryCache {
     GigCategory(
       id: 10,
       code: "pets",
-      nameUz: "Hayvonlar uchun",
+      nameUz: "Hayvonlar uçun",
       nameRu: "Уход за животными",
       nameEn: "Pet Care",
       isActive: true,
@@ -104,7 +104,7 @@ class GigCategoryCache {
     GigCategory(
       id: 11,
       code: "other",
-      nameUz: "Boshqa",
+      nameUz: "Boşqa",
       nameRu: "Другое",
       nameEn: "Other",
       isActive: true,

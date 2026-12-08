@@ -1,3 +1,4 @@
+import "package:uy_dosh/base/utils/uzbek_search.dart";
 import "package:uy_dosh/domain/models/location.dart";
 
 /// Static cache for locations to reduce API calls
@@ -7,10 +8,10 @@ class LocationCache {
   static const List<Location> locations = [
     Location(
       id: 1, //41.296048, 69.175168
-      nameUz: "Uchtepa Tumani",
+      nameUz: "Uçtepa Tumani",
       nameRu: "Учтепинский район",
       nameEn: "Uchtepa District",
-      shortNameUz: "Uchtepa",
+      shortNameUz: "Uçtepa",
       shortNameRu: "Учтепа",
       shortNameEn: "Uchtepa",
       shortName: "Uchtepa",
@@ -91,10 +92,10 @@ class LocationCache {
     ),
     Location(
       id: 7, //41°16′20″N 69°12′06″E
-      nameUz: "Chilanzar Tumani",
+      nameUz: "Çilanzar Tumani",
       nameRu: "Чиланзарский район",
       nameEn: "Chilanzar District",
-      shortNameUz: "Chilanzar",
+      shortNameUz: "Çilanzar",
       shortNameRu: "Чиланзар",
       shortNameEn: "Chilanzar",
       shortName: "Chilanzar",
@@ -105,10 +106,10 @@ class LocationCache {
     ),
     Location(
       id: 8, //41.3270°N 69.2110°E
-      nameUz: "Shayxontohur Tumani",
+      nameUz: "Şayxontohur Tumani",
       nameRu: "Шайхантаурский район",
       nameEn: "Shaykhantahur District",
-      shortNameUz: "Shayxontohur",
+      shortNameUz: "Şayxontohur",
       shortNameRu: "Шайхантаур",
       shortNameEn: "Shaykhantahur",
       shortName: "Shayxontohur",
@@ -147,10 +148,10 @@ class LocationCache {
     ),
     Location(
       id: 11, //41.2862°N 69.3236°E
-      nameUz: "Yashnobod Tumani",
+      nameUz: "Yaşnobod Tumani",
       nameRu: "Яшнабадский район",
       nameEn: "Yashnabad District",
-      shortNameUz: "Yashnobod",
+      shortNameUz: "Yaşnobod",
       shortNameRu: "Яшнабад",
       shortNameEn: "Yashnabad",
       shortName: "Yashnobod",
@@ -191,19 +192,25 @@ class LocationCache {
 
   /// Get locations by name (case-insensitive search)
   static List<Location> getLocationsByName(String name) {
-    final lowercaseName = name.toLowerCase();
+    final lowercaseName = normalizeUzbekSearch(name);
     return locations.where((location) {
-      return (location.nameUz?.toLowerCase().contains(lowercaseName) ??
-              false) ||
-          (location.nameRu?.toLowerCase().contains(lowercaseName) ?? false) ||
-          (location.nameEn?.toLowerCase().contains(lowercaseName) ?? false) ||
-          (location.shortNameUz?.toLowerCase().contains(lowercaseName) ??
-              false) ||
-          (location.shortNameRu?.toLowerCase().contains(lowercaseName) ??
-              false) ||
-          (location.shortNameEn?.toLowerCase().contains(lowercaseName) ??
-              false) ||
-          (location.shortName?.toLowerCase().contains(lowercaseName) ?? false);
+      return normalizeUzbekSearch(
+            location.nameUz ?? "",
+          ).contains(lowercaseName) ||
+          normalizeUzbekSearch(location.nameRu ?? "").contains(lowercaseName) ||
+          normalizeUzbekSearch(location.nameEn ?? "").contains(lowercaseName) ||
+          normalizeUzbekSearch(
+            location.shortNameUz ?? "",
+          ).contains(lowercaseName) ||
+          normalizeUzbekSearch(
+            location.shortNameRu ?? "",
+          ).contains(lowercaseName) ||
+          normalizeUzbekSearch(
+            location.shortNameEn ?? "",
+          ).contains(lowercaseName) ||
+          normalizeUzbekSearch(
+            location.shortName ?? "",
+          ).contains(lowercaseName);
     }).toList();
   }
 
@@ -337,7 +344,8 @@ class LocationCache {
       final dLat = lat - latitude;
       final dLon = lon - longitude;
       final distanceSquared = dLat * dLat + dLon * dLon;
-      if (bestDistanceSquared == null || distanceSquared < bestDistanceSquared) {
+      if (bestDistanceSquared == null ||
+          distanceSquared < bestDistanceSquared) {
         bestDistanceSquared = distanceSquared;
         bestId = location.id;
       }
