@@ -55,6 +55,7 @@ class SearchBottomSheetPrimaryFilters extends StatelessWidget {
             useGlassPlate: true,
             includeUnselected: true,
             unselectedLabelKey: "all",
+            unifyHousingGroups: true,
           ),
         ),
       ],

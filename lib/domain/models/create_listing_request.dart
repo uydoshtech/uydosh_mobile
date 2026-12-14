@@ -26,6 +26,7 @@ class CreateListingRequest implements IJsonEncodable {
     this.hostResident,
     this.userId, // Add user ID parameter
     this.groupSizeTarget,
+    this.housingStatus,
     this.contactPhone,
     this.contactTelegram,
   });
@@ -51,6 +52,7 @@ class CreateListingRequest implements IJsonEncodable {
   final bool? hostResident;
   final int? userId;
   final int? groupSizeTarget;
+  final String? housingStatus;
 
   /// Admin-only override of the listing owner's contact info (see
   /// `EditListingScreen`'s admin contact section). `null` means "leave the
@@ -100,6 +102,10 @@ class CreateListingRequest implements IJsonEncodable {
 
     if (groupSizeTarget != null) {
       json["groupSizeTarget"] = groupSizeTarget;
+    }
+
+    if (housingStatus != null) {
+      json["housingStatus"] = housingStatus;
     }
 
     // Only include when provided so omitting it (e.g. the single-screen edit

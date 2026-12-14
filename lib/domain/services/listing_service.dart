@@ -65,6 +65,7 @@ abstract class IListingService {
     bool? hostResident,
     List<String>? photoPaths,
     int? groupSizeTarget,
+    String? housingStatus,
     String? contactTelegram,
   });
 
@@ -305,6 +306,7 @@ class ListingService implements IListingService {
     bool? hostResident,
     List<String>? photoPaths,
     int? groupSizeTarget,
+    String? housingStatus,
     String? contactTelegram,
   }) => _crudService.createListing(
     title: title,
@@ -328,6 +330,7 @@ class ListingService implements IListingService {
     hostResident: hostResident,
     photoPaths: photoPaths,
     groupSizeTarget: groupSizeTarget,
+    housingStatus: housingStatus,
     contactTelegram: contactTelegram,
   );
 

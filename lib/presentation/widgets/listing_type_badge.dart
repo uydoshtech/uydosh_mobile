@@ -100,9 +100,9 @@ class ListingTypeHelper {
     background: Color(0xFFFFF3E0),
   );
   static const _lightGroupForming = ListingTypeBadgeStyle(
-    foreground: Color(0xFF6A1B9A),
-    border: Color(0xFF6A1B9A),
-    background: Color(0xFFF3E5F5),
+    foreground: Color(0xFF15803D),
+    border: Color(0xFF15803D),
+    background: Color(0xFFDCFCE7),
   );
 
   /// Blue (dark) theme — teal room, orange roommate, lavender group.
@@ -117,9 +117,9 @@ class ListingTypeHelper {
     background: Color(0x1AFF9800),
   );
   static const _blueGroupForming = ListingTypeBadgeStyle(
-    foreground: Color(0xFFCE93D8),
-    border: Color(0xFFCE93D8),
-    background: Color(0x1ACE93D8),
+    foreground: Color(0xFF22C55E),
+    border: Color(0xFF22C55E),
+    background: Color(0x1A22C55E),
   );
 
   /// Default dark theme — blue room, orange roommate, purple group.
@@ -134,9 +134,9 @@ class ListingTypeHelper {
     background: Color(0x1AFF9800),
   );
   static const _darkGroupForming = ListingTypeBadgeStyle(
-    foreground: AppColors.primaryLight,
-    border: AppColors.primaryLight,
-    background: Color(0x1A9B6DFF),
+    foreground: Color(0xFF22C55E),
+    border: Color(0xFF22C55E),
+    background: Color(0x1A22C55E),
   );
 
   static const _fallbackBadge = ListingTypeBadgeStyle(
@@ -290,12 +290,9 @@ class ListingTypeHelper {
       case "room_needed":
         return AppStrings.get("listing_type_short_room_needed", currentLanguage);
       case "roommate_needed":
-        return AppStrings.get("listing_type_short_roommate_needed", currentLanguage);
+        return AppStrings.get("card_housing_with_apartment", currentLanguage);
       case "group_forming":
-        return AppStrings.get(
-          "listing_type_short_group_forming",
-          currentLanguage,
-        );
+        return AppStrings.get("card_housing_without_apartment", currentLanguage);
       case "apartment_rent":
         return AppStrings.get(
           "listing_type_short_apartment_rent",

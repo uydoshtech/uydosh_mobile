@@ -984,13 +984,11 @@ class _ListingTileState extends State<ListingTile> {
   String? _shortListingTypeLabel(String code, int? gender) {
     switch (code) {
       case "roommate_needed":
-        return gender == 2
-            ? L10n.get("listing_type_short_roommate_needed_female")
-            : L10n.get("listing_type_short_roommate_needed");
+        return L10n.get("card_housing_with_apartment");
       case "room_needed":
         return L10n.get("listing_type_short_room_needed");
       case "group_forming":
-        return L10n.get("listing_type_short_group_forming");
+        return L10n.get("card_housing_without_apartment");
       default:
         return null;
     }

@@ -553,23 +553,35 @@ class SearchFiltersState extends ChangeNotifier {
       List<int>.unmodifiable(_searchListingTypeIds);
 
   /// Listing type ids sent to search APIs when searching multiple types.
-  List<int>? get searchListingTypeIds {
-    if (_searchListingTypeIds.length > 1) {
-      return List<int>.from(_searchListingTypeIds);
+  List<int> get _apiSearchListingTypeIds {
+    if (_searchListingTypeIds.length == 1 &&
+        _searchListingTypeIds.first == ListingTypeIds.housingGroups) {
+      return const [
+        ListingTypeIds.roommateNeeded,
+        ListingTypeIds.groupForming,
+      ];
     }
+    return _searchListingTypeIds
+        .where((id) => id != ListingTypeIds.housingGroups)
+        .toList();
+  }
+
+  List<int>? get searchListingTypeIds {
+    final ids = _apiSearchListingTypeIds;
+    if (ids.length > 1) return List<int>.from(ids);
     return null;
   }
 
   int? get searchListingTypeId {
-    if (_searchListingTypeIds.length > 1) return null;
-    return _searchListingTypeIds.isNotEmpty ? _searchListingTypeIds.first : null;
+    final ids = _apiSearchListingTypeIds;
+    if (ids.length != 1) return null;
+    return ids.first;
   }
 
-  /// True when search targets group-forming listings only (not bundled with
-  /// room_needed or other types).
-  bool get isGroupFormingOnlySearch =>
-      _searchListingTypeIds.length == 1 &&
-      _searchListingTypeIds.first == ListingTypeIds.groupForming;
+  /// Housing groups keep metro and district filters. The old group-forming
+  /// search hid location because those rows had no address; preferred area
+  /// is now a real filter.
+  bool get isGroupFormingOnlySearch => false;
 
   int get selectedLocationIndex => _selectedLocationIndex;
   int get selectedSubwayLine => _selectedSubwayLine;
@@ -823,8 +835,15 @@ class SearchFiltersState extends ChangeNotifier {
     List<int>? searchListingTypeIds,
   }) async {
     _selectedListingTypeId = listingTypeId;
-    _searchListingTypeIds =
-        searchListingTypeIds ?? (listingTypeId > 0 ? [listingTypeId] : []);
+    _searchListingTypeIds = searchListingTypeIds ??
+        (listingTypeId == ListingTypeIds.housingGroups
+            ? const [
+                ListingTypeIds.roommateNeeded,
+                ListingTypeIds.groupForming,
+              ]
+            : listingTypeId > 0
+            ? [listingTypeId]
+            : []);
 
     try {
       await _enqueuePrefsWrite(_persistListingTypePrefs);

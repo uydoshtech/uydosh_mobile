@@ -5,6 +5,9 @@ import "package:uy_dosh/domain/models/photo.dart";
 part "listing.freezed.dart";
 part "listing.g.dart";
 
+int _listingPriceFromJson(dynamic value) =>
+    _nullableListingIntFromJson(value) ?? 0;
+
 int? _nullableListingIntFromJson(dynamic value) {
   if (value == null) return null;
   if (value is int) return value;
@@ -20,7 +23,7 @@ abstract class Listing with _$Listing {
     @JsonKey(name: "user_id") required int userId,
     @JsonKey(name: "title") required String title,
     @JsonKey(name: "listing_type_id") required int listingTypeId,
-    @JsonKey(name: "price") required int price,
+    @JsonKey(name: "price", fromJson: _listingPriceFromJson) required int price,
     @JsonKey(name: "min_price") int? minPrice,
     @JsonKey(name: "max_price") int? maxPrice,
     @JsonKey(name: "is_active") required bool isActive,
@@ -68,6 +71,16 @@ abstract class Listing with _$Listing {
     int? groupSizeTarget,
     @JsonKey(name: "group_member_count", fromJson: _nullableListingIntFromJson)
     int? groupMemberCount,
+    @JsonKey(name: "housing_status") String? housingStatus,
+    @JsonKey(name: "is_imported") bool? isImported,
+    @JsonKey(name: "location_role") String? locationRole,
+    @JsonKey(name: "rent_total", fromJson: _nullableListingIntFromJson)
+    int? rentTotal,
+    @JsonKey(name: "price_basis") String? priceBasis,
+    @JsonKey(name: "reported_occupant_count", fromJson: _nullableListingIntFromJson)
+    int? reportedOccupantCount,
+    @JsonKey(name: "available_places", fromJson: _nullableListingIntFromJson)
+    int? availablePlaces,
   }) = _Listing;
 
   factory Listing.fromJson(Map<String, dynamic> json) =>

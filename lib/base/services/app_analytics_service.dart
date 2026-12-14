@@ -458,6 +458,31 @@ class AppAnalyticsService {
   // Listings
   // ─────────────────────────────────────────────────────────────────────────
 
+  Future<void> logHousingGroupCreationStarted() async {
+    await _capture(
+      "housing_group_creation_started",
+      parameters: const {"source": "native"},
+    );
+  }
+
+  Future<void> logHousingAvailabilitySelected({
+    required String housingStatus,
+  }) async {
+    await _capture(
+      "housing_availability_selected",
+      parameters: {"housing_status": housingStatus, "source": "native"},
+    );
+  }
+
+  Future<void> logHousingGroupCreated({
+    required String housingStatus,
+  }) async {
+    await _capture(
+      "housing_group_created",
+      parameters: {"housing_status": housingStatus, "source": "native"},
+    );
+  }
+
   Future<void> logListingViewed({
     required int listingId,
     String? source,

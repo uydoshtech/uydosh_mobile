@@ -35,6 +35,7 @@ abstract class IListingCrudService {
     bool? hostResident,
     List<String>? photoPaths,
     int? groupSizeTarget,
+    String? housingStatus,
     String? contactTelegram,
   });
 
@@ -148,6 +149,7 @@ class ListingCrudService implements IListingCrudService {
     bool? hostResident,
     List<String>? photoPaths,
     int? groupSizeTarget,
+    String? housingStatus,
     String? contactTelegram,
   }) async {
     try {
@@ -178,6 +180,7 @@ class ListingCrudService implements IListingCrudService {
         hostResident: hostResident,
         userId: null,
         groupSizeTarget: groupSizeTarget,
+        housingStatus: housingStatus,
         contactTelegram: contactTelegram,
       );
 

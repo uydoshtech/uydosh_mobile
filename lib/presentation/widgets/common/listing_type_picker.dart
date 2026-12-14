@@ -31,6 +31,7 @@ class ListingTypePicker extends StatefulWidget {
     this.useGlassPlate = false,
     this.userGender,
     this.readOnly = false,
+    this.unifyHousingGroups = false,
   });
 
   final int selectedListingTypeId;
@@ -52,6 +53,11 @@ class ListingTypePicker extends StatefulWidget {
   /// When true, the wheel is visible but not scrollable.
   final bool readOnly;
 
+  /// Search wheel: one Groups entry instead of roommate and group-forming.
+  /// The value is [ListingTypeIds.housingGroups] and must not be sent as
+  /// `listingTypeId`.
+  final bool unifyHousingGroups;
+
   @override
   State<ListingTypePicker> createState() => _ListingTypePickerState();
 }
@@ -69,9 +75,24 @@ class _ListingTypePickerState extends State<ListingTypePicker> {
     ListingTypeIds.groupForming,
   ];
 
-  List<int> get _listingTypeOptions => widget.includeUnselected
-      ? [..._baseListingTypeOptions, 0]
-      : _baseListingTypeOptions;
+  List<int> get _listingTypeOptions {
+    final base = widget.unifyHousingGroups
+        ? const [
+            ListingTypeIds.housingGroups,
+            ListingTypeIds.apartmentRent,
+          ]
+        : _baseListingTypeOptions;
+    return widget.includeUnselected ? [...base, 0] : base;
+  }
+
+  int _wheelId(int id) {
+    if (!widget.unifyHousingGroups) return id;
+    if (id == ListingTypeIds.roommateNeeded ||
+        id == ListingTypeIds.groupForming) {
+      return ListingTypeIds.housingGroups;
+    }
+    return id;
+  }
 
   /// Effective user gender (1 = male, 2 = female), preferring the explicit
   /// value from the parent and falling back to the resolved profile gender.
@@ -128,7 +149,7 @@ class _ListingTypePickerState extends State<ListingTypePicker> {
   }
 
   int _indexOf(int id) {
-    final i = _listingTypeOptions.indexOf(id);
+    final i = _listingTypeOptions.indexOf(_wheelId(id));
     return i >= 0 ? i : 0;
   }
 
@@ -157,7 +178,7 @@ class _ListingTypePickerState extends State<ListingTypePicker> {
 
   Color _getItemTextColor(BuildContext context, int listingTypeId) {
     final theme = Theme.of(context);
-    final isSelected = widget.selectedListingTypeId == listingTypeId;
+    final isSelected = _wheelId(widget.selectedListingTypeId) == listingTypeId;
     if (isSelected && ThemeState().isBlueTheme) {
       return Colors.white;
     }
@@ -177,6 +198,8 @@ class _ListingTypePickerState extends State<ListingTypePicker> {
         return ListingTypeHelper.getColor(
           ListingTypeCodes.groupForming,
         );
+      case ListingTypeIds.housingGroups:
+        return const Color(0xFFFF9800);
       default:
         if (listingTypeId == 0) return Colors.grey;
         return AppColors.metroLine1;
@@ -193,12 +216,15 @@ class _ListingTypePickerState extends State<ListingTypePicker> {
         return "listing_type_room_needed";
       case ListingTypeIds.apartmentRent:
         return "listing_type_short_apartment_rent";
+      case ListingTypeIds.housingGroups:
+        return "filter_housing_groups";
       default:
         return widget.unselectedLabelKey;
     }
   }
 
   IconData _iconFor(int listingTypeId) {
+    if (listingTypeId == ListingTypeIds.housingGroups) return Icons.groups;
     if (listingTypeId == 0) return Icons.remove_circle_outline;
     return ListingTypeHelper.getIcon(
       ListingTypeHelper.getCodeFromId(listingTypeId),

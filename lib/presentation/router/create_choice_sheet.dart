@@ -1,6 +1,9 @@
 import "package:flutter/material.dart";
 import "package:uy_dosh/base/constants/app_config.dart";
+import "package:uy_dosh/base/injection/injection.dart";
 import "package:uy_dosh/base/localization/l10n.dart";
+import "package:uy_dosh/base/services/app_analytics_service.dart";
+import "package:uy_dosh/domain/constants/listing_type_ids.dart";
 import "package:uy_dosh/base/utils/gig_navigation.dart";
 import "package:uy_dosh/base/utils/haptic_feedback_utils.dart";
 import "package:uy_dosh/base/utils/listing_navigation.dart";
@@ -51,29 +54,30 @@ Future<void> showCreateChoiceSheet(BuildContext context) {
                 ),
                 CreateChoiceTile(
                   emoji: "👥",
-                  iconColor: const Color(0xFFF4C9CF),
-                  title: L10n.get("create_choice_roommate_needed"),
-                  subtitle: L10n.get(
-                    "create_choice_roommate_needed_subtitle",
-                  ),
+                  iconColor: const Color(0xFFFF9800),
+                  title: L10n.get("create_choice_housing_group"),
+                  subtitle: L10n.get("create_choice_housing_group_subtitle"),
                   onTap: () {
                     HapticFeedbackUtils.impact();
                     Navigator.of(sheetContext).pop();
                     if (!context.mounted) return;
-                    context.pushCreateListing(listingTypeId: 2);
+                    getIt<AppAnalyticsService>().logHousingGroupCreationStarted();
+                    showHousingAvailabilitySheet(context);
                   },
                 ),
                 const SizedBox(height: 12),
                 CreateChoiceTile(
-                  emoji: "🤝",
-                  iconColor: const Color(0xFFF6C966),
-                  title: L10n.get("create_choice_group_forming"),
-                  subtitle: L10n.get("create_choice_group_forming_subtitle"),
+                  emoji: "🏠",
+                  iconColor: const Color(0xFF0F766E),
+                  title: L10n.get("create_choice_apartment_rent"),
+                  subtitle: L10n.get("create_choice_apartment_rent_subtitle"),
                   onTap: () {
                     HapticFeedbackUtils.impact();
                     Navigator.of(sheetContext).pop();
                     if (!context.mounted) return;
-                    context.pushCreateGroup();
+                    context.pushCreateListing(
+                      listingTypeId: ListingTypeIds.apartmentRent,
+                    );
                   },
                 ),
                 if (AppConfig.servicesFeatureEnabled) ...[
@@ -93,6 +97,86 @@ Future<void> showCreateChoiceSheet(BuildContext context) {
                     },
                   ),
                 ],
+              ],
+            ),
+          ),
+        ),
+      );
+    },
+  );
+}
+
+Future<void> showHousingAvailabilitySheet(BuildContext context) {
+  return showAppBottomSheet<void>(
+    context: context,
+    builder: (sheetContext) {
+      final theme = Theme.of(sheetContext);
+      final bottomInset = MediaQuery.paddingOf(sheetContext).bottom;
+      return GlassBottomSheetSurface(
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+        child: Material(
+          type: MaterialType.transparency,
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(20, 16, 20, bottomInset + 20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Center(
+                  child: Container(
+                    width: 40,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: theme.colorScheme.onSurface.withValues(alpha: 0.18),
+                      borderRadius: BorderRadius.circular(99),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 14),
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 20),
+                  child: Text(
+                    L10n.get("housing_availability_question"),
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+                CreateChoiceTile(
+                  emoji: "🟠",
+                  iconColor: const Color(0xFFFF9800),
+                  title: L10n.get("housing_with_apartment"),
+                  subtitle: L10n.get("housing_with_apartment_subtitle"),
+                  onTap: () {
+                    HapticFeedbackUtils.impact();
+                    Navigator.of(sheetContext).pop();
+                    getIt<AppAnalyticsService>().logHousingAvailabilitySelected(
+                      housingStatus: "with_apartment",
+                    );
+                    if (!context.mounted) return;
+                    context.pushCreateListing(
+                      listingTypeId: ListingTypeIds.roommateNeeded,
+                    );
+                  },
+                ),
+                const SizedBox(height: 12),
+                CreateChoiceTile(
+                  emoji: "🟢",
+                  iconColor: const Color(0xFF22C55E),
+                  title: L10n.get("housing_without_apartment"),
+                  subtitle: L10n.get("housing_without_apartment_subtitle"),
+                  onTap: () {
+                    HapticFeedbackUtils.impact();
+                    Navigator.of(sheetContext).pop();
+                    getIt<AppAnalyticsService>().logHousingAvailabilitySelected(
+                      housingStatus: "without_apartment",
+                    );
+                    if (!context.mounted) return;
+                    context.pushCreateListing(
+                      listingTypeId: ListingTypeIds.groupForming,
+                    );
+                  },
+                ),
               ],
             ),
           ),

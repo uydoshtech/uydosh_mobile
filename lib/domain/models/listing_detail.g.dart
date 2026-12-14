@@ -13,7 +13,7 @@ _ListingDetail _$ListingDetailFromJson(
   userId: (json['user_id'] as num).toInt(),
   title: json['title'] as String,
   listingTypeId: (json['listing_type_id'] as num).toInt(),
-  price: (json['price'] as num).toInt(),
+  price: _listingDetailPriceFromJson(json['price']),
   minPrice: (json['min_price'] as num?)?.toInt(),
   maxPrice: (json['max_price'] as num?)?.toInt(),
   isActive: json['is_active'] as bool,
@@ -85,6 +85,15 @@ _ListingDetail _$ListingDetailFromJson(
   groupSizeTarget: (json['group_size_target'] as num?)?.toInt(),
   groupFormingStatus: json['group_forming_status'] as String?,
   groupCompatibilityReport: json['group_compatibility_report'] as String?,
+  housingStatus: json['housing_status'] as String?,
+  isImported: json['is_imported'] as bool?,
+  locationRole: json['location_role'] as String?,
+  rentTotal: _listingDetailNullableIntFromJson(json['rent_total']),
+  priceBasis: json['price_basis'] as String?,
+  reportedOccupantCount: _listingDetailNullableIntFromJson(
+    json['reported_occupant_count'],
+  ),
+  availablePlaces: _listingDetailNullableIntFromJson(json['available_places']),
 );
 
 Map<String, dynamic> _$ListingDetailToJson(
@@ -141,6 +150,13 @@ Map<String, dynamic> _$ListingDetailToJson(
   'group_size_target': instance.groupSizeTarget,
   'group_forming_status': instance.groupFormingStatus,
   'group_compatibility_report': instance.groupCompatibilityReport,
+  'housing_status': instance.housingStatus,
+  'is_imported': instance.isImported,
+  'location_role': instance.locationRole,
+  'rent_total': instance.rentTotal,
+  'price_basis': instance.priceBasis,
+  'reported_occupant_count': instance.reportedOccupantCount,
+  'available_places': instance.availablePlaces,
 };
 
 _UserDetail _$UserDetailFromJson(Map<String, dynamic> json) => _UserDetail(

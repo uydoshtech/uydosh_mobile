@@ -5,6 +5,10 @@ abstract final class ListingTypeIds {
   static const int groupForming = 3;
   static const int apartmentRent = 5;
 
+  /// Client-only search chip. Never send this as `listingTypeId`.
+  /// Search uses `listingTypeIds` 2 and 3 instead.
+  static const int housingGroups = 6;
+
   /// Places a landlord browses: a room that needs a roommate, or a whole apartment.
   static const List<int> landlordDemandListingTypeIds = [
     roommateNeeded,

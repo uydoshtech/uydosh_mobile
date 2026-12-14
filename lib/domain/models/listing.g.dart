@@ -11,7 +11,7 @@ _Listing _$ListingFromJson(Map<String, dynamic> json) => _Listing(
   userId: (json['user_id'] as num).toInt(),
   title: json['title'] as String,
   listingTypeId: (json['listing_type_id'] as num).toInt(),
-  price: (json['price'] as num).toInt(),
+  price: _listingPriceFromJson(json['price']),
   minPrice: (json['min_price'] as num?)?.toInt(),
   maxPrice: (json['max_price'] as num?)?.toInt(),
   isActive: json['is_active'] as bool,
@@ -74,6 +74,15 @@ _Listing _$ListingFromJson(Map<String, dynamic> json) => _Listing(
   isFavorited: json['isFavorited'] as bool?,
   groupSizeTarget: _nullableListingIntFromJson(json['group_size_target']),
   groupMemberCount: _nullableListingIntFromJson(json['group_member_count']),
+  housingStatus: json['housing_status'] as String?,
+  isImported: json['is_imported'] as bool?,
+  locationRole: json['location_role'] as String?,
+  rentTotal: _nullableListingIntFromJson(json['rent_total']),
+  priceBasis: json['price_basis'] as String?,
+  reportedOccupantCount: _nullableListingIntFromJson(
+    json['reported_occupant_count'],
+  ),
+  availablePlaces: _nullableListingIntFromJson(json['available_places']),
 );
 
 Map<String, dynamic> _$ListingToJson(_Listing instance) => <String, dynamic>{
@@ -124,6 +133,13 @@ Map<String, dynamic> _$ListingToJson(_Listing instance) => <String, dynamic>{
   'isFavorited': instance.isFavorited,
   'group_size_target': instance.groupSizeTarget,
   'group_member_count': instance.groupMemberCount,
+  'housing_status': instance.housingStatus,
+  'is_imported': instance.isImported,
+  'location_role': instance.locationRole,
+  'rent_total': instance.rentTotal,
+  'price_basis': instance.priceBasis,
+  'reported_occupant_count': instance.reportedOccupantCount,
+  'available_places': instance.availablePlaces,
 };
 
 _SubwayStationDetail _$SubwayStationDetailFromJson(Map<String, dynamic> json) =>

@@ -161,7 +161,12 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
 
   int? get _initialListingTypeId {
     final id = widget.initialListingTypeId;
-    return id == 1 || id == 2 || id == ListingTypeIds.groupForming ? id : null;
+    return id == 1 ||
+            id == 2 ||
+            id == ListingTypeIds.groupForming ||
+            id == ListingTypeIds.apartmentRent
+        ? id
+        : null;
   }
 
   bool get _isGroupFormingFlow =>
@@ -169,6 +174,19 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
 
   bool get _isRoommateNeededFlow =>
       _selectedListingTypeId == ListingTypeIds.roommateNeeded;
+
+  bool get _isApartmentRentFlow =>
+      _selectedListingTypeId == ListingTypeIds.apartmentRent;
+
+  /// A listing that already has a place: a roommate room or a whole apartment.
+  bool get _isPlacedListingFlow =>
+      _isRoommateNeededFlow || _isApartmentRentFlow;
+
+  String? get _housingStatus {
+    if (_isRoommateNeededFlow) return "with_apartment";
+    if (_isGroupFormingFlow) return "without_apartment";
+    return null;
+  }
 
   /// Listings can be close to several metro stations. Element 0 is persisted
   /// as the primary station for older API consumers.
@@ -185,7 +203,7 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
 
   int _groupSizeTarget = 3;
 
-  bool get _pricePickerSingleHandle => _isRoommateNeededFlow;
+  bool get _pricePickerSingleHandle => _isPlacedListingFlow;
   bool _isPrivateRoom = false; // Add private room toggle
   bool _hostResident = false;
 
@@ -1775,7 +1793,7 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
   // ===========================================================================
 
   Widget _buildStepLocation() {
-    if (_isRoommateNeededFlow) {
+    if (_isPlacedListingFlow) {
       return _buildRoommateLocationStep();
     }
     return UydoshFormScrollBody(
@@ -3079,13 +3097,13 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
         // below instead — the generic location tile only ever surfaces a
         // vague "Metro" label for this flow, since stations here come from
         // the address's nearby-metro suggestions rather than a picked line.
-        if (!_isRoommateNeededFlow)
+        if (!_isPlacedListingFlow)
           _summaryTile(
             label: _summaryLabel("location", fallback: "Location"),
             value: locationValue ?? notSet,
             stepIndex: 0,
           ),
-        if (_isRoommateNeededFlow)
+        if (_isPlacedListingFlow)
           _summaryTile(
             label: _summaryLabel(
               "listing_address_text_label",
@@ -3646,7 +3664,7 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
     // — true for roommate-needed too — and hard-block publishing with a
     // "select a metro station" error despite the wizard's own step
     // validation already having let the author past step 0.
-    if (_isRoommateNeededFlow) {
+    if (_isPlacedListingFlow) {
       if (_addressTextController.text.trim().isEmpty) {
         ToastTheme.showError(
           context,
@@ -3779,13 +3797,13 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
           : (usesDistrictMode || _supportsMultiStation)
           ? null
           : (_selectedSubwayLine > 0 ? _selectedSubwayLine : null);
-      final addressText = _isRoommateNeededFlow
+      final addressText = _isPlacedListingFlow
           ? _addressTextController.text.trim()
           : "";
-      final addressLatitude = addressText.isNotEmpty && _isRoommateNeededFlow
+      final addressLatitude = addressText.isNotEmpty && _isPlacedListingFlow
           ? _addressLatitude
           : null;
-      final addressLongitude = addressText.isNotEmpty && _isRoommateNeededFlow
+      final addressLongitude = addressText.isNotEmpty && _isPlacedListingFlow
           ? _addressLongitude
           : null;
 
@@ -3871,6 +3889,7 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
         hostResident: _isRoommateNeededFlow ? _hostResident : null,
         photoPaths: orderedPhotos.isNotEmpty ? orderedPhotos : null,
         groupSizeTarget: _isGroupFormingFlow ? _groupSizeTarget : null,
+        housingStatus: _housingStatus,
         contactTelegram:
             _isAdmin && _contactTelegramController.text.trim().isNotEmpty
             ? _contactTelegramController.text.trim().replaceFirst(
@@ -3888,6 +3907,14 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
 
       if (!mounted) return;
 
+      final housingStatus = _housingStatus;
+      if (housingStatus != null) {
+        unawaited(
+          getIt<AppAnalyticsService>().logHousingGroupCreated(
+            housingStatus: housingStatus,
+          ),
+        );
+      }
       getIt<AppAnalyticsService>().logListingCreated(
         listingTypeId: listingTypeId,
         locationId: primaryLocation?.id,

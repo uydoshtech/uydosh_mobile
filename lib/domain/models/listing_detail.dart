@@ -10,6 +10,17 @@ part "listing_detail.g.dart";
 /// serialized as JSON strings, not numbers, so a plain `as num?` cast in
 /// generated `fromJson` code throws and takes down the whole listing detail
 /// parse. Accept either shape here.
+int _listingDetailPriceFromJson(dynamic value) =>
+    _listingDetailNullableIntFromJson(value) ?? 0;
+
+int? _listingDetailNullableIntFromJson(dynamic value) {
+  if (value == null) return null;
+  if (value is int) return value;
+  if (value is num) return value.toInt();
+  if (value is String) return int.tryParse(value);
+  return null;
+}
+
 double? numericStringToDouble(dynamic value) {
   if (value == null) return null;
   if (value is num) return value.toDouble();
@@ -24,7 +35,7 @@ abstract class ListingDetail with _$ListingDetail {
     @JsonKey(name: "user_id") required int userId,
     required String title,
     @JsonKey(name: "listing_type_id") required int listingTypeId,
-    @JsonKey(name: "price") required int price,
+    @JsonKey(name: "price", fromJson: _listingDetailPriceFromJson) required int price,
     @JsonKey(name: "min_price") int? minPrice,
     @JsonKey(name: "max_price") int? maxPrice,
     @JsonKey(name: "is_active") required bool isActive,
@@ -83,6 +94,19 @@ abstract class ListingDetail with _$ListingDetail {
     String? groupCompatibilityReport,
     @JsonKey(includeFromJson: false, includeToJson: false)
     ListingGroupContext? groupContext,
+    @JsonKey(name: "housing_status") String? housingStatus,
+    @JsonKey(name: "is_imported") bool? isImported,
+    @JsonKey(name: "location_role") String? locationRole,
+    @JsonKey(name: "rent_total", fromJson: _listingDetailNullableIntFromJson)
+    int? rentTotal,
+    @JsonKey(name: "price_basis") String? priceBasis,
+    @JsonKey(
+      name: "reported_occupant_count",
+      fromJson: _listingDetailNullableIntFromJson,
+    )
+    int? reportedOccupantCount,
+    @JsonKey(name: "available_places", fromJson: _listingDetailNullableIntFromJson)
+    int? availablePlaces,
   }) = _ListingDetail;
 
   factory ListingDetail.fromJson(Map<String, dynamic> json) =>

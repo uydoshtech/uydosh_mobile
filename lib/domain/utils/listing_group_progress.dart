@@ -26,12 +26,19 @@ class ListingGroupProgress {
   }
 
   static bool isGroupFormingListing(Listing listing) {
-    return listing.listingTypeId == ListingTypeIds.groupForming ||
-        listing.listingType?.code == ListingTypeCodes.groupForming;
+    if (listing.isImported == true) return false;
+    return listing.housingStatus == "with_apartment" ||
+        listing.housingStatus == "without_apartment" ||
+        listing.listingTypeId == ListingTypeIds.groupForming ||
+        listing.listingType?.code == ListingTypeCodes.groupForming ||
+        listing.listingTypeId == ListingTypeIds.roommateNeeded;
   }
 
   static bool isGroupFormingDetail(ListingDetail detail) {
+    if (detail.isImported == true) return false;
     return detail.groupContext?.isGroupForming == true ||
+        detail.housingStatus == "with_apartment" ||
+        detail.housingStatus == "without_apartment" ||
         detail.listingTypeId == ListingTypeIds.groupForming ||
         detail.listingType.code == ListingTypeCodes.groupForming;
   }

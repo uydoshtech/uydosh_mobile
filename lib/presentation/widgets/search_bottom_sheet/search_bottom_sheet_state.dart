@@ -511,6 +511,26 @@ class _SearchBottomSheetContentState extends State<_SearchBottomSheetContent> {
     });
   }
 
+  bool get _showsHousingStatusChips {
+    final selected = _searchFiltersState.selectedListingTypeId;
+    return selected == ListingTypeIds.housingGroups ||
+        selected == ListingTypeIds.roommateNeeded ||
+        selected == ListingTypeIds.groupForming;
+  }
+
+  String? get _housingStatusChip {
+    final ids = _searchFiltersState.searchListingTypeIdsList
+        .where((id) => id != ListingTypeIds.housingGroups)
+        .toList();
+    if (ids.length == 1 && ids.first == ListingTypeIds.roommateNeeded) {
+      return "with_apartment";
+    }
+    if (ids.length == 1 && ids.first == ListingTypeIds.groupForming) {
+      return "without_apartment";
+    }
+    return null;
+  }
+
   String _getLocalizedName({String? nameUz, String? nameRu, String? nameEn}) {
     final currentLanguage = LanguageState().currentLanguage;
 
@@ -616,11 +636,16 @@ class _SearchBottomSheetContentState extends State<_SearchBottomSheetContent> {
                   SearchBottomSheetPrimaryFilters(
                     searchFiltersState: _searchFiltersState,
                     onListingTypeChanged: (listingTypeId) {
-                      _searchFiltersState.setListingTypeId(
-                        listingTypeId,
-                      );
-                      if (listingTypeId == ListingTypeIds.groupForming) {
-                        _clearGroupFormingIncompatibleFilters();
+                      if (listingTypeId == ListingTypeIds.housingGroups) {
+                        _searchFiltersState.setListingTypeId(
+                          listingTypeId,
+                          searchListingTypeIds: const [
+                            ListingTypeIds.roommateNeeded,
+                            ListingTypeIds.groupForming,
+                          ],
+                        );
+                      } else {
+                        _searchFiltersState.setListingTypeId(listingTypeId);
                       }
                       setState(() {});
                     },
@@ -630,6 +655,31 @@ class _SearchBottomSheetContentState extends State<_SearchBottomSheetContent> {
                     },
                   ),
                   const SizedBox(height: 10),
+                  if (_showsHousingStatusChips) ...[
+                    _HousingStatusChips(
+                      selected: _housingStatusChip,
+                      onSelected: (status) {
+                        final ids = switch (status) {
+                          "with_apartment" => const [
+                            ListingTypeIds.roommateNeeded,
+                          ],
+                          "without_apartment" => const [
+                            ListingTypeIds.groupForming,
+                          ],
+                          _ => const [
+                            ListingTypeIds.roommateNeeded,
+                            ListingTypeIds.groupForming,
+                          ],
+                        };
+                        _searchFiltersState.setListingTypeId(
+                          ListingTypeIds.housingGroups,
+                          searchListingTypeIds: ids,
+                        );
+                        setState(() {});
+                      },
+                    ),
+                    const SizedBox(height: 10),
+                  ],
 
                   if (!isGroupFormingOnlySearch) ...[
                     // Location filter - Wheel Picker
@@ -769,7 +819,8 @@ class _SearchBottomSheetContentState extends State<_SearchBottomSheetContent> {
     }
 
     // Get all current filter values
-    final listingTypeId = _searchFiltersState.selectedListingTypeId;
+    final listingTypeId = _searchFiltersState.searchListingTypeId ??
+        _searchFiltersState.selectedListingTypeId;
     final isGroupFormingOnlySearch =
         _searchFiltersState.isGroupFormingOnlySearch;
     final subwayStationIds = isGroupFormingOnlySearch
@@ -916,6 +967,37 @@ class _SearchBottomSheetContentState extends State<_SearchBottomSheetContent> {
         ),
       );
     }
+  }
+}
+
+class _HousingStatusChips extends StatelessWidget {
+  const _HousingStatusChips({
+    required this.selected,
+    required this.onSelected,
+  });
+
+  final String? selected;
+  final ValueChanged<String?> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final options = [
+      (null, "filter_housing_all"),
+      ("with_apartment", "filter_housing_with"),
+      ("without_apartment", "filter_housing_without"),
+    ];
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        for (final option in options)
+          ChoiceChip(
+            label: Text(L10n.get(option.$2)),
+            selected: selected == option.$1,
+            onSelected: (_) => onSelected(option.$1),
+          ),
+      ],
+    );
   }
 }
 
