@@ -975,8 +975,8 @@ class _HousingStatusToggle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = withApartment
-        ? const Color(0xFFFF9800)
-        : const Color(0xFF22C55E);
+        ? const Color(0xFF22C55E)
+        : const Color(0xFFFF9800);
     return Align(
       alignment: Alignment.centerLeft,
       child: ActionChip(

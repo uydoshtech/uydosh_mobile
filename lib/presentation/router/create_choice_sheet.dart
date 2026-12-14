@@ -143,8 +143,8 @@ Future<void> showHousingAvailabilitySheet(BuildContext context) {
                   ),
                 ),
                 CreateChoiceTile(
-                  emoji: "🟠",
-                  iconColor: const Color(0xFFFF9800),
+                  emoji: "🟢",
+                  iconColor: const Color(0xFF22C55E),
                   title: L10n.get("housing_with_apartment"),
                   subtitle: L10n.get("housing_with_apartment_subtitle"),
                   onTap: () {
@@ -161,8 +161,8 @@ Future<void> showHousingAvailabilitySheet(BuildContext context) {
                 ),
                 const SizedBox(height: 12),
                 CreateChoiceTile(
-                  emoji: "🟢",
-                  iconColor: const Color(0xFF22C55E),
+                  emoji: "🟠",
+                  iconColor: const Color(0xFFFF9800),
                   title: L10n.get("housing_without_apartment"),
                   subtitle: L10n.get("housing_without_apartment_subtitle"),
                   onTap: () {
