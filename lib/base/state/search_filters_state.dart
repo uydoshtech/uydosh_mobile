@@ -556,10 +556,7 @@ class SearchFiltersState extends ChangeNotifier {
   List<int> get _apiSearchListingTypeIds {
     if (_searchListingTypeIds.length == 1 &&
         _searchListingTypeIds.first == ListingTypeIds.housingGroups) {
-      return const [
-        ListingTypeIds.roommateNeeded,
-        ListingTypeIds.groupForming,
-      ];
+      return const [ListingTypeIds.roommateNeeded];
     }
     return _searchListingTypeIds
         .where((id) => id != ListingTypeIds.housingGroups)
@@ -837,10 +834,7 @@ class SearchFiltersState extends ChangeNotifier {
     _selectedListingTypeId = listingTypeId;
     _searchListingTypeIds = searchListingTypeIds ??
         (listingTypeId == ListingTypeIds.housingGroups
-            ? const [
-                ListingTypeIds.roommateNeeded,
-                ListingTypeIds.groupForming,
-              ]
+            ? const [ListingTypeIds.roommateNeeded]
             : listingTypeId > 0
             ? [listingTypeId]
             : []);

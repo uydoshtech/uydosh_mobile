@@ -641,7 +641,6 @@ class _SearchBottomSheetContentState extends State<_SearchBottomSheetContent> {
                           listingTypeId,
                           searchListingTypeIds: const [
                             ListingTypeIds.roommateNeeded,
-                            ListingTypeIds.groupForming,
                           ],
                         );
                       } else {
@@ -656,24 +655,18 @@ class _SearchBottomSheetContentState extends State<_SearchBottomSheetContent> {
                   ),
                   const SizedBox(height: 10),
                   if (_showsHousingStatusChips) ...[
-                    _HousingStatusChips(
-                      selected: _housingStatusChip,
-                      onSelected: (status) {
-                        final ids = switch (status) {
-                          "with_apartment" => const [
-                            ListingTypeIds.roommateNeeded,
-                          ],
-                          "without_apartment" => const [
-                            ListingTypeIds.groupForming,
-                          ],
-                          _ => const [
-                            ListingTypeIds.roommateNeeded,
-                            ListingTypeIds.groupForming,
-                          ],
-                        };
+                    _HousingStatusToggle(
+                      withApartment: _housingStatusChip != "without_apartment",
+                      onPressed: () {
+                        final withApartment =
+                            _housingStatusChip == "without_apartment";
                         _searchFiltersState.setListingTypeId(
                           ListingTypeIds.housingGroups,
-                          searchListingTypeIds: ids,
+                          searchListingTypeIds: [
+                            withApartment
+                                ? ListingTypeIds.roommateNeeded
+                                : ListingTypeIds.groupForming,
+                          ],
                         );
                         setState(() {});
                       },
@@ -970,33 +963,33 @@ class _SearchBottomSheetContentState extends State<_SearchBottomSheetContent> {
   }
 }
 
-class _HousingStatusChips extends StatelessWidget {
-  const _HousingStatusChips({
-    required this.selected,
-    required this.onSelected,
+class _HousingStatusToggle extends StatelessWidget {
+  const _HousingStatusToggle({
+    required this.withApartment,
+    required this.onPressed,
   });
 
-  final String? selected;
-  final ValueChanged<String?> onSelected;
+  final bool withApartment;
+  final VoidCallback onPressed;
 
   @override
   Widget build(BuildContext context) {
-    final options = [
-      (null, "filter_housing_all"),
-      ("with_apartment", "filter_housing_with"),
-      ("without_apartment", "filter_housing_without"),
-    ];
-    return Wrap(
-      spacing: 8,
-      runSpacing: 8,
-      children: [
-        for (final option in options)
-          ChoiceChip(
-            label: Text(L10n.get(option.$2)),
-            selected: selected == option.$1,
-            onSelected: (_) => onSelected(option.$1),
+    final color = withApartment
+        ? const Color(0xFFFF9800)
+        : const Color(0xFF22C55E);
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: ActionChip(
+        label: Text(
+          L10n.get(
+            withApartment ? "filter_housing_with" : "filter_housing_without",
           ),
-      ],
+        ),
+        labelStyle: TextStyle(color: color, fontWeight: FontWeight.w600),
+        side: BorderSide(color: color),
+        backgroundColor: color.withValues(alpha: 0.14),
+        onPressed: onPressed,
+      ),
     );
   }
 }
