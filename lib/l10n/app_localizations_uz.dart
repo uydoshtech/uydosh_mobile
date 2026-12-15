@@ -390,8 +390,7 @@ class AppLocalizationsUz extends AppLocalizations {
       'Siz hali e\'lonlaringiz haqida xabar olmadingiz';
 
   @override
-  String get error_not_authenticated =>
-      'Suhbatni boşlaş uçun tizimga kiring';
+  String get error_not_authenticated => 'Suhbatni boşlaş uçun tizimga kiring';
 
   @override
   String get error_cannot_message_self => 'Özingizga xabar yubora olmaysiz';
@@ -523,8 +522,7 @@ class AppLocalizationsUz extends AppLocalizations {
       'Suhbatlaşiş yoki uçraşiş mumkinmi?';
 
   @override
-  String get quick_question_seeker_move_in_when =>
-      'Qaçon köçib kelmoqçisiz?';
+  String get quick_question_seeker_move_in_when => 'Qaçon köçib kelmoqçisiz?';
 
   @override
   String get quick_question_seeker_budget => 'Byudjetingiz qança?';
@@ -548,12 +546,10 @@ class AppLocalizationsUz extends AppLocalizations {
       'Qaçon böş vaqtingiz bor?';
 
   @override
-  String get quick_question_generic_how_soon =>
-      'Qançalik tez boşlaş mumkin?';
+  String get quick_question_generic_how_soon => 'Qançalik tez boşlaş mumkin?';
 
   @override
-  String get quick_question_generic_arrangement =>
-      'Qanday taşkil qiliş qulay?';
+  String get quick_question_generic_arrangement => 'Qanday taşkil qiliş qulay?';
 
   @override
   String get quick_question_generic_clarify_details =>
@@ -563,8 +559,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get quick_question_offerer_scope => 'Aynan nima qiliş kerak?';
 
   @override
-  String get quick_question_offerer_deadline =>
-      'Buni qaçongaça tugatiş kerak?';
+  String get quick_question_offerer_deadline => 'Buni qaçongaça tugatiş kerak?';
 
   @override
   String get quick_question_offerer_where => 'Bu qayerda bölişi kerak?';
@@ -651,8 +646,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get error_uploading_photos => 'Fotosuratlarni yuklaşda xatolik';
 
   @override
-  String get error_deactivating_listing =>
-      'E\'lonni deaktivlaştirişda xatolik';
+  String get error_deactivating_listing => 'E\'lonni deaktivlaştirişda xatolik';
 
   @override
   String error_creating_profile(String error) {
@@ -701,8 +695,7 @@ class AppLocalizationsUz extends AppLocalizations {
       'Skan qilinmadi. Qayta uriniş uçun «Boşlaş»ni bosing.';
 
   @override
-  String get room_scan_error =>
-      'Skanni saqlab bölmadi. Qayta urinib köring.';
+  String get room_scan_error => 'Skanni saqlab bölmadi. Qayta urinib köring.';
 
   @override
   String get room_scan_not_supported =>
@@ -976,15 +969,13 @@ class AppLocalizationsUz extends AppLocalizations {
       'UyDosh — Özbekistonda ijara va xonadoşlar bozori: qidiring, yozişing va işonç bilan köçişing.';
 
   @override
-  String get about_feature_1 =>
-      'Metro, tuman va filtrlar böyiça aqlli qidiruv';
+  String get about_feature_1 => 'Metro, tuman va filtrlar böyiça aqlli qidiruv';
 
   @override
   String get about_feature_2 => 'Ilova içida egalar va xonadoşlar bilan çat';
 
   @override
-  String get about_feature_3 =>
-      'Mos e\'lonlar paydo bölganda bildirişnomalar';
+  String get about_feature_3 => 'Mos e\'lonlar paydo bölganda bildirişnomalar';
 
   @override
   String get about_feature_4 => 'Tekşirilgan e\'lonlar va xavfsiz hamjamiyat';
@@ -1249,8 +1240,7 @@ class AppLocalizationsUz extends AppLocalizations {
       'Yangi asosiy rasm avtomatik tarzda tanlandi';
 
   @override
-  String get last_photo_deleted =>
-      'Oxirgi rasm öçirildi - hali rasm qolmadi';
+  String get last_photo_deleted => 'Oxirgi rasm öçirildi - hali rasm qolmadi';
 
   @override
   String get cannot_delete_last_photo => 'Oxirgi rasmni öçirib bölmaydi';
@@ -1307,8 +1297,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get onboarding_title_3 => 'Tuman böyiça qidiruv';
 
   @override
-  String get onboarding_subtitle_3 =>
-      'Toşkent tumanlari böyiça qulay qidiruv';
+  String get onboarding_subtitle_3 => 'Toşkent tumanlari böyiça qulay qidiruv';
 
   @override
   String get onboarding_title_4 => 'Rieltorlarsiz va begonalarsiz';
@@ -1884,8 +1873,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get admin_panel_section_telegram_sync => 'Maʼlumot importi';
 
   @override
-  String get admin_panel_section_area_price_cache =>
-      'Narx böyiça orientirlar';
+  String get admin_panel_section_area_price_cache => 'Narx böyiça orientirlar';
 
   @override
   String get admin_telegram_sync_title => 'Maʼlumot importi';
@@ -2048,8 +2036,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get admin_listing_moderation_days_short => 'kun';
 
   @override
-  String get admin_listing_moderation_section_list =>
-      'Körib çiqiş kutilmoqda';
+  String get admin_listing_moderation_section_list => 'Körib çiqiş kutilmoqda';
 
   @override
   String get admin_listing_moderation_empty =>
@@ -2257,8 +2244,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get admin_district_heatmap_unavailable => 'Mavjud emas';
 
   @override
-  String get admin_district_heatmap_no_data =>
-      'Tumanlar böyiça ma\'lumot yöq';
+  String get admin_district_heatmap_no_data => 'Tumanlar böyiça ma\'lumot yöq';
 
   @override
   String get admin_subway_heatmap_title => 'Metro liniyalari issiqlik xaritasi';
@@ -2627,7 +2613,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get faq_answer_5 =>
-      'Ba\'zan noqulay vaziyatlar nafaqat bizning platformamizda yuzaga keladi. Afsuski, notöğri yoki muammoli odamlar hamma joyda uçraydi. Şuning uçun oddiy xavfsizlik qoidalarini eslab qoliş muhim.\n\n🙏 Asosiy narsa — sizning xavfsizligingiz!\n\nUçraşuvdan oldin\n• Uçraşuvlarni faqat kunduzgi vaqtda rejalaştiring.\n• Köp odamli joylarni tanlang — kafe, savdo markazi, kamerali hovli.\n• Döstlaringiz yoki qarindoşlaringizga qayerga va kim bilan uçraşayotganingizni ayting.\n\nUçraşuv paytida\n• Iloji bölsa, yolğiz keling.\n• Şartnoma imzolanmagunça pul va hujjatlarni \"qöldan qöliga\" bermang.\n• Yozişmalar va hujjatlar fotosuratlarini/skanlarini saqlang — bu sizning himoyangiz.\n\nAgar tahdid his qilsangiz\n• Darhol uçraşuvni töxtating va keting.\n• \"Yöq\" deyişdan va aloqani uzişdan qörqmang.\n• Aniq xavf bölsa — 102 ga qönğiroq qiling yoki eng yaqin politsiya bölimiga murojaat qiling.\n\nUyDoş platformasida\n• Tasdiqlaş tizimidan foydalaning — tasdiqlangan profillar xavfni kamaytiradi.\n• Şubhali e\'lonlar va xatti-harakatlar haqida moderatorlarga xabar bering.\n• Esda tuting: ehtiyot böliş, keyin afsuslanişdan yaxşiroq.\n\n❤️ Özingizni va bir-biringizni asrang!';
+      'Ba\'zan noqulay vaziyatlar nafaqat bizning platformamizda yuzaga keladi. Afsuski, notöğri yoki muammoli odamlar hamma joyda uçraydi. Şuning uçun oddiy xavfsizlik qoidalarini eslab qoliş muhim.\n\n🙏 Asosiy narsa — sizning xavfsizligingiz!\n\nUçraşuvdan oldin\n• Uçraşuvlarni faqat kunduzgi vaqtda rejalaştiring.\n• Köp odamli joylarni tanlang — kafe, savdo markazi, kamerali hovli.\n• Döstlaringiz yoki qarindoşlaringizga qayerga va kim bilan uçraşayotganingizni ayting.\n\nUçraşuv paytida\n• Iloji bölsa, yolğiz keling.\n• Şartnoma imzolanmagunça pul va hujjatlarni \"qöldan qöliga\" bermang.\n• Yozişmalar va hujjatlar fotosuratlarini/skanlarini saqlang — bu sizning himoyangiz.\n\nAgar tahdid his qilsangiz\n• Darhol uçraşuvni töxtating va keting.\n• \"Yöq\" deyişdan va aloqani uzişdan qörqmang.\n• Aniq xavf bölsa — 102 ga qönğiroq qiling yoki eng yaqin politsiya bölimiga murojaat qiling.\n\nUyDosh platformasida\n• Tasdiqlaş tizimidan foydalaning — tasdiqlangan profillar xavfni kamaytiradi.\n• Şubhali e\'lonlar va xatti-harakatlar haqida moderatorlarga xabar bering.\n• Esda tuting: ehtiyot böliş, keyin afsuslanişdan yaxşiroq.\n\n❤️ Özingizni va bir-biringizni asrang!';
 
   @override
   String get logout_confirmation => 'Çiqiş tasdiqlaş';
@@ -2703,8 +2689,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get view_history_browse_button => 'E\'lonlarni köriş';
 
   @override
-  String get view_history_auth_prompt =>
-      'Tarixni köriş uçun tizimga kiring.';
+  String get view_history_auth_prompt => 'Tarixni köriş uçun tizimga kiring.';
 
   @override
   String get unable_to_load_view_history =>
@@ -2753,8 +2738,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get achievement_first_listing => 'Birinçi e\'lon';
 
   @override
-  String get achievement_first_listing_desc =>
-      'Birinçi e\'loningizni yarating';
+  String get achievement_first_listing_desc => 'Birinçi e\'loningizni yarating';
 
   @override
   String get achievement_returning_user => 'Doimiy foydalanuvçi';
@@ -3189,8 +3173,7 @@ class AppLocalizationsUz extends AppLocalizations {
   }
 
   @override
-  String get no_listing_complaints =>
-      'Bu e\'lon böyiça hali şikoyatlar yöq';
+  String get no_listing_complaints => 'Bu e\'lon böyiça hali şikoyatlar yöq';
 
   @override
   String get listing_claim_title => 'Bu sizning e’loningizmi?';
