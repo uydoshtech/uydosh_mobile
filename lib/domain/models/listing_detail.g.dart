@@ -94,6 +94,7 @@ _ListingDetail _$ListingDetailFromJson(
     json['reported_occupant_count'],
   ),
   availablePlaces: _listingDetailNullableIntFromJson(json['available_places']),
+  searchArea: SearchArea.tryParse(json['search_area']),
 );
 
 Map<String, dynamic> _$ListingDetailToJson(
@@ -157,6 +158,7 @@ Map<String, dynamic> _$ListingDetailToJson(
   'price_basis': instance.priceBasis,
   'reported_occupant_count': instance.reportedOccupantCount,
   'available_places': instance.availablePlaces,
+  'search_area': SearchArea.toJsonOrNull(instance.searchArea),
 };
 
 _UserDetail _$UserDetailFromJson(Map<String, dynamic> json) => _UserDetail(

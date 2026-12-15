@@ -44,11 +44,14 @@ import "package:uy_dosh/presentation/screens/create_listing/post_create_listing_
 import "package:uy_dosh/presentation/screens/group_housing/group_housing_search_alerts.dart";
 import "package:uy_dosh/presentation/screens/permissions/notification_permission_gate.dart";
 import "package:uy_dosh/presentation/screens/room_plan/room_plan_scan_screen.dart";
+import "package:uy_dosh/domain/models/search_area.dart";
 import "package:uy_dosh/presentation/widgets/common/address_pin_map_preview.dart";
+import "package:uy_dosh/presentation/widgets/common/search_area_picker.dart";
 import "package:uy_dosh/presentation/widgets/common/applied_search_filters_bar.dart";
 import "package:uy_dosh/presentation/widgets/common/description_counter_toolbar.dart";
 import "package:uy_dosh/presentation/widgets/common/ghost_button.dart";
 import "package:uy_dosh/presentation/widgets/common/keyboard_dismiss_scope.dart";
+import "package:uy_dosh/presentation/widgets/common/gender_picker.dart";
 import "package:uy_dosh/presentation/widgets/common/group_size_target_picker.dart";
 import "package:uy_dosh/presentation/widgets/common/labeled_field_overlay.dart";
 import "package:uy_dosh/presentation/widgets/common/uydosh_form_scroll_body.dart";
@@ -95,7 +98,7 @@ class CreateListingScreen extends StatefulWidget {
   State<CreateListingScreen> createState() => _CreateListingScreenState();
 }
 
-enum _LocationSearchMode { metro, district }
+enum _LocationSearchMode { metro, district, radius, university }
 
 class _CreateListingScreenState extends State<CreateListingScreen> {
   // Controllers
@@ -133,7 +136,7 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
 
   // Wizard navigation
   final PageController _pageController = PageController();
-  static const int _stepCount = 4;
+  static const int _stepCount = 5;
   int _currentStep = 0;
   FixedExtentScrollController? _locationScrollController;
   FixedExtentScrollController? _metroLineScrollController;
@@ -172,6 +175,12 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
   bool get _isGroupFormingFlow =>
       _selectedListingTypeId == ListingTypeIds.groupForming;
 
+  bool get _isHousingGroupFlow =>
+      _isRoommateNeededFlow || _isGroupFormingFlow;
+
+  /// 1–4, or 5 for five or more. Null until the author picks one.
+  int? _roomsNumber;
+
   bool get _isRoommateNeededFlow =>
       _selectedListingTypeId == ListingTypeIds.roommateNeeded;
 
@@ -201,7 +210,7 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
       _selectedListingTypeId == ListingTypeIds.roomNeeded ||
       _isGroupFormingFlow;
 
-  int _groupSizeTarget = 3;
+  int _groupSizeTarget = 2;
 
   bool get _pricePickerSingleHandle => _isPlacedListingFlow;
   bool _isPrivateRoom = false; // Add private room toggle
@@ -214,6 +223,12 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
   int _selectedStationIndex = 0;
   int _selectedLocationIndex = -1;
   _LocationSearchMode _locationSearchMode = _LocationSearchMode.metro;
+  SearchArea? _searchArea;
+
+  bool get _usesSearchArea =>
+      _isGroupFormingFlow &&
+      (_locationSearchMode == _LocationSearchMode.radius ||
+          _locationSearchMode == _LocationSearchMode.university);
   bool _isSubmitting = false;
   bool _isAdmin = false;
   bool _isResolvingCurrentLocation = false;
@@ -1237,6 +1252,81 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
     return (min: _roomBudgetMin.round(), max: _roomBudgetMax.round());
   }
 
+  String _groupBudgetTotalLine() {
+    final low = _roomBudgetMin < _roomBudgetMax ? _roomBudgetMin : _roomBudgetMax;
+    final high = _roomBudgetMin > _roomBudgetMax ? _roomBudgetMin : _roomBudgetMax;
+    final range = "\$${low.round()}–\$${high.round()}";
+    return L10n.get("group_budget_total_apartment_line")
+        .replaceAll("{count}", "$_groupSizeTarget")
+        .replaceAll("{range}", range);
+  }
+
+  Widget _buildRoomsPicker() {
+    const choices = [1, 2, 3, 4, 5];
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          L10n.get("rooms_count_label"),
+          style: theme.textTheme.titleSmall?.copyWith(
+            fontWeight: FontWeight.w600,
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            for (var i = 0; i < choices.length; i++) ...[
+              if (i > 0) const SizedBox(width: 8),
+              Expanded(
+                child: _roomCountButton(
+                  choices[i],
+                  theme.colorScheme.primary,
+                ),
+              ),
+            ],
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _roomCountButton(int choice, Color accent) {
+    final selected = _roomsNumber == choice;
+    final label = choice == 5 ? "5+" : "$choice";
+    return GestureDetector(
+      onTap: () {
+        HapticFeedbackUtils.impact();
+        setState(() {
+          _roomsNumber = selected ? null : choice;
+        });
+      },
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 160),
+        height: 47,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: selected ? accent : Colors.transparent,
+          borderRadius: BorderRadius.circular(13),
+          border: Border.all(
+            color: selected ? accent : Theme.of(context).dividerColor,
+          ),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+            color: selected
+                ? Colors.white
+                : Theme.of(context).colorScheme.onSurface,
+          ),
+        ),
+      ),
+    );
+  }
+
   /// Generate title based on listing type and gender
   String _generateTitle() {
     return L10n.get(
@@ -1468,18 +1558,34 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
   // Wizard scaffold
   // ===========================================================================
 
-  /// Localized title for the step at [index].
+  /// Localized title for the step at [index]. Names follow the mini app:
+  /// who and setup are separate, and the wording depends on the housing answer.
   String _stepTitle(int index) {
-    switch (index) {
-      case 0:
-        return L10n.get("wizard_step_location");
-      case 1:
-        return L10n.get("wizard_step_details");
-      case 2:
-        return L10n.get("wizard_step_description");
-      default:
-        return L10n.get("wizard_step_review");
-    }
+    final keys = _isRoommateNeededFlow
+        ? const [
+            "wizard_step_where_live",
+            "wizard_step_who",
+            "wizard_step_setup",
+            "wizard_step_home",
+            "wizard_step_review",
+          ]
+        : _isGroupFormingFlow
+        ? const [
+            "wizard_step_where_want",
+            "wizard_step_team",
+            "wizard_step_setup",
+            "wizard_step_people",
+            "wizard_step_review",
+          ]
+        : const [
+            "wizard_step_type_location",
+            "wizard_step_details",
+            "wizard_step_setup",
+            "wizard_step_text_photos",
+            "wizard_step_review",
+          ];
+    final safe = index < 0 ? 0 : (index >= keys.length ? keys.length - 1 : index);
+    return L10n.get(keys[safe]);
   }
 
   void _goToStep(int index) {
@@ -1524,6 +1630,21 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
           setState(() => _showLocationError = false);
           return true;
         }
+        if (_usesSearchArea &&
+            (_searchArea == null ||
+                (_locationSearchMode == _LocationSearchMode.university &&
+                    !_searchArea!.isUniversity))) {
+          ToastTheme.showError(
+            context,
+            message: L10n.get(
+              _locationSearchMode == _LocationSearchMode.university
+                  ? "please_select_university"
+                  : "search_area_required",
+            ),
+          );
+          setState(() => _showLocationError = true);
+          return false;
+        }
         if (_supportsMultiStation &&
             _locationSearchMode == _LocationSearchMode.metro &&
             _selectedSearchStations.isEmpty) {
@@ -1554,7 +1675,7 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
         }
         setState(() => _showLocationError = false);
         return true;
-      case 1: // Details — price is the only required field
+      case 1: // Who — price is the only required field
         if (!_priceTouched) {
           ToastTheme.showError(context, message: L10n.get("price_required"));
           setState(() => _showPriceError = true);
@@ -1570,7 +1691,9 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
         }
         setState(() => _showPriceError = false);
         return true;
-      case 2: // Description — title + description required
+      case 2: // Setup — nothing is required
+        return true;
+      case 3: // Description — title + description required
         final title = _titleController.text.trim();
         final description = _descriptionController.text.trim();
         if (title.isEmpty) {
@@ -1607,6 +1730,8 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
     return switch (_locationSearchMode) {
       _LocationSearchMode.metro => L10n.get("location_metro_required"),
       _LocationSearchMode.district => L10n.get("location_district_required"),
+      _LocationSearchMode.radius => L10n.get("search_area_required"),
+      _LocationSearchMode.university => L10n.get("please_select_university"),
     };
   }
 
@@ -1645,6 +1770,7 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
             children: [
               _buildStepLocation(),
               _buildStepDetails(),
+              _buildStepSetup(),
               _buildStepDescription(),
               _buildStepReview(),
             ],
@@ -1801,7 +1927,17 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
       children: [
         _buildLocationModeToggle(),
         const SizedBox(height: 12),
-        if (_locationSearchMode == _LocationSearchMode.metro &&
+        if (_usesSearchArea) ...[
+          SearchAreaPicker(
+            area: _searchArea,
+            universityMode: _locationSearchMode == _LocationSearchMode.university,
+            accentColor: _getBorderColor(),
+            onChanged: (area) => setState(() {
+              _searchArea = area;
+              _showLocationError = false;
+            }),
+          ),
+        ] else if (_locationSearchMode == _LocationSearchMode.metro &&
             _supportsMultiStation) ...[
           MultiStationPicker(
             selectedSubwayLine: _selectedSubwayLine,
@@ -2229,6 +2365,7 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
   }
 
   Widget _buildLocationModeToggle() {
+    if (_isGroupFormingFlow) return _buildGroupFormingLocationModes();
     final accent = _getBorderColor();
     final selectedIndex = _locationSearchMode == _LocationSearchMode.metro
         ? 0
@@ -2339,12 +2476,113 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
     );
   }
 
+  Widget _buildGroupFormingLocationModes() {
+    Widget modeButton(_LocationSearchMode mode, IconData icon, String label) {
+      final selected = _locationSearchMode == mode;
+      final accent = _getBorderColor();
+      return Expanded(
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () => _setLocationSearchMode(mode),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 180),
+            height: 44,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: selected ? accent.withValues(alpha: 0.16) : null,
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(
+                color: selected ? accent : Theme.of(context).dividerColor,
+              ),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(icon, size: 16, color: selected ? accent : null),
+                const SizedBox(width: 6),
+                Flexible(
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Column(
+      children: [
+        Row(
+          children: [
+            modeButton(
+              _LocationSearchMode.metro,
+              Icons.train,
+              L10n.get("wizard_location_mode_metro"),
+            ),
+            const SizedBox(width: 8),
+            modeButton(
+              _LocationSearchMode.radius,
+              Icons.radar,
+              L10n.get("wizard_location_mode_radius"),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            modeButton(
+              _LocationSearchMode.district,
+              Icons.location_on,
+              L10n.get("wizard_location_mode_district"),
+            ),
+            const SizedBox(width: 8),
+            modeButton(
+              _LocationSearchMode.university,
+              Icons.school,
+              L10n.get("wizard_location_mode_university"),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  void _applySearchAreaMode(_LocationSearchMode mode) {
+    if (mode == _LocationSearchMode.radius) {
+      final current = _searchArea;
+      _searchArea = current == null
+          ? SearchArea.tashkent
+          : current.copyWith(clearUniversity: true);
+      return;
+    }
+    if (mode == _LocationSearchMode.university &&
+        (_searchArea == null || !_searchArea!.isUniversity)) {
+      _searchArea = null;
+    }
+  }
+
   void _setLocationSearchMode(_LocationSearchMode mode) {
     if (_locationSearchMode == mode) return;
     HapticFeedbackUtils.impact();
     setState(() {
       _locationSearchMode = mode;
       _showLocationError = false;
+      if (mode == _LocationSearchMode.radius ||
+          mode == _LocationSearchMode.university) {
+        _selectedSearchStations.clear();
+        _selectedSearchLocations.clear();
+        _selectedSubwayLine = 0;
+        _selectedStationIndex = 0;
+        _currentStations = [];
+        _selectedLocationIndex = -1;
+        _applySearchAreaMode(mode);
+        return;
+      }
       if (mode == _LocationSearchMode.metro) {
         _selectedSearchLocations.clear();
         _selectedLocationIndex = -1;
@@ -2528,7 +2766,25 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
     return UydoshFormScrollBody(
       topPadding: 12,
       children: [
-        if (_isGroupFormingFlow) ...[
+        if (_isHousingGroupFlow) ...[
+          LabeledFieldOverlay(
+            label: L10n.get("gender"),
+            child: GenderPicker(
+              selectedGender: _selectedGender,
+              onGenderChanged: (gender) {
+                setState(() {
+                  _selectedGender = gender;
+                  _updateTitle();
+                });
+              },
+              includeUnselected: true,
+              unselectedLabelKey: "gender_any",
+              useThemeColors: true,
+              showArrows: false,
+              useToggleButtons: true,
+            ),
+          ),
+          const SizedBox(height: 16),
           LabeledFieldOverlay(
             label: L10n.get("group_size_target_label"),
             child: GroupSizeTargetPicker(
@@ -2573,10 +2829,31 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
             });
           },
         ),
-        if (!_isGroupFormingFlow) ...[
+        if (!_pricePickerSingleHandle && _isHousingGroupFlow) ...[
+          const SizedBox(height: 8),
+          Text(
+            _groupBudgetTotalLine(),
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w700,
+              color: Theme.of(context).colorScheme.onSurface,
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+
+  /// Conditions: rooms, amenities, move-in, and the private-room toggle.
+  Widget _buildStepSetup() {
+    return UydoshFormScrollBody(
+      topPadding: 12,
+      children: [
+        if (_isRoommateNeededFlow) ...[
+          _buildRoomsPicker(),
           const SizedBox(height: 16),
-          // Amenities Section
-          LabeledFieldOverlay(
+        ],
+        LabeledFieldOverlay(
             label: L10n.get("amenities"),
             child: ListingFormAmenitiesSection(
               listingTypeId: _selectedListingTypeId,
@@ -2593,7 +2870,6 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
               onDismissKeyboard: _dismissKeyboard,
             ),
           ),
-        ],
         const SizedBox(height: 16),
         // Move-in Date and Private Room Row ([IntrinsicHeight] — stretch in scroll).
         IntrinsicHeight(
@@ -3014,8 +3290,9 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
           ),
         ],
 
-        // Photos Section - roommate listings only (not group_forming / room_needed)
-        if (_selectedListingTypeId != 1 && !_isGroupFormingFlow) ...[
+        // Photos stay off room-needed. Housing groups, with or without an
+        // apartment, can add them.
+        if (_selectedListingTypeId != 1) ...[
           const SizedBox(height: 16),
           PhotoUploader(
             selectedPhotos: _selectedPhotos,
@@ -3084,7 +3361,7 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
           label: _summaryLabel("listing_type_label", fallback: "Listing type"),
           value: _reviewListingTypeValue(),
         ),
-        if (_isGroupFormingFlow)
+        if (_isHousingGroupFlow)
           _summaryTile(
             label: _summaryLabel(
               "group_size_target_label",
@@ -3092,6 +3369,15 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
             ),
             value: L10n.plural("group_size_target_option", _groupSizeTarget),
             stepIndex: 1,
+          ),
+        if (_isRoommateNeededFlow && _roomsNumber != null)
+          _summaryTile(
+            label: _summaryLabel(
+              "rooms_count_label",
+              fallback: "Number of rooms",
+            ),
+            value: _roomsNumber! >= 5 ? "5+" : "$_roomsNumber",
+            stepIndex: 2,
           ),
         // Roommate-needed shows the address + "selected stations" tiles
         // below instead — the generic location tile only ever surfaces a
@@ -3140,7 +3426,7 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
           value: _moveInDateValue.isNotEmpty
               ? _moveInDateController.text
               : notSet,
-          stepIndex: 1,
+          stepIndex: 2,
         ),
         if (!_isGroupFormingFlow)
           _summaryTile(
@@ -3148,7 +3434,7 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
             value: _isPrivateRoom
                 ? L10n.get("yes", fallback: "Yes")
                 : L10n.get("no", fallback: "No"),
-            stepIndex: 1,
+            stepIndex: 2,
           ),
         if (_isRoommateNeededFlow)
           _summaryTile(
@@ -3156,10 +3442,9 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
             value: _hostResident
                 ? L10n.get("yes", fallback: "Yes")
                 : L10n.get("no", fallback: "No"),
-            stepIndex: 1,
+            stepIndex: 2,
           ),
-        if (!_isGroupFormingFlow)
-          _summaryTile(
+        _summaryTile(
             label: _summaryLabel("amenities", fallback: "Amenities"),
             value: _selectedAmenityIds.isEmpty
                 ? notSet
@@ -3167,14 +3452,14 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
                     "wizard_amenities_count",
                     params: {"count": "${_selectedAmenityIds.length}"},
                   ),
-            stepIndex: 1,
+            stepIndex: 2,
           ),
         _summaryTile(
           label: _summaryLabel("listing_title_label", fallback: "Title"),
           value: _titleController.text.trim().isEmpty
               ? notSet
               : _titleController.text.trim(),
-          stepIndex: 2,
+          stepIndex: 3,
         ),
         _summaryTile(
           label: _summaryLabel(
@@ -3184,9 +3469,9 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
           value: _descriptionController.text.trim().isEmpty
               ? notSet
               : _descriptionController.text.trim(),
-          stepIndex: 2,
+          stepIndex: 3,
         ),
-        if (_selectedListingTypeId != 1 && !_isGroupFormingFlow) ...[
+        if (_selectedListingTypeId != 1) ...[
           _summaryTile(
             label: _summaryLabel("listing_photos_label", fallback: "Photos"),
             value: _selectedPhotos.isEmpty
@@ -3195,7 +3480,7 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
                     "wizard_photos_count",
                     params: {"count": "${_selectedPhotos.length}"},
                   ),
-            stepIndex: 2,
+            stepIndex: 3,
           ),
           if (_selectedPhotos.isNotEmpty) _reviewPhotoStrip(),
         ],
@@ -3257,6 +3542,13 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
   }
 
   String? _reviewLocationValue() {
+    if (_usesSearchArea && _searchArea != null) {
+      final area = _searchArea!;
+      final name = area.isUniversity
+          ? (area.universityName ?? L10n.get("university"))
+          : L10n.get("wizard_location_mode_radius");
+      return "$name · ${area.radiusKm.toStringAsFixed(1)} km";
+    }
     if (_locationSearchMode == _LocationSearchMode.district &&
         _supportsMultiLocation) {
       return _selectedSearchLocations.isEmpty ? null : _reviewLocationsValue();
@@ -3888,8 +4180,11 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
         privateRoom: _isPrivateRoom,
         hostResident: _isRoommateNeededFlow ? _hostResident : null,
         photoPaths: orderedPhotos.isNotEmpty ? orderedPhotos : null,
-        groupSizeTarget: _isGroupFormingFlow ? _groupSizeTarget : null,
+        groupSizeTarget: _isHousingGroupFlow ? _groupSizeTarget : null,
         housingStatus: _housingStatus,
+        roomsNumber: _isRoommateNeededFlow ? _roomsNumber : null,
+        searchArea: _usesSearchArea ? _searchArea : null,
+        sendSearchArea: _usesSearchArea,
         contactTelegram:
             _isAdmin && _contactTelegramController.text.trim().isNotEmpty
             ? _contactTelegramController.text.trim().replaceFirst(

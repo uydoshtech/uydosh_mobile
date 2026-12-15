@@ -8,6 +8,7 @@ import "package:uy_dosh/base/logger/logger.dart";
 import "package:uy_dosh/base/services/session_manager.dart";
 import "package:uy_dosh/base/util/environment_util.dart";
 import "package:uy_dosh/domain/models/create_listing_request.dart";
+import "package:uy_dosh/domain/models/search_area.dart";
 import "package:uy_dosh/domain/models/listing.dart";
 import "package:uy_dosh/domain/models/listing_detail.dart";
 import "package:uy_dosh/domain/services/listing_service_common.dart";
@@ -36,6 +37,9 @@ abstract class IListingCrudService {
     List<String>? photoPaths,
     int? groupSizeTarget,
     String? housingStatus,
+    int? roomsNumber,
+    SearchArea? searchArea,
+    bool sendSearchArea = false,
     String? contactTelegram,
   });
 
@@ -59,6 +63,8 @@ abstract class IListingCrudService {
     bool? hostResident,
     List<String>? photoPaths,
     int? groupSizeTarget,
+    SearchArea? searchArea,
+    bool sendSearchArea = false,
 
     /// Admin-only; see [CreateListingRequest.contactPhone].
     String? contactPhone,
@@ -150,6 +156,9 @@ class ListingCrudService implements IListingCrudService {
     List<String>? photoPaths,
     int? groupSizeTarget,
     String? housingStatus,
+    int? roomsNumber,
+    SearchArea? searchArea,
+    bool sendSearchArea = false,
     String? contactTelegram,
   }) async {
     try {
@@ -181,6 +190,9 @@ class ListingCrudService implements IListingCrudService {
         userId: null,
         groupSizeTarget: groupSizeTarget,
         housingStatus: housingStatus,
+        roomsNumber: roomsNumber,
+        searchArea: searchArea,
+        sendSearchArea: sendSearchArea,
         contactTelegram: contactTelegram,
       );
 
@@ -279,6 +291,8 @@ class ListingCrudService implements IListingCrudService {
     bool? hostResident,
     List<String>? photoPaths,
     int? groupSizeTarget,
+    SearchArea? searchArea,
+    bool sendSearchArea = false,
     String? contactPhone,
     String? contactTelegram,
   }) async {
@@ -307,6 +321,8 @@ class ListingCrudService implements IListingCrudService {
         hostResident: hostResident,
         userId: null,
         groupSizeTarget: groupSizeTarget,
+        searchArea: searchArea,
+        sendSearchArea: sendSearchArea,
         contactPhone: contactPhone,
         contactTelegram: contactTelegram,
       );

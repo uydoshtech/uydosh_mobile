@@ -1,5 +1,6 @@
 import "package:freezed_annotation/freezed_annotation.dart";
 import "package:uy_dosh/domain/models/amenity.dart";
+import "package:uy_dosh/domain/models/search_area.dart";
 import "package:uy_dosh/domain/models/listing_group.dart";
 import "package:uy_dosh/domain/models/photo.dart";
 
@@ -107,6 +108,12 @@ abstract class ListingDetail with _$ListingDetail {
     int? reportedOccupantCount,
     @JsonKey(name: "available_places", fromJson: _listingDetailNullableIntFromJson)
     int? availablePlaces,
+    @JsonKey(
+      name: "search_area",
+      fromJson: SearchArea.tryParse,
+      toJson: SearchArea.toJsonOrNull,
+    )
+    SearchArea? searchArea,
   }) = _ListingDetail;
 
   factory ListingDetail.fromJson(Map<String, dynamic> json) =>

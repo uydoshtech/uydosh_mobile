@@ -34,6 +34,7 @@ import "package:uy_dosh/presentation/router/app_router_keys.dart";
 import "package:uy_dosh/presentation/router/create_choice_sheet.dart";
 import "package:uy_dosh/presentation/router/main_navigation_widgets.dart";
 import "package:uy_dosh/presentation/router/main_shell_tabs.dart";
+import "package:uy_dosh/presentation/screens/events/events_feed_screen.dart";
 import "package:uy_dosh/presentation/screens/gig/gig_hub_screen.dart";
 import "package:uy_dosh/presentation/screens/home/home_screen.dart";
 import "package:uy_dosh/presentation/screens/messages/messages_inbox_screen.dart";
@@ -248,13 +249,13 @@ class MainNavigationState extends State<MainNavigation>
     _lastPropertyFeatureEnabled = enabled;
     setState(() {
       if (enabled) {
-        if (_currentIndex >= 1) {
+        if (_currentIndex >= MainShellTab.events + 1) {
           _currentIndex += 1;
         }
       } else {
-        if (_currentIndex == 1) {
+        if (_currentIndex == 2) {
           _currentIndex = MainShellTab.housing;
-        } else if (_currentIndex > 1) {
+        } else if (_currentIndex > 2) {
           _currentIndex -= 1;
         }
       }
@@ -712,7 +713,7 @@ class MainNavigationState extends State<MainNavigation>
   //     their initial fetch while IndexedStack keeps them mounted off-screen.
   //
   // Logical indices when property is enabled:
-  //   0=Housing, 1=Property, 2=My/Services, 3=Messages.
+  //   0=Housing, 1=Events, 2=Property, 3=My/Services, 4=Messages.
   // Create flows are pushed routes via "+" / drawer, not tabs.
   // ---------------------------------------------------------------------------
 
@@ -722,6 +723,10 @@ class MainNavigationState extends State<MainNavigation>
         key: _homeScreenKey,
         isHomeTabActive: _currentIndex == MainShellTab.housing,
         showMapInitially: widget.showHomeMapInitially,
+      ),
+      EventsFeedScreen(
+        embedded: true,
+        tabVisible: _currentIndex == MainShellTab.events,
       ),
     ];
 
@@ -834,6 +839,9 @@ class MainNavigationState extends State<MainNavigation>
         );
     if (_currentIndex == MainShellTab.housing) {
       return HomeListingsAppBarTitle(titleStyle: titleStyle);
+    }
+    if (_currentIndex == MainShellTab.events) {
+      return L10n.text("events_title", style: titleStyle);
     }
     if (ClientPropertyFeatureConfig.propertyFeatureEnabled.value &&
         _currentIndex == MainShellTab.property) {

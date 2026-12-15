@@ -22,6 +22,7 @@ class SearchFiltersState extends ChangeNotifier {
   // treatment as gender — never auto-derived from the user's role/profile.
   int _selectedListingTypeId = 0;
   List<int> _searchListingTypeIds = const [];
+  String _housingStatus = "with_apartment";
   int _selectedLocationIndex = 0;
   int _selectedSubwayLine = 0;
   int _selectedStationIndex = 0;
@@ -362,6 +363,7 @@ class SearchFiltersState extends ChangeNotifier {
         SearchFilterListingTypeIdsCodec.toPrefsString(_searchListingTypeIds),
       );
       await prefs.remove("search_landlord_demand_bundle");
+      await prefs.setString("search_housing_status", _housingStatus);
       await prefs.setInt("search_location_index", _selectedLocationIndex);
       await prefs.setInt("search_subway_line", _selectedSubwayLine);
       await prefs.setInt("search_station_index", _selectedStationIndex);
@@ -457,6 +459,7 @@ class SearchFiltersState extends ChangeNotifier {
         SearchFilterListingTypeIdsCodec.toPrefsString(_searchListingTypeIds),
       );
       await prefs.remove("search_landlord_demand_bundle");
+      await prefs.setString("search_housing_status", _housingStatus);
       await prefs.setInt("search_location_index", _selectedLocationIndex);
       await prefs.setInt("search_subway_line", _selectedSubwayLine);
       await prefs.setInt("search_station_index", _selectedStationIndex);
@@ -779,6 +782,10 @@ class SearchFiltersState extends ChangeNotifier {
         prefs,
         uiListingTypeId: _selectedListingTypeId,
       );
+      final savedHousingStatus = prefs.getString("search_housing_status");
+      _housingStatus = savedHousingStatus == "without_apartment"
+          ? "without_apartment"
+          : "with_apartment";
 
       logger.d(
         "Loaded saved search filters: listingType=$_selectedListingTypeId, searchListingTypeIds=$_searchListingTypeIds, location=$_selectedLocationIndex, line=$_selectedSubwayLine, stationIndex=$_selectedStationIndex, stationId=$_selectedStationId, gender=$_selectedGender, priceRange=$_minPrice-$_maxPrice, privateRoom=$_privateRoom, withPhoto=$_withPhoto, has3dTour=$_has3dTour",
@@ -845,6 +852,25 @@ class SearchFiltersState extends ChangeNotifier {
       logger.d("Error saving listing type ID: $e");
     }
 
+    notifyListeners();
+    if (!_remotePersistGated) _scheduleRemotePersist();
+  }
+
+  String get housingStatus => _housingStatus;
+
+  /// With/without apartment for a housing-groups search. Sent together with
+  /// listing types 2 and 3 so the status, not the legacy type id, decides.
+  Future<void> setHousingStatus(String housingStatus) async {
+    if (housingStatus != "with_apartment" &&
+        housingStatus != "without_apartment") {
+      return;
+    }
+    _housingStatus = housingStatus;
+    try {
+      await _persistCurrentFiltersToPrefs();
+    } catch (e) {
+      logger.d("Error saving housing status: $e");
+    }
     notifyListeners();
     if (!_remotePersistGated) _scheduleRemotePersist();
   }
@@ -1089,6 +1115,7 @@ class SearchFiltersState extends ChangeNotifier {
   void clearAllFiltersInMemory() {
     _selectedListingTypeId = 0;
     _searchListingTypeIds = const [];
+    _housingStatus = "with_apartment";
     _selectedLocationIndex = 0;
     _selectedSubwayLine = 0;
     _selectedStationIndex = 0;
@@ -1116,6 +1143,7 @@ class SearchFiltersState extends ChangeNotifier {
       await prefs.remove("search_listing_type_id");
       await prefs.remove(SearchFilterListingTypeIdsCodec.prefsKey);
       await prefs.remove("search_landlord_demand_bundle");
+      await prefs.setString("search_housing_status", _housingStatus);
       await prefs.remove("search_location_index");
       await prefs.remove("search_subway_line");
       await prefs.remove("search_station_index");
@@ -1160,6 +1188,7 @@ class SearchFiltersState extends ChangeNotifier {
     _withPhoto = snapshot.withPhoto;
     _has3dTour = snapshot.has3dTour;
     _priceSortOrder = snapshot.priceSortOrder;
+    _housingStatus = snapshot.housingStatus;
 
     notifyListeners();
 
@@ -1176,6 +1205,7 @@ class SearchFiltersState extends ChangeNotifier {
           ),
         );
         await prefs.remove("search_landlord_demand_bundle");
+      await prefs.setString("search_housing_status", _housingStatus);
         await prefs.setInt(
             "search_location_index", snapshot.selectedLocationIndex);
         await prefs.setInt("search_subway_line", snapshot.selectedSubwayLine);
@@ -1217,8 +1247,9 @@ class SearchFiltersSnapshot {
     required this.maxPrice,
     required this.privateRoom,
     required this.withPhoto,
-    required this.has3dTour,
+    required     this.has3dTour,
     this.priceSortOrder,
+    this.housingStatus = "with_apartment",
   });
 
   factory SearchFiltersSnapshot.capture(SearchFiltersState s) {
@@ -1237,6 +1268,7 @@ class SearchFiltersSnapshot {
       withPhoto: s.withPhoto,
       has3dTour: s.has3dTour,
       priceSortOrder: s.priceSortOrder,
+      housingStatus: s.housingStatus,
     );
   }
 
@@ -1254,4 +1286,5 @@ class SearchFiltersSnapshot {
   final bool withPhoto;
   final bool has3dTour;
   final String? priceSortOrder;
+  final String housingStatus;
 }

@@ -235,9 +235,9 @@ class _CustomCurvedNavigationBarState extends State<CustomCurvedNavigationBar> {
   }
 
   // Build navigation items. Layout when property is enabled:
-  //   0 = Housing, 1 = Property, 2 = My/Services, 3 = Messages, 4 = "+"
-  // When property is disabled (legacy four-slot bar):
-  //   0 = Housing, 1 = My/Services, 2 = Messages, 3 = "+"
+  //   0 = Housing, 1 = Events, 2 = Property, 3 = My/Services, 4 = Messages, 5 = "+"
+  // When property is disabled:
+  //   0 = Housing, 1 = Events, 2 = My/Services, 3 = Messages, 4 = "+"
   List<Widget> _buildNavigationItems(
     _NavPalette palette,
     ThemeState themeState,
@@ -248,6 +248,12 @@ class _CustomCurvedNavigationBarState extends State<CustomCurvedNavigationBar> {
         Icons.home,
         "nav_housing",
         widget.currentIndex == MainShellTab.housing,
+      ),
+      _buildNavigationItem(
+        palette,
+        Icons.event_outlined,
+        "nav_events",
+        widget.currentIndex == MainShellTab.events,
       ),
     ];
 
@@ -288,20 +294,17 @@ class _CustomCurvedNavigationBarState extends State<CustomCurvedNavigationBar> {
   int? _shellTabIndexForBarIndex(int barIndex) {
     if (ClientPropertyFeatureConfig.propertyFeatureEnabled.value) {
       return switch (barIndex) {
-        0 || 1 || 2 || 3 => barIndex,
+        0 || 1 || 2 || 3 || 4 => barIndex,
         _ => null,
       };
     }
     return switch (barIndex) {
-      0 || 1 || 2 => barIndex,
+      0 || 1 || 2 || 3 => barIndex,
       _ => null,
     };
   }
 
-  int _messagesBarIndex() =>
-      ClientPropertyFeatureConfig.propertyFeatureEnabled.value
-          ? MainShellTab.messages
-          : 2;
+  int _messagesBarIndex() => MainShellTab.messages;
 
   // Build conversations item (selectable, like other navigation items)
   Widget _buildConversationsItem(_NavPalette palette, ThemeState themeState) {

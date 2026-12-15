@@ -1,4 +1,5 @@
 import "package:uy_dosh/base/api/client/json_encodable.dart";
+import "package:uy_dosh/domain/models/search_area.dart";
 
 class CreateListingRequest implements IJsonEncodable {
   // Make user ID optional - server might extract it from JWT token
@@ -27,6 +28,9 @@ class CreateListingRequest implements IJsonEncodable {
     this.userId, // Add user ID parameter
     this.groupSizeTarget,
     this.housingStatus,
+    this.roomsNumber,
+    this.searchArea,
+    this.sendSearchArea = false,
     this.contactPhone,
     this.contactTelegram,
   });
@@ -53,6 +57,16 @@ class CreateListingRequest implements IJsonEncodable {
   final int? userId;
   final int? groupSizeTarget;
   final String? housingStatus;
+
+  /// Whole-apartment room count. `5` means five or more. Omitted when unset.
+  final int? roomsNumber;
+
+  /// Circle for a group that does not have an apartment yet.
+  ///
+  /// Sent only when [sendSearchArea] is true, including a null value that
+  /// clears a previously saved area.
+  final SearchArea? searchArea;
+  final bool sendSearchArea;
 
   /// Admin-only override of the listing owner's contact info (see
   /// `EditListingScreen`'s admin contact section). `null` means "leave the
@@ -106,6 +120,14 @@ class CreateListingRequest implements IJsonEncodable {
 
     if (housingStatus != null) {
       json["housingStatus"] = housingStatus;
+    }
+
+    if (roomsNumber != null) {
+      json["roomsNumber"] = roomsNumber;
+    }
+
+    if (sendSearchArea) {
+      json["searchArea"] = searchArea?.toJson();
     }
 
     // Only include when provided so omitting it (e.g. the single-screen edit

@@ -522,6 +522,9 @@ class _SearchBottomSheetContentState extends State<_SearchBottomSheetContent> {
     final ids = _searchFiltersState.searchListingTypeIdsList
         .where((id) => id != ListingTypeIds.housingGroups)
         .toList();
+    final bothHousingTypes = ids.contains(ListingTypeIds.roommateNeeded) &&
+        ids.contains(ListingTypeIds.groupForming);
+    if (bothHousingTypes) return _searchFiltersState.housingStatus;
     if (ids.length == 1 && ids.first == ListingTypeIds.roommateNeeded) {
       return "with_apartment";
     }
@@ -637,10 +640,12 @@ class _SearchBottomSheetContentState extends State<_SearchBottomSheetContent> {
                     searchFiltersState: _searchFiltersState,
                     onListingTypeChanged: (listingTypeId) {
                       if (listingTypeId == ListingTypeIds.housingGroups) {
+                        _searchFiltersState.setHousingStatus("with_apartment");
                         _searchFiltersState.setListingTypeId(
                           listingTypeId,
                           searchListingTypeIds: const [
                             ListingTypeIds.roommateNeeded,
+                            ListingTypeIds.groupForming,
                           ],
                         );
                       } else {
@@ -658,14 +663,15 @@ class _SearchBottomSheetContentState extends State<_SearchBottomSheetContent> {
                     _HousingStatusToggle(
                       withApartment: _housingStatusChip != "without_apartment",
                       onPressed: () {
-                        final withApartment =
-                            _housingStatusChip == "without_apartment";
+                        final next = _housingStatusChip == "without_apartment"
+                            ? "with_apartment"
+                            : "without_apartment";
+                        _searchFiltersState.setHousingStatus(next);
                         _searchFiltersState.setListingTypeId(
                           ListingTypeIds.housingGroups,
-                          searchListingTypeIds: [
-                            withApartment
-                                ? ListingTypeIds.roommateNeeded
-                                : ListingTypeIds.groupForming,
+                          searchListingTypeIds: const [
+                            ListingTypeIds.roommateNeeded,
+                            ListingTypeIds.groupForming,
                           ],
                         );
                         setState(() {});

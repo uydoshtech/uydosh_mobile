@@ -1,6 +1,8 @@
 import "package:uy_dosh/base/api/client/oauth_api_client.dart";
 import "package:uy_dosh/base/api/client/public_api_client.dart";
 import "package:uy_dosh/base/cache/metro_cache.dart";
+import "package:uy_dosh/base/state/search_filters_state.dart";
+import "package:uy_dosh/domain/constants/listing_type_ids.dart";
 import "package:uy_dosh/base/logger/logger.dart";
 import "package:uy_dosh/base/services/session_manager.dart";
 import "package:uy_dosh/base/util/environment_util.dart";
@@ -9,6 +11,22 @@ import "package:uy_dosh/domain/models/listing_map_pin_data.dart";
 import "package:uy_dosh/domain/models/pageable_response.dart";
 import "package:uy_dosh/domain/search/listing_browse_constants.dart";
 import "package:uy_dosh/presentation/widgets/language_switcher.dart";
+
+void _applyHousingGroupStatusQueryParam(
+  Map<String, dynamic> queryParams, {
+  List<int>? listingTypeIds,
+}) {
+  if (listingTypeIds == null) return;
+  final ids = listingTypeIds.toSet();
+  if (!ids.contains(ListingTypeIds.roommateNeeded) ||
+      !ids.contains(ListingTypeIds.groupForming)) {
+    return;
+  }
+  final status = SearchFiltersState().housingStatus;
+  if (status == "with_apartment" || status == "without_apartment") {
+    queryParams["housingStatus"] = status;
+  }
+}
 
 void _applyListingTypeQueryParams(
   Map<String, dynamic> queryParams, {
@@ -211,6 +229,10 @@ class ListingSearchService implements IListingSearchService {
       listingTypeId: listingTypeId,
       listingTypeIds: listingTypeIds,
     );
+    _applyHousingGroupStatusQueryParam(
+      queryParams,
+      listingTypeIds: listingTypeIds,
+    );
     if (locationId != null && locationId > 0) {
       queryParams["locationId"] = locationId;
     }
@@ -278,6 +300,10 @@ class ListingSearchService implements IListingSearchService {
       _applyListingTypeQueryParams(
         queryParams,
         listingTypeId: listingTypeId,
+        listingTypeIds: listingTypeIds,
+      );
+      _applyHousingGroupStatusQueryParam(
+        queryParams,
         listingTypeIds: listingTypeIds,
       );
       if (locationId != null && locationId > 0) {
@@ -402,6 +428,10 @@ class ListingSearchService implements IListingSearchService {
       _applyListingTypeQueryParams(
         queryParams,
         listingTypeId: listingTypeId,
+        listingTypeIds: listingTypeIds,
+      );
+      _applyHousingGroupStatusQueryParam(
+        queryParams,
         listingTypeIds: listingTypeIds,
       );
       final finalLocationIds =

@@ -26,7 +26,9 @@ import "package:uy_dosh/domain/models/listing_detail.dart";
 import "package:uy_dosh/domain/models/location.dart";
 import "package:uy_dosh/domain/models/photo.dart";
 import "package:uy_dosh/domain/models/subway_station.dart";
+import "package:uy_dosh/domain/models/search_area.dart";
 import "package:uy_dosh/domain/services/listing_service.dart";
+import "package:uy_dosh/presentation/widgets/common/search_area_picker.dart";
 import "package:uy_dosh/domain/services/user_profile_service.dart";
 import "package:uy_dosh/presentation/blocs/locations_bloc.dart";
 import "package:uy_dosh/presentation/blocs/subway_stations_bloc.dart";
@@ -71,7 +73,7 @@ class EditListingScreen extends StatefulWidget {
   State<EditListingScreen> createState() => _EditListingScreenState();
 }
 
-enum _LocationSearchMode { metro, district }
+enum _LocationSearchMode { metro, district, radius, university }
 
 class _EditListingScreenState extends State<EditListingScreen>
     with TickerProviderStateMixin {
@@ -99,10 +101,14 @@ class _EditListingScreenState extends State<EditListingScreen>
   // where gender is inferred from the profile and the picker is hidden, here we
   // seed from the listing being edited and let the user change it.
   int _selectedGender = 1;
-  int _groupSizeTarget = 3;
+  int _groupSizeTarget = 2;
 
   bool get _isGroupFormingFlow =>
       _selectedListingTypeId == ListingTypeIds.groupForming;
+
+  bool get _isHousingGroupEdit =>
+      _selectedListingTypeId == ListingTypeIds.roommateNeeded ||
+      _isGroupFormingFlow;
 
   /// Every listing type can search/list across multiple subway stations —
   /// mirrors the create flow, where metro mode always uses [MultiStationPicker].
@@ -132,6 +138,12 @@ class _EditListingScreenState extends State<EditListingScreen>
   int _selectedStationIndex = 0;
   int _selectedLocationIndex = -1;
   _LocationSearchMode _locationSearchMode = _LocationSearchMode.metro;
+  SearchArea? _searchArea;
+
+  bool get _usesSearchArea =>
+      _isGroupFormingFlow &&
+      (_locationSearchMode == _LocationSearchMode.radius ||
+          _locationSearchMode == _LocationSearchMode.university);
   List<SubwayStation> _currentStations = [];
   List<Location> _currentLocations = [];
 
@@ -325,6 +337,15 @@ class _EditListingScreenState extends State<EditListingScreen>
     _selectedSearchLocations.clear();
     _stationCache.clear();
 
+    final savedArea = d.searchArea;
+    if (_isGroupFormingFlow && savedArea != null) {
+      _searchArea = savedArea;
+      _locationSearchMode = savedArea.isUniversity
+          ? _LocationSearchMode.university
+          : _LocationSearchMode.radius;
+      return;
+    }
+
     // Demand-side geo is metro XOR districts. When both arrays exist (stale
     // server rows), explicit district picks win so edit opens on the district
     // multi-select the user saved.
@@ -383,7 +404,7 @@ class _EditListingScreenState extends State<EditListingScreen>
           .clamp(0, _listingTypePickerOrder.length - 1),
     );
     _genderScrollController = FixedExtentScrollController(
-      initialItem: [1, 2].indexOf(_selectedGender).clamp(0, 1),
+      initialItem: [1, 2, 0].indexOf(_selectedGender).clamp(0, 2),
     );
     _metroLineScrollController = FixedExtentScrollController(
       initialItem: _selectedSubwayLine,
@@ -513,15 +534,16 @@ class _EditListingScreenState extends State<EditListingScreen>
       _isPrivateRoom = false;
       _hostResident = false;
     }
-    _groupSizeTarget = (widget.listingDetail.groupSizeTarget ?? 3).clamp(
+    _groupSizeTarget = (widget.listingDetail.groupSizeTarget ?? 2).clamp(
       GroupSizeTargetPicker.minSize,
       GroupSizeTargetPicker.maxSize,
     );
     // Seed gender from the listing being edited so the picker shows its current
     // value. Falls back to male; the profile fallback is resolved in _initGender.
     final listingGender = widget.listingDetail.gender;
-    _selectedGender =
-        (listingGender == 1 || listingGender == 2) ? listingGender! : 1;
+    _selectedGender = (listingGender == 0 || listingGender == 1 || listingGender == 2)
+        ? listingGender!
+        : 1;
 
     // Seed price fields from the stored listing price (midpoint for room-needed).
     _roommatePrice = widget.listingDetail.price
@@ -580,7 +602,7 @@ class _EditListingScreenState extends State<EditListingScreen>
   /// the user profile so the picker still starts on a sensible option.
   Future<void> _initGender() async {
     final listingGender = widget.listingDetail.gender;
-    if (listingGender == 1 || listingGender == 2) {
+    if (listingGender == 0 || listingGender == 1 || listingGender == 2) {
       return; // Already seeded synchronously in _initializeForm.
     }
     final gender = await _getProfileGender();
@@ -804,6 +826,17 @@ class _EditListingScreenState extends State<EditListingScreen>
     setState(() {
       _locationSearchMode = mode;
       _showLocationError = false;
+      if (mode == _LocationSearchMode.radius ||
+          mode == _LocationSearchMode.university) {
+        _selectedSearchStations.clear();
+        _selectedSearchLocations.clear();
+        _selectedSubwayLine = 0;
+        _selectedStationIndex = 0;
+        _currentStations = [];
+        _selectedLocationIndex = -1;
+        _applySearchAreaMode(mode);
+        return;
+      }
       if (mode == _LocationSearchMode.metro) {
         _selectedSearchLocations.clear();
         _selectedLocationIndex = -1;
@@ -1157,25 +1190,73 @@ class _EditListingScreenState extends State<EditListingScreen>
       );
     }
 
-    return LiquidGlassPlate(
-      height: height,
-      borderRadius: BorderRadius.circular(999),
-      padding: EdgeInsets.zero,
-      child: Row(
+    Widget plate(List<Widget> children) {
+      return LiquidGlassPlate(
+        height: height,
+        borderRadius: BorderRadius.circular(999),
+        padding: EdgeInsets.zero,
+        child: Row(children: children),
+      );
+    }
+
+    if (_isGroupFormingFlow) {
+      return Column(
         children: [
-          tab(
-            mode: _LocationSearchMode.metro,
-            icon: Icons.train,
-            label: L10n.get("wizard_location_mode_metro"),
-          ),
-          tab(
-            mode: _LocationSearchMode.district,
-            icon: Icons.location_on,
-            label: L10n.get("wizard_location_mode_district"),
-          ),
+          plate([
+            tab(
+              mode: _LocationSearchMode.metro,
+              icon: Icons.train,
+              label: L10n.get("wizard_location_mode_metro"),
+            ),
+            tab(
+              mode: _LocationSearchMode.radius,
+              icon: Icons.radar,
+              label: L10n.get("wizard_location_mode_radius"),
+            ),
+          ]),
+          const SizedBox(height: 8),
+          plate([
+            tab(
+              mode: _LocationSearchMode.district,
+              icon: Icons.location_on,
+              label: L10n.get("wizard_location_mode_district"),
+            ),
+            tab(
+              mode: _LocationSearchMode.university,
+              icon: Icons.school,
+              label: L10n.get("wizard_location_mode_university"),
+            ),
+          ]),
         ],
+      );
+    }
+
+    return plate([
+      tab(
+        mode: _LocationSearchMode.metro,
+        icon: Icons.train,
+        label: L10n.get("wizard_location_mode_metro"),
       ),
-    );
+      tab(
+        mode: _LocationSearchMode.district,
+        icon: Icons.location_on,
+        label: L10n.get("wizard_location_mode_district"),
+      ),
+    ]);
+  }
+
+  void _applySearchAreaMode(_LocationSearchMode mode) {
+    if (mode == _LocationSearchMode.radius) {
+      final current = _searchArea;
+      _searchArea = current == null
+          ? SearchArea.tashkent
+          : current.copyWith(clearUniversity: true);
+      return;
+    }
+    if (mode == _LocationSearchMode.university &&
+        (_searchArea == null || !_searchArea!.isUniversity)) {
+      _searchArea = null;
+    }
   }
 
   /// Location step for the edit form: a metro/district tab, mirroring the
@@ -1189,7 +1270,20 @@ class _EditListingScreenState extends State<EditListingScreen>
       children: [
         _buildLocationModeToggle(),
         const SizedBox(height: 12),
-        if (_locationSearchMode == _LocationSearchMode.metro) ...[
+        if (_usesSearchArea) ...[
+          SearchAreaPicker(
+            area: _searchArea,
+            universityMode: _locationSearchMode == _LocationSearchMode.university,
+            accentColor: _getBorderColor(),
+            onChanged: (area) {
+              setState(() {
+                _searchArea = area;
+                _showLocationError = false;
+              });
+              _markDirty();
+            },
+          ),
+        ] else if (_locationSearchMode == _LocationSearchMode.metro) ...[
           MultiStationPicker(
             selectedSubwayLine: _selectedSubwayLine,
             currentStations: _currentStations,
@@ -1411,6 +1505,14 @@ class _EditListingScreenState extends State<EditListingScreen>
 
   String _normListingText(String? s) => (s ?? "").trim();
 
+  bool _searchAreasMatch(SearchArea? a, SearchArea? b) {
+    if (a == null || b == null) return a == null && b == null;
+    return a.latitude == b.latitude &&
+        a.longitude == b.longitude &&
+        a.radiusKm == b.radiusKm &&
+        a.universityId == b.universityId;
+  }
+
   List<String> _computeChangedFieldLabels({
     required ListingDetail baseline,
     required int? currentLocationId,
@@ -1440,8 +1542,8 @@ class _EditListingScreenState extends State<EditListingScreen>
       addLabel("listing_type_label", fallback: "Listing type");
     }
 
-    if (_isGroupFormingFlow &&
-        _groupSizeTarget != (baseline.groupSizeTarget ?? 3)) {
+    if (_isHousingGroupEdit &&
+        _groupSizeTarget != (baseline.groupSizeTarget ?? 2)) {
       addLabel("group_size_target_label", fallback: "Group size");
     }
 
@@ -1463,7 +1565,11 @@ class _EditListingScreenState extends State<EditListingScreen>
       addLabel("move_in_date_label", fallback: "Move-in date");
     }
 
-    if (_locationSearchMode == _LocationSearchMode.metro) {
+    if (_usesSearchArea) {
+      if (!_searchAreasMatch(baseline.searchArea, _searchArea)) {
+        addLabel("location", fallback: "Location");
+      }
+    } else if (_locationSearchMode == _LocationSearchMode.metro) {
       if (!_searchStationsMatchBaseline()) {
         addLabel("location", fallback: "Location");
       }
@@ -1584,7 +1690,7 @@ class _EditListingScreenState extends State<EditListingScreen>
       return true;
     }
 
-    if (_isGroupFormingFlow && _groupSizeTarget != (d.groupSizeTarget ?? 3)) {
+    if (_isHousingGroupEdit && _groupSizeTarget != (d.groupSizeTarget ?? 2)) {
       return true;
     }
 
@@ -1807,11 +1913,28 @@ class _EditListingScreenState extends State<EditListingScreen>
                                     },
                                     useThemeColors: true,
                                     showArrows: false,
+                                    includeUnselected: true,
+                                    unselectedLabelKey: "gender_any",
                                     useToggleButtons: false,
                                   ),
                                 ),
                               ),
                             ],
+                          ),
+                        ],
+                        if (_selectedListingTypeId ==
+                            ListingTypeIds.roommateNeeded) ...[
+                          const SizedBox(height: 10),
+                          LabeledFieldOverlay(
+                            label: L10n.get("group_size_target_label"),
+                            child: GroupSizeTargetPicker(
+                              groupSizeTarget: _groupSizeTarget,
+                              scrollController: _groupSizeScrollController,
+                              onChanged: (value) {
+                                setState(() => _groupSizeTarget = value);
+                                _markDirty();
+                              },
+                            ),
                           ),
                         ],
                         const SizedBox(height: 10),
@@ -2482,7 +2605,15 @@ class _EditListingScreenState extends State<EditListingScreen>
     final usesDistrictMode = _locationSearchMode == _LocationSearchMode.district;
 
     // Validate location/search area (mandatory)
-    final missingLocation = usesMetroMode
+    final missingSearchArea = _usesSearchArea &&
+        (_searchArea == null ||
+            (_locationSearchMode == _LocationSearchMode.university &&
+                !_searchArea!.isUniversity));
+    final missingLocation = missingSearchArea
+        ? true
+        : _usesSearchArea
+        ? false
+        : usesMetroMode
         ? _selectedSearchStations.isEmpty
         : _supportsMultiLocation
             ? _selectedSearchLocations.isEmpty
@@ -2490,8 +2621,14 @@ class _EditListingScreenState extends State<EditListingScreen>
     if (missingLocation) {
       ToastTheme.showError(
         context,
-        message: L10n.get("location_required"),
-      );
+        message: L10n.get(
+        missingSearchArea
+            ? (_locationSearchMode == _LocationSearchMode.university
+                ? "please_select_university"
+                : "search_area_required")
+            : "location_required",
+      ),
+    );
       setState(() {
         _showLocationError = true;
       });
@@ -2581,7 +2718,9 @@ class _EditListingScreenState extends State<EditListingScreen>
             ? _hostResident
             : null,
         photoPaths: null, // Don"t upload photos during listing update
-        groupSizeTarget: _isGroupFormingFlow ? _groupSizeTarget : null,
+        groupSizeTarget: _isHousingGroupEdit ? _groupSizeTarget : null,
+        searchArea: _usesSearchArea ? _searchArea : null,
+        sendSearchArea: _isGroupFormingFlow,
         // Only admins ever see/edit these fields — omit for everyone else so
         // a regular owner's save never touches the saved contact info.
         contactPhone: _isAdmin ? _contactPhoneController.text.trim() : null,

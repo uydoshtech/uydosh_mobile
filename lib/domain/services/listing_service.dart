@@ -1,6 +1,7 @@
 import "package:uy_dosh/base/api/client/oauth_api_client.dart";
 import "package:uy_dosh/base/api/client/public_api_client.dart";
 import "package:uy_dosh/domain/models/listing.dart";
+import "package:uy_dosh/domain/models/search_area.dart";
 import "package:uy_dosh/domain/models/listing_detail.dart";
 import "package:uy_dosh/domain/models/listing_map_pin_data.dart";
 import "package:uy_dosh/domain/models/pageable_response.dart";
@@ -66,6 +67,9 @@ abstract class IListingService {
     List<String>? photoPaths,
     int? groupSizeTarget,
     String? housingStatus,
+    int? roomsNumber,
+    SearchArea? searchArea,
+    bool sendSearchArea = false,
     String? contactTelegram,
   });
 
@@ -89,6 +93,8 @@ abstract class IListingService {
     bool? hostResident,
     List<String>? photoPaths,
     int? groupSizeTarget,
+    SearchArea? searchArea,
+    bool sendSearchArea = false,
 
     /// Admin-only override of the listing owner's contact info; see
     /// [CreateListingRequest.contactPhone]/[CreateListingRequest.contactTelegram].
@@ -307,6 +313,9 @@ class ListingService implements IListingService {
     List<String>? photoPaths,
     int? groupSizeTarget,
     String? housingStatus,
+    int? roomsNumber,
+    SearchArea? searchArea,
+    bool sendSearchArea = false,
     String? contactTelegram,
   }) => _crudService.createListing(
     title: title,
@@ -331,6 +340,9 @@ class ListingService implements IListingService {
     photoPaths: photoPaths,
     groupSizeTarget: groupSizeTarget,
     housingStatus: housingStatus,
+    roomsNumber: roomsNumber,
+    searchArea: searchArea,
+    sendSearchArea: sendSearchArea,
     contactTelegram: contactTelegram,
   );
 
@@ -355,6 +367,8 @@ class ListingService implements IListingService {
     bool? hostResident,
     List<String>? photoPaths,
     int? groupSizeTarget,
+    SearchArea? searchArea,
+    bool sendSearchArea = false,
     String? contactPhone,
     String? contactTelegram,
   }) => _crudService.updateListing(
@@ -377,6 +391,8 @@ class ListingService implements IListingService {
     hostResident: hostResident,
     photoPaths: photoPaths,
     groupSizeTarget: groupSizeTarget,
+    searchArea: searchArea,
+    sendSearchArea: sendSearchArea,
     contactPhone: contactPhone,
     contactTelegram: contactTelegram,
   );

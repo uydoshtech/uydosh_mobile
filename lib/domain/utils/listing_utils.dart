@@ -22,18 +22,19 @@ class ListingUtils {
   }
 
   /// L10n key for the preset title ([CreateListingScreen] rules).
-  /// [gender]: 1 = male, 2 = female; other values default like create flow (1).
+  /// [gender]: 0 = anyone, 1 = male, 2 = female. Other values use the male title.
   static String presetListingTitleL10nKey({
     required int listingTypeId,
     int? gender,
   }) {
-    final g = (gender == 1 || gender == 2) ? gender! : 1;
+    final g = (gender == 0 || gender == 1 || gender == 2) ? gender! : 1;
     if (listingTypeId == ListingTypeIds.groupForming) {
       return "title_group_forming";
     }
     if (listingTypeId == 2) {
-      return g == 1 ? "title_male_roommate" : "title_female_roommate";
+      if (g == 0) return "title_any_roommate";
+      return g == 2 ? "title_female_roommate" : "title_male_roommate";
     }
-    return g == 1 ? "title_male_room" : "title_female_room";
+    return g == 2 ? "title_female_room" : "title_male_room";
   }
 }

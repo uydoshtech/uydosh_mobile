@@ -24,6 +24,7 @@ import "package:uy_dosh/domain/services/amenity_service.dart";
 import "package:uy_dosh/domain/services/auth_service.dart";
 import "package:uy_dosh/domain/services/complaint_service.dart";
 import "package:uy_dosh/domain/services/country_service.dart";
+import "package:uy_dosh/domain/services/event_feed_service.dart";
 import "package:uy_dosh/domain/services/favorite_service.dart";
 import "package:uy_dosh/domain/services/follow_service.dart";
 import "package:uy_dosh/domain/services/user_block_service.dart";
@@ -101,6 +102,10 @@ Future<void> configureDependencies() async {
     ),
   );
   getIt.registerLazySingleton<IHostelService>(() => HostelService(getIt<IOAuthApiClient>()));
+
+  getIt.registerLazySingleton<EventFeedService>(
+    () => EventFeedService(getIt<IOAuthApiClient>()),
+  );
 
   getIt.registerLazySingleton<IListingService>(
     () => ListingService(getIt<IPublicApiClient>(), getIt<IOAuthApiClient>()),
