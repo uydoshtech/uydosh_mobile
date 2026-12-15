@@ -9,21 +9,11 @@ import "package:uy_dosh/base/util/environment_util.dart";
 import "package:uy_dosh/base/utils/haptic_feedback_utils.dart";
 import "package:uy_dosh/base/utils/navigation_extensions.dart";
 import "package:uy_dosh/domain/models/city_event.dart";
+import "package:uy_dosh/presentation/screens/events/create_gathering_screen.dart";
 import "package:uy_dosh/domain/services/event_feed_service.dart";
 import "package:uy_dosh/presentation/screens/events/event_detail_screen.dart";
 import "package:uy_dosh/presentation/widgets/common/toast_theme.dart";
 import "package:yandex_mapkit/yandex_mapkit.dart";
-
-const _categories = [
-  "general_events",
-  "tech_and_startups",
-  "board_games_and_social",
-  "outdoor_and_travel",
-  "cinema_and_entertainment",
-  "education_and_volunteering",
-  "sports_and_fitness",
-  "nightlife_and_parties",
-];
 
 class EventsFeedScreen extends StatefulWidget {
   const EventsFeedScreen({
@@ -238,9 +228,27 @@ class _EventsFeedScreenState extends State<EventsFeedScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               children: [
                 _chip(null, L10n.get("events_all")),
-                for (final category in _categories)
+                for (final category in cityEventCategories)
                   _chip(category, L10n.get("events_cat_$category")),
               ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+            child: OutlinedButton.icon(
+              onPressed: () {
+                if (!AuthenticationState().isAuthenticated) {
+                  context.pushAuthWizard(returnToPreviousRoute: true);
+                  return;
+                }
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const CreateGatheringScreen(),
+                  ),
+                );
+              },
+              icon: const Icon(Icons.group_add_outlined),
+              label: Text(L10n.get("events_gather_title")),
             ),
           ),
           Expanded(child: _map ? _buildMap(theme) : _buildList(theme)),

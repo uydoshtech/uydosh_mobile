@@ -5,9 +5,32 @@ import "package:uy_dosh/base/localization/l10n.dart";
 import "package:uy_dosh/domain/models/city_event.dart";
 
 class EventFeedException implements Exception {
-  const EventFeedException(this.statusCode);
+  const EventFeedException(this.statusCode, [this.serverMessage]);
   final int? statusCode;
+  final String? serverMessage;
   bool get unavailable => statusCode == 503;
+}
+
+EventFeedException _eventError(DioException error) {
+  final data = error.response?.data;
+  final message = data is Map && data["error"] is String
+      ? data["error"] as String
+      : null;
+  return EventFeedException(error.response?.statusCode, message);
+}
+
+String eventFeedMessage(EventFeedException error) {
+  final message = error.serverMessage ?? "";
+  if (message.contains("future")) return L10n.get("events_date_invalid");
+  if (message.contains("five")) return L10n.get("events_limit");
+  if (message.contains("No places")) return L10n.get("events_full");
+  if (message.contains("closed") || message.contains("removed")) {
+    return L10n.get("events_closed");
+  }
+  if (message.contains("declined")) return L10n.get("events_rejected");
+  if (message.contains("Capacity")) return L10n.get("events_capacity_low");
+  if (message.contains("reload")) return L10n.get("events_stale");
+  return L10n.get("events_error");
 }
 
 class _JsonBody implements IJsonEncodable {
@@ -39,7 +62,7 @@ class EventFeedService {
         },
       );
     } on DioException catch (error) {
-      throw EventFeedException(error.response?.statusCode);
+      throw _eventError(error);
     }
   }
 
@@ -60,7 +83,7 @@ class EventFeedService {
         return CityEvent.fromJson(map);
       }, queryParameters: {"language": L10n.currentLanguage});
     } on DioException catch (error) {
-      throw EventFeedException(error.response?.statusCode);
+      throw _eventError(error);
     }
   }
 
@@ -80,7 +103,7 @@ class EventFeedService {
             : event.goingCount,
       );
     } on DioException catch (error) {
-      throw EventFeedException(error.response?.statusCode);
+      throw _eventError(error);
     }
   }
 
@@ -96,7 +119,90 @@ class EventFeedService {
       );
       return (result["status"] as String?) ?? "pending";
     } on DioException catch (error) {
-      throw EventFeedException(error.response?.statusCode);
+      throw _eventError(error);
+    }
+  }
+
+  Future<String> createGathering(Map<String, dynamic> body) async {
+    try {
+      final result = await _client.post<Map<String, dynamic>, _JsonBody>(
+        "/community-events",
+        (json) => json is Map
+            ? Map<String, dynamic>.from(json)
+            : <String, dynamic>{},
+        data: _JsonBody(body),
+      );
+      return "${result["id"]}";
+    } on DioException catch (error) {
+      throw _eventError(error);
+    }
+  }
+
+  Future<void> updateGathering(String id, Map<String, dynamic> body) async {
+    try {
+      await _client.post<Map<String, dynamic>, _JsonBody>(
+        "/community-events/$id",
+        (json) => json is Map
+            ? Map<String, dynamic>.from(json)
+            : <String, dynamic>{},
+        data: _JsonBody(body),
+      );
+    } on DioException catch (error) {
+      throw _eventError(error);
+    }
+  }
+
+  Future<void> uploadGatheringCover(String id, String imageData) async {
+    try {
+      await _client.post<dynamic, _JsonBody>(
+        "/community-events/$id/photo",
+        (json) => json,
+        data: _JsonBody({"imageData": imageData}),
+      );
+    } on DioException catch (error) {
+      throw _eventError(error);
+    }
+  }
+
+  Future<void> decideGathering(String id, int userId, String decision) async {
+    try {
+      await _client.post<Map<String, dynamic>, _JsonBody>(
+        "/community-events/$id/requests/$userId",
+        (json) => json is Map
+            ? Map<String, dynamic>.from(json)
+            : <String, dynamic>{},
+        data: _JsonBody({"decision": decision}),
+      );
+    } on DioException catch (error) {
+      throw _eventError(error);
+    }
+  }
+
+  Future<void> leaveGathering(String id) async {
+    try {
+      await _client.post<Map<String, dynamic>, _JsonBody>(
+        "/community-events/$id/leave",
+        (json) => json is Map
+            ? Map<String, dynamic>.from(json)
+            : <String, dynamic>{},
+        data: const _JsonBody({}),
+      );
+    } on DioException catch (error) {
+      throw _eventError(error);
+    }
+  }
+
+  Future<void> withdrawGathering(String id, int revision) async {
+    try {
+      await _client.post<Map<String, dynamic>, _JsonBody>(
+        "/community-events/$id/withdraw",
+        (json) => json is Map
+            ? Map<String, dynamic>.from(json)
+            : <String, dynamic>{},
+        data: _JsonBody({"expected_revision": revision}),
+      );
+    } on DioException catch (error) {
+      throw _eventError(error);
     }
   }
 }

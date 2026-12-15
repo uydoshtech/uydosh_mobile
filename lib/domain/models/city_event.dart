@@ -1,3 +1,43 @@
+const cityEventCategories = [
+  "general_events",
+  "tech_and_startups",
+  "board_games_and_social",
+  "outdoor_and_travel",
+  "cinema_and_entertainment",
+  "education_and_volunteering",
+  "sports_and_fitness",
+  "nightlife_and_parties",
+];
+
+/// One person waiting on or accepted to a gathering.
+class GatheringRequest {
+  const GatheringRequest({
+    required this.userId,
+    required this.status,
+    required this.name,
+    this.avatarUrl,
+    this.telegramUsername,
+  });
+
+  final int userId;
+  final String status;
+  final String name;
+  final String? avatarUrl;
+  final String? telegramUsername;
+
+  static GatheringRequest? tryParse(Map<String, dynamic> json) {
+    final id = json["user_id"];
+    if (id is! num) return null;
+    return GatheringRequest(
+      userId: id.toInt(),
+      status: (json["status"] as String?) ?? "pending",
+      name: _cityEventText(json["name"]) ?? "",
+      avatarUrl: _cityEventText(json["avatar_url"]),
+      telegramUsername: _cityEventText(json["telegram_username"]),
+    );
+  }
+}
+
 /// One row of the public events feed. City Radar ids are numeric.
 /// A gathering published by a person uses `community:<id>`.
 class CityEvent {
@@ -19,6 +59,17 @@ class CityEvent {
     this.viewerGoing = false,
     this.spotsLeft,
     this.announcementStatus,
+    this.isOwner = false,
+    this.canManage = false,
+    this.canDelete = false,
+    this.myStatus,
+    this.capacity,
+    this.revision,
+    this.privateLocation,
+    this.ownerName,
+    this.status,
+    this.conversationId,
+    this.requests = const [],
   });
 
   final String id;
@@ -38,8 +89,25 @@ class CityEvent {
   final bool viewerGoing;
   final int? spotsLeft;
   final String? announcementStatus;
+  final bool isOwner;
+  final bool canManage;
+  final bool canDelete;
+  final String? myStatus;
+  final int? capacity;
+  final int? revision;
+  final String? privateLocation;
+  final String? ownerName;
+  final String? status;
+  final int? conversationId;
+  final List<GatheringRequest> requests;
 
   bool get isCommunity => sourceKind == "community" || id.startsWith("community:");
+
+  bool get gatheringOpen {
+    if (status != null && status != "published") return false;
+    final start = startsAt;
+    return start == null || start.isAfter(DateTime.now());
+  }
 
   String? get communityId {
     if (!id.startsWith("community:")) return null;
@@ -69,6 +137,17 @@ class CityEvent {
       viewerGoing: viewerGoing ?? this.viewerGoing,
       spotsLeft: spotsLeft,
       announcementStatus: announcementStatus,
+      isOwner: isOwner,
+      canManage: canManage,
+      canDelete: canDelete,
+      myStatus: myStatus,
+      capacity: capacity,
+      revision: revision,
+      privateLocation: privateLocation,
+      ownerName: ownerName,
+      status: status,
+      conversationId: conversationId,
+      requests: requests,
     );
   }
 
@@ -102,14 +181,35 @@ class CityEvent {
       viewerGoing: json["viewer_going"] == true,
       spotsLeft: json["spots_left"] is num ? (json["spots_left"] as num).toInt() : null,
       announcementStatus: _text(json["announcement_status"]),
+      isOwner: json["is_owner"] == true,
+      canManage: json["can_manage"] == true,
+      canDelete: json["can_delete"] == true,
+      myStatus: _text(json["my_status"]),
+      capacity: json["capacity"] is num ? (json["capacity"] as num).toInt() : null,
+      revision: json["revision"] is num ? (json["revision"] as num).toInt() : null,
+      privateLocation: _text(json["private_location"]),
+      ownerName: _text(json["owner_name"]),
+      status: _text(json["status"]),
+      conversationId: json["conversation_id"] is num
+          ? (json["conversation_id"] as num).toInt()
+          : null,
+      requests: json["requests"] is List
+          ? (json["requests"] as List)
+              .whereType<Map>()
+              .map((row) => GatheringRequest.tryParse(Map<String, dynamic>.from(row)))
+              .whereType<GatheringRequest>()
+              .toList()
+          : const [],
     );
   }
 
-  static String? _text(Object? value) {
-    if (value is! String) return null;
-    final trimmed = value.trim();
-    return trimmed.isEmpty ? null : trimmed;
-  }
+  static String? _text(Object? value) => _cityEventText(value);
+}
+
+String? _cityEventText(Object? value) {
+  if (value is! String) return null;
+  final trimmed = value.trim();
+  return trimmed.isEmpty ? null : trimmed;
 }
 
 class CityEventPage {
