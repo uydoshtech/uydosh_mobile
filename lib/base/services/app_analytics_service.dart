@@ -611,6 +611,13 @@ class AppAnalyticsService {
     );
   }
 
+  Future<void> logTelegramContact(int listingId, int ownerId, String platform) =>
+      _capture("telegram_contact_tapped", parameters: {
+        "listing_id": listingId,
+        "owner_id": ownerId,
+        "client_platform": platform,
+      });
+
   Future<void> logContactUserTapped({
     int? listingId,
     int? ownerId,

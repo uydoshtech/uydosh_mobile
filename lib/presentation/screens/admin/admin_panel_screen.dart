@@ -1,3 +1,4 @@
+import "package:uy_dosh/presentation/screens/admin/admin_telegram_clicks.dart";
 import "dart:async";
 
 import "package:flutter/material.dart";
@@ -326,6 +327,14 @@ class _AdminPanelScreenState extends State<AdminPanelScreen> {
                           ),
                         );
                       },
+                    ),
+                    _AdminMenuRow(
+                      icon: Icons.telegram,
+                      titleKey: "telegram_clicks",
+                      iconColor: iconColor,
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute(builder: (_) => const AdminTelegramClicks()),
+                      ),
                     ),
                     _AdminMenuRow(
                       icon: Icons.trending_up,

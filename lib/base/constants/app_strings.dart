@@ -2037,6 +2037,12 @@ class AppStrings {
       "admin_panel_section_subway_heatmap": "Subway line heat map",
       "admin_panel_section_telegram_locations": "Telegram user locations",
       "admin_panel_section_search_analytics": "Search analytics",
+      "telegram_clicks": "Telegram clicks",
+      "telegram_totals": "Clicks / Unique users / Guest clicks",
+      "telegram_guest": "Guest",
+      "telegram_owner": "Owner ID",
+      "telegram_more": "Load more",
+      "telegram_retry": "Loading failed. Retry",
       "admin_panel_section_listing_creation_analytics":
           "Listings creation analytics",
 
@@ -4616,6 +4622,12 @@ class AppStrings {
       "admin_panel_section_telegram_locations":
           "Локации пользователей Telegram",
       "admin_panel_section_search_analytics": "Аналитика поиска",
+      "telegram_clicks": "Нажатия на Telegram",
+      "telegram_totals": "Нажатия / Уникальные пользователи / Нажатия гостей",
+      "telegram_guest": "Гость",
+      "telegram_owner": "ID владельца",
+      "telegram_more": "Показать ещё",
+      "telegram_retry": "Ошибка загрузки. Повторить",
       "admin_panel_section_listing_creation_analytics":
           "Аналитика создания объявлений",
 
@@ -7213,6 +7225,12 @@ class AppStrings {
       "admin_panel_section_telegram_locations":
           "Telegram foydalanuvçilari joylaşuvi",
       "admin_panel_section_search_analytics": "Qidiruv statistikasi",
+      "telegram_clicks": "Telegram bosishlari",
+      "telegram_totals": "Bosishlar / Noyob foydalanuvchilar / Mehmon bosishlari",
+      "telegram_guest": "Mehmon",
+      "telegram_owner": "Egasi ID",
+      "telegram_more": "Yana yuklash",
+      "telegram_retry": "Yuklashda xato. Qayta urinish",
       "admin_panel_section_listing_creation_analytics":
           "E'lonlar yaratilişi statistikasi",
 

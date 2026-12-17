@@ -1,6 +1,8 @@
 import "dart:async";
 import "dart:io";
 
+import "package:uy_dosh/domain/services/telegram_contact.dart";
+
 import "package:flutter/cupertino.dart";
 import "package:flutter/material.dart";
 import "package:flutter/foundation.dart" show kIsWeb;
@@ -1641,12 +1643,15 @@ class _ListingDetailScreenState extends State<ListingDetailScreen>
     }
   }
 
-  Future<void> _openTelegramChat(String handle) async {
+  Future<void> _openTelegramChat(String handle, {int? ownerId}) async {
     final trimmed = handle.trim();
     if (trimmed.isEmpty) return;
     final username = trimmed.startsWith("@") ? trimmed.substring(1) : trimmed;
     if (username.isEmpty) return;
 
+    if (ownerId != null) {
+      unawaited(trackTelegramContact(widget.listingId, ownerId).catchError((Object _) {}));
+    }
     final appUri = Uri.parse("tg://resolve?domain=$username");
     final webUri = Uri.parse("https://t.me/$username");
 
@@ -3064,7 +3069,7 @@ ${description.isNotEmpty ? "$description\n" : ""}💰 ${PriceRangeHelper.formatS
                 final telegramAvailable =
                     showContacts && telegramHandle.isNotEmpty;
                 final onTelegram = telegramAvailable
-                    ? () => _openTelegramChat(listingDetail.contactTelegram!)
+                    ? () => _openTelegramChat(listingDetail.contactTelegram!, ownerId: listingDetail.userId)
                     : null;
 
                 if (isOwner) {
@@ -3077,7 +3082,7 @@ ${description.isNotEmpty ? "$description\n" : ""}💰 ${PriceRangeHelper.formatS
                       }
                       return ListingDetailContactActionBar(
                         onTelegram: () =>
-                            _openTelegramChat(listingDetail.contactTelegram!),
+                            _openTelegramChat(listingDetail.contactTelegram!, ownerId: listingDetail.userId),
                       );
                     },
                   );
@@ -3218,7 +3223,7 @@ ${description.isNotEmpty ? "$description\n" : ""}💰 ${PriceRangeHelper.formatS
         telegramHandle: listingDetail.contactTelegram,
         phoneNumber: listingDetail.contactPhone,
         onTelegram: (listingDetail.contactTelegram?.trim().isNotEmpty ?? false)
-            ? () => _openTelegramChat(listingDetail.contactTelegram!)
+            ? () => _openTelegramChat(listingDetail.contactTelegram!, ownerId: listingDetail.userId)
             : null,
         onPhone: (listingDetail.contactPhone?.trim().isNotEmpty ?? false)
             ? () => _makePhoneCall(listingDetail.contactPhone!)
