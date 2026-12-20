@@ -63,11 +63,29 @@ Listing _housingListing({
 }
 
 void main() {
+  test("roommate share is already per person, only total rent is divided", () {
+    final group = _groupListing().copyWith(minPrice: 150, maxPrice: 200);
+    GroupHousingListingFit fit(Listing row) =>
+        GroupHousingListingFit.evaluate(groupListing: group, housingListing: row);
+    final room = _housingListing(price: 150);
+    expect(fit(room).perPersonPriceMid, 150);
+    expect(fit(room.copyWith(priceBasis: "per_person")).perPersonPriceMid, 150);
+    expect(fit(room.copyWith(price: 201)).budget, GroupHousingBudgetFit.above);
+    for (final basis in ["per_room", "unspecified"]) {
+      final result = fit(room.copyWith(priceBasis: basis));
+      expect(result.perPersonPriceMid, isNull);
+      expect(result.budget, GroupHousingBudgetFit.unknown);
+    }
+    final flat = room.copyWith(price: 450, listingTypeId: ListingTypeIds.apartmentRent);
+    expect(fit(flat).perPersonPriceMid, 150);
+    expect(fit(room.copyWith(price: 450, priceBasis: "total")).perPersonPriceMid, 150);
+  });
+
   group("GroupHousingListingFit", () {
     test("marks budget, location, and group size when listing matches", () {
       final fit = GroupHousingListingFit.evaluate(
         groupListing: _groupListing(),
-        housingListing: _housingListing(),
+        housingListing: _housingListing().copyWith(listingTypeId: ListingTypeIds.apartmentRent),
       );
 
       expect(fit.budget, GroupHousingBudgetFit.fits);

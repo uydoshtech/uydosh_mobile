@@ -1,4 +1,3 @@
-import "package:uy_dosh/domain/constants/listing_type_ids.dart";
 import "package:uy_dosh/domain/models/listing.dart";
 import "package:uy_dosh/domain/models/listing_detail.dart";
 import "package:uy_dosh/domain/models/listing_group.dart";
@@ -57,12 +56,14 @@ class GroupHousingListingFit {
     required int? groupSize,
     required Listing housingListing,
   }) {
-    if (groupSize == null || groupSize < 1) return null;
+    if (groupSize == null || groupSize < 1 ||
+        GroupHousingBudgetFitHelper.hasUnknownShare(housingListing.priceBasis)) {
+      return null;
+    }
 
     final housingBounds = PriceRangeHelper.resolveListingDisplayBounds(
       storedPrice: housingListing.price,
-      listingTypeCode:
-          housingListing.listingType?.code ?? ListingTypeCodes.roommateNeeded,
+      listingTypeCode: GroupHousingBudgetFitHelper.typeOf(housingListing),
       minPrice: housingListing.minPrice,
       maxPrice: housingListing.maxPrice,
     );
@@ -71,7 +72,12 @@ class GroupHousingListingFit {
         : housingBounds.max;
     if (housingMid <= 0) return null;
 
-    return (housingMid / groupSize).round();
+    final divisor = GroupHousingBudgetFitHelper.divisor(
+      size: groupSize,
+      type: GroupHousingBudgetFitHelper.typeOf(housingListing),
+      basis: housingListing.priceBasis,
+    );
+    return (housingMid / divisor).round();
   }
 
   static GroupHousingLocationFit _evaluateLocation({

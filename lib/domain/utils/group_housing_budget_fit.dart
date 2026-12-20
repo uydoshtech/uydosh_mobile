@@ -10,18 +10,36 @@ enum GroupHousingBudgetFit {
 }
 
 abstract final class GroupHousingBudgetFitHelper {
-  static const double _slackRatio = 1.1;
+  static bool hasUnknownShare(String? basis) =>
+      basis == "per_room" || basis == "unspecified";
+
+  static int divisor({
+    required int size,
+    required String type,
+    required String? basis,
+  }) {
+    if (basis == "total") return size;
+    if (basis == "per_person" || basis == "estimated_per_person") return 1;
+    return type == ListingTypeCodes.apartmentRent ? size : 1;
+  }
+
+  static String typeOf(Listing listing) =>
+      listing.listingType?.code ??
+      (listing.listingTypeId == ListingTypeIds.apartmentRent
+          ? ListingTypeCodes.apartmentRent
+          : ListingTypeCodes.roommateNeeded);
 
   static GroupHousingBudgetFit evaluate({
     required ListingDetail groupListing,
     required int housingPrice,
+    String? priceBasis,
     int? housingMinPrice,
     int? housingMaxPrice,
     String housingListingTypeCode = ListingTypeCodes.roommateNeeded,
   }) {
     final groupSize = groupListing.groupContext?.groupSizeTarget ??
         groupListing.groupSizeTarget;
-    if (groupSize == null || groupSize < 2) {
+    if (hasUnknownShare(priceBasis) || groupSize == null || groupSize < 2) {
       return GroupHousingBudgetFit.unknown;
     }
 
@@ -44,8 +62,12 @@ abstract final class GroupHousingBudgetFitHelper {
         : housingBounds.max;
     if (housingMid <= 0) return GroupHousingBudgetFit.unknown;
 
-    final perPerson = housingMid / groupSize;
-    final maxAllowed = groupBounds.max * _slackRatio;
+    final perPerson = housingMid / divisor(
+      size: groupSize,
+      type: housingListingTypeCode,
+      basis: priceBasis,
+    );
+    final maxAllowed = groupBounds.max;
     if (perPerson <= maxAllowed) return GroupHousingBudgetFit.fits;
     return GroupHousingBudgetFit.above;
   }
@@ -59,8 +81,8 @@ abstract final class GroupHousingBudgetFitHelper {
       housingPrice: housingListing.price,
       housingMinPrice: housingListing.minPrice,
       housingMaxPrice: housingListing.maxPrice,
-      housingListingTypeCode:
-          housingListing.listingType?.code ?? ListingTypeCodes.roommateNeeded,
+      housingListingTypeCode: typeOf(housingListing),
+      priceBasis: housingListing.priceBasis,
     );
   }
 }

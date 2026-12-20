@@ -913,6 +913,7 @@ class _ListingDetailScreenState extends State<ListingDetailScreen>
     final fit = GroupHousingBudgetFitHelper.evaluate(
       groupListing: groupDetail,
       housingPrice: housingListing.price,
+      priceBasis: housingListing.priceBasis,
       housingMinPrice: housingListing.minPrice,
       housingMaxPrice: housingListing.maxPrice,
       housingListingTypeCode: housingListing.listingType.code,

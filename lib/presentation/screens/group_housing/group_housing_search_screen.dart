@@ -130,10 +130,6 @@ class _GroupHousingSearchScreenState extends State<GroupHousingSearchScreen> {
       minPrice: detail.minPrice,
       maxPrice: detail.maxPrice,
     );
-    final groupSize =
-        detail.groupContext?.groupSizeTarget ?? detail.groupSizeTarget;
-    final totalMax = groupSize != null ? bounds.max * groupSize : bounds.max;
-
     // Prefer the group's shared search area (customized or the server-seeded
     // default off the group listing's full district/station selection);
     // otherwise fall back to the group-forming listing's own single geo.
@@ -156,7 +152,7 @@ class _GroupHousingSearchScreenState extends State<GroupHousingSearchScreen> {
         subwayLineId: useShared ? null : detail.subwayLineId,
         gender: detail.gender,
         minPrice: bounds.min > 0 ? bounds.min.toDouble() : null,
-        maxPrice: totalMax > 0 ? totalMax.toDouble() : null,
+        maxPrice: bounds.max > 0 ? bounds.max.toDouble() : null,
         excludeUserIds: _excludeUserIds,
         isRefresh: refresh,
       ),
