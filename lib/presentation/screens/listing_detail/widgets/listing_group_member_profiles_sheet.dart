@@ -231,6 +231,165 @@ class _RemoveMemberDialogState extends State<_RemoveMemberDialog> {
   }
 }
 
+class _LeaveGroupDecision {
+  const _LeaveGroupDecision({this.reason});
+
+  final String? reason;
+}
+
+class _LeaveGroupDialog extends StatefulWidget {
+  const _LeaveGroupDialog();
+
+  @override
+  State<_LeaveGroupDialog> createState() => _LeaveGroupDialogState();
+}
+
+class _LeaveGroupDialogState extends State<_LeaveGroupDialog> {
+  static const _otherReasonKey = "group_leave_reason_other";
+  static const _reasonKeys = [
+    "group_leave_reason_found_housing",
+    "group_leave_reason_plans_changed",
+    "group_leave_reason_not_fit",
+    "group_leave_reason_personal",
+    _otherReasonKey,
+  ];
+
+  final _otherController = TextEditingController();
+  String? _selectedReasonKey;
+
+  IconData _reasonIcon(String reasonKey) {
+    switch (reasonKey) {
+      case "group_leave_reason_found_housing":
+        return Icons.home_outlined;
+      case "group_leave_reason_plans_changed":
+        return Icons.schedule_rounded;
+      case "group_leave_reason_not_fit":
+        return Icons.group_off_outlined;
+      case "group_leave_reason_personal":
+        return Icons.person_outline_rounded;
+      case _otherReasonKey:
+        return Icons.more_horiz_rounded;
+      default:
+        return Icons.info_outline_rounded;
+    }
+  }
+
+  @override
+  void dispose() {
+    _otherController.dispose();
+    super.dispose();
+  }
+
+  String? _selectedReason() {
+    final reasonKey = _selectedReasonKey;
+    if (reasonKey == null) return null;
+    if (reasonKey == _otherReasonKey) {
+      final customReason = _otherController.text.trim();
+      return customReason.isEmpty ? L10n.get(_otherReasonKey) : customReason;
+    }
+    return L10n.get(reasonKey);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+
+    return UydoshGlassDialog(
+      title: Text(
+        L10n.get("group_leave_group_title"),
+        style: TextStyle(
+          fontSize: 18,
+          fontWeight: FontWeight.w600,
+          color: scheme.onSurface,
+        ),
+      ),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              L10n.get("group_leave_group_message"),
+              style: TextStyle(
+                fontSize: 16,
+                color: scheme.onSurfaceVariant,
+                height: 1.25,
+              ),
+            ),
+            const SizedBox(height: 16),
+            Text(
+              L10n.get("group_leave_reason_title"),
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+                color: scheme.onSurface,
+              ),
+            ),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final reasonKey in _reasonKeys)
+                  _RemovalReasonChip(
+                    label: L10n.get(reasonKey),
+                    icon: _reasonIcon(reasonKey),
+                    isSelected: _selectedReasonKey == reasonKey,
+                    onTap: () {
+                      setState(() {
+                        _selectedReasonKey =
+                            _selectedReasonKey == reasonKey ? null : reasonKey;
+                      });
+                    },
+                  ),
+              ],
+            ),
+            if (_selectedReasonKey == _otherReasonKey) ...[
+              const SizedBox(height: 12),
+              TextField(
+                controller: _otherController,
+                autofocus: true,
+                maxLength: 160,
+                onChanged: (_) => setState(() {}),
+                decoration: InputDecoration(
+                  counterText: "",
+                  hintText: L10n.get("group_leave_reason_other_hint"),
+                  isDense: true,
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+      actions: [
+        TextButtonThemed(
+          onPressed: () => Navigator.of(context).pop(),
+          style: TextButton.styleFrom(foregroundColor: scheme.onSurface),
+          child: Text(
+            L10n.get("cancel"),
+            style: const TextStyle(fontSize: 16),
+          ),
+        ),
+        TextButtonThemed(
+          onPressed: () {
+            Navigator.of(context).pop(
+              _LeaveGroupDecision(reason: _selectedReason()),
+            );
+          },
+          style: TextButton.styleFrom(foregroundColor: scheme.error),
+          child: Text(
+            L10n.get("group_leave_group"),
+            style: const TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 class _RemovalReasonChip extends StatelessWidget {
   const _RemovalReasonChip({
     required this.label,
@@ -771,56 +930,17 @@ class _ListingGroupMemberProfilesSheetState
   Future<void> _confirmLeaveGroup() async {
     if (_isLeaving) return;
 
-    final confirmed = await showDialog<bool>(
+    final decision = await showDialog<_LeaveGroupDecision>(
       context: context,
-      builder: (dialogContext) {
-        final scheme = Theme.of(dialogContext).colorScheme;
-        return UydoshGlassDialog(
-          title: Text(
-            L10n.get("group_leave_group_title"),
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.w600,
-              color: scheme.onSurface,
-            ),
-          ),
-          content: Text(
-            L10n.get("group_leave_group_message"),
-            style: TextStyle(
-              fontSize: 16,
-              color: scheme.onSurfaceVariant,
-            ),
-          ),
-          actions: [
-            TextButtonThemed(
-              onPressed: () => Navigator.of(dialogContext).pop(false),
-              style: TextButton.styleFrom(foregroundColor: scheme.onSurface),
-              child: Text(
-                L10n.get("cancel"),
-                style: const TextStyle(fontSize: 16),
-              ),
-            ),
-            TextButtonThemed(
-              onPressed: () => Navigator.of(dialogContext).pop(true),
-              style: TextButton.styleFrom(foregroundColor: scheme.error),
-              child: Text(
-                L10n.get("group_leave_group"),
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
-          ],
-        );
-      },
+      builder: (_) => const _LeaveGroupDialog(),
     );
-    if (confirmed != true || !mounted) return;
+    if (decision == null || !mounted) return;
 
     setState(() => _isLeaving = true);
     try {
       await getIt<IListingGroupService>().leaveGroup(
         listingId: widget.listingId,
+        reason: decision.reason,
       );
       if (!mounted) return;
       setState(() {

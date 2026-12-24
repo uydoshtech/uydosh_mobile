@@ -71,7 +71,7 @@ abstract class IListingGroupService {
     String? reason,
   });
 
-  Future<void> leaveGroup({required int listingId});
+  Future<void> leaveGroup({required int listingId, String? reason});
 
   Future<List<ListingGroupShortlistItem>> listShortlist({
     required int groupListingId,
@@ -251,12 +251,12 @@ class ListingGroupService implements IListingGroupService {
   }
 
   @override
-  Future<void> leaveGroup({required int listingId}) async {
-    await _oauthApiClient.delete<Map<String, dynamic>, _EmptyBody>(
+  Future<void> leaveGroup({required int listingId, String? reason}) async {
+    await _oauthApiClient.delete<Map<String, dynamic>, _MemberRemovalBody>(
       "/listings/$listingId/group/members/me",
       (json) => json as Map<String, dynamic>,
       basePath: EnvironmentUtil.basePath,
-      data: const _EmptyBody(),
+      data: _MemberRemovalBody(reason: reason),
     );
   }
 
