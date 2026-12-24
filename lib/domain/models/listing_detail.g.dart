@@ -11,6 +11,7 @@ _ListingDetail _$ListingDetailFromJson(
 ) => _ListingDetail(
   id: (json['id'] as num).toInt(),
   userId: (json['user_id'] as num).toInt(),
+  authorUserId: (json['author_user_id'] as num?)?.toInt(),
   title: json['title'] as String,
   listingTypeId: (json['listing_type_id'] as num).toInt(),
   price: _listingDetailPriceFromJson(json['price']),
@@ -102,6 +103,7 @@ Map<String, dynamic> _$ListingDetailToJson(
 ) => <String, dynamic>{
   'id': instance.id,
   'user_id': instance.userId,
+  'author_user_id': instance.authorUserId,
   'title': instance.title,
   'listing_type_id': instance.listingTypeId,
   'price': instance.price,

@@ -65,7 +65,8 @@ abstract final class ConversationEntryFlow {
         return;
       }
 
-      if (currentUserId == listingDetail.user.id) {
+      final chatUserId = listingDetail.authorUserId ?? listingDetail.user.id;
+      if (currentUserId == chatUserId) {
         ToastReporting.errorKey(context, "error_cannot_message_self");
         return;
       }
@@ -97,7 +98,7 @@ abstract final class ConversationEntryFlow {
       try {
         final conversation = await messagingService.createConversation(
           listingId: listingDetail.id,
-          participantId: listingDetail.user.id,
+          participantId: listingDetail.authorUserId ?? listingDetail.user.id,
         );
         final isFirstOpen = !_conversationHadMessages(conversation);
 

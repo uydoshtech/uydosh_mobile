@@ -949,9 +949,11 @@ class _ListingDetailScreenState extends State<ListingDetailScreen>
     )) {
       return false;
     }
+    final chatUserId = listingDetail.authorUserId;
+    if (chatUserId == null || chatUserId <= 0) return false;
     if (!AuthenticationState().isAuthenticated) return true;
     return PeerInteractionEligibility.mayInteractWithPublisher(
-      publisherUserId: listingDetail.user.id,
+      publisherUserId: chatUserId,
       viewerUserIdFallback: _sessionUserId,
     );
   }
@@ -2647,7 +2649,7 @@ ${description.isNotEmpty ? "$description\n" : ""}💰 ${PriceRangeHelper.formatS
             conversationId: conversation.id,
             listingId: widget.listingId,
             listingTypeId: listingDetail.listingTypeId,
-            listingOwnerUserId: listingDetail.user.id,
+            listingOwnerUserId: listingDetail.authorUserId ?? listingDetail.user.id,
             listingTitle: resolvedListingChatTitleFromListingDetail(
               listingDetail,
             ),

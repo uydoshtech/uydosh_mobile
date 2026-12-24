@@ -34,6 +34,7 @@ abstract class ListingDetail with _$ListingDetail {
   const factory ListingDetail({
     required int id,
     @JsonKey(name: "user_id") required int userId,
+    @JsonKey(name: "author_user_id") int? authorUserId,
     required String title,
     @JsonKey(name: "listing_type_id") required int listingTypeId,
     @JsonKey(name: "price", fromJson: _listingDetailPriceFromJson) required int price,
