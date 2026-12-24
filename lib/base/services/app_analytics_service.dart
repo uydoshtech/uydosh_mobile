@@ -1,10 +1,13 @@
 import "dart:async";
 
+import "package:dio/dio.dart";
 import "package:firebase_analytics/firebase_analytics.dart";
 import "package:posthog_flutter/posthog_flutter.dart";
+import "package:uy_dosh/base/api/client/public_api_client.dart";
 import "package:uy_dosh/base/injection/injection.dart";
 import "package:uy_dosh/base/services/posthog_bootstrap.dart";
 import "package:uy_dosh/base/services/session_manager.dart";
+import "package:uy_dosh/base/util/environment_util.dart";
 import "package:uy_dosh/base/state/profile_completion_state.dart";
 import "package:uy_dosh/domain/models/user_profile.dart";
 import "package:uy_dosh/domain/services/listing_service.dart";
@@ -91,6 +94,29 @@ class AppAnalyticsService {
       "app_opened",
       parameters: source != null ? {"source": source} : null,
     );
+    unawaited(_reportBackendAppOpened(source));
+  }
+
+  Future<void> _reportBackendAppOpened(String? source) async {
+    try {
+      final token = await SessionManager.getToken();
+      await getIt<IPublicApiClient>().dio.post(
+        "${EnvironmentUtil.basePath}/app/analytics/events",
+        data: {
+          "event_name": "app_opened",
+          "client": "mobile",
+          if (source != null) "properties": {"source": source},
+        },
+        options: Options(
+          headers: {
+            "X-UyDosh-Client": "mobile",
+            if (token != null && token.isNotEmpty) "Authorization": "Bearer $token",
+          },
+        ),
+      );
+    } catch (_) {
+      // Analytics must never break product flows.
+    }
   }
 
   // ─────────────────────────────────────────────────────────────────────────
